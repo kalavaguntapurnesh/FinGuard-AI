@@ -1,0 +1,394 @@
+schema: '2.0'
+stages:
+  prepare_datasets:
+    cmd: python scripts/prepare_datasets.py
+    deps:
+    - path: data/manifests/uci_sms_phase2b_test_history.json
+      hash: md5
+      md5: 7d60781ad1af7e8838a6a6e844eb2cde
+      size: 388
+    - path: data/raw/smishing_imc25/final_dataset_output.csv
+      hash: md5
+      md5: 54efef28ed860fc90d12b21bd0e74fe3
+      size: 9462365
+    - path: data/raw/uci_sms_spam/SMSSpamCollection
+      hash: md5
+      md5: 1949b64a224790d01335c2bf8a0e48b2
+      size: 477907
+    - path: ml/preprocessing/dataset_validation.py
+      hash: md5
+      md5: ccf62a93bae0ef9a183514c46df0306d
+      size: 761
+    - path: ml/preprocessing/deduplication.py
+      hash: md5
+      md5: 91a4d36109a17326631215660c946a40
+      size: 6874
+    - path: ml/preprocessing/split_dataset.py
+      hash: md5
+      md5: 77aca2da2fc34fa68f80f39c0b242a93
+      size: 3394
+    - path: ml/preprocessing/text_normalization.py
+      hash: md5
+      md5: c99dcfa41cd3e59c62b80a880ea6ea23
+      size: 1390
+    - path: scripts/prepare_datasets.py
+      hash: md5
+      md5: 8ee64f8ae983ffec7c14c875849f9e40
+      size: 36136
+    outs:
+    - path: data/manifests/phase2c_processing_summary.json
+      hash: md5
+      md5: 2cdc3e2938ce901218bc8eec9c739f4b
+      size: 1987
+    - path: data/manifests/uci_sms_split_manifest.json
+      hash: md5
+      md5: 610bbeb6d1a725adcfd8cea34aafc7f6
+      size: 455118
+    - path: data/processed
+      hash: md5
+      md5: 98b3333461fc5296d7987110b74f9951.dir
+      size: 5680701
+      nfiles: 6
+    - path: data/synthetic/financial_scenarios.csv
+      hash: md5
+      md5: 4a95c6466c1eb6153521dc66e74fe659
+      size: 31682
+  generate_eda:
+    cmd: python scripts/generate_eda.py
+    deps:
+    - path: data/manifests/phase2c_processing_summary.json
+      hash: md5
+      md5: 2cdc3e2938ce901218bc8eec9c739f4b
+      size: 1987
+    - path: data/processed
+      hash: md5
+      md5: 98b3333461fc5296d7987110b74f9951.dir
+      size: 5680701
+      nfiles: 6
+    - path: data/raw/smishing_imc25/final_dataset_output.csv
+      hash: md5
+      md5: 54efef28ed860fc90d12b21bd0e74fe3
+      size: 9462365
+    - path: data/synthetic/financial_scenarios.csv
+      hash: md5
+      md5: 4a95c6466c1eb6153521dc66e74fe659
+      size: 31682
+    - path: scripts/generate_eda.py
+      hash: md5
+      md5: 935bc29f3f5d1ec5a92481e763c78b2c
+      size: 8583
+    outs:
+    - path: reports/figures
+      hash: md5
+      md5: 1104476febf4ee72d38208dd388c4a99.dir
+      size: 1006133
+      nfiles: 24
+    - path: reports/tables
+      hash: md5
+      md5: 29573ebc53f612c59bf1ce4e809a4a51.dir
+      size: 253812
+      nfiles: 12
+  train_phase3:
+    cmd: python scripts/train_phase3.py
+    deps:
+    - path: configs/phase3_ml.yaml
+      hash: md5
+      md5: 0bd8538a5baf3493968b6f8f9fc9b716
+      size: 3042
+    - path: data/processed/uci_sms_spam_train.csv
+      hash: md5
+      md5: c66b423e17b98cfa53e94df9672ea3d9
+      size: 497469
+    - path: data/processed/uci_sms_spam_validation.csv
+      hash: md5
+      md5: 7e91e0ffc917e81e92ff4d3d48319ec9
+      size: 107920
+    - path: ml/evaluation/benchmark.py
+      hash: md5
+      md5: 4c351879d07a0e9594a87a9f25eb2cd5
+      size: 2766
+    - path: ml/evaluation/calibration.py
+      hash: md5
+      md5: 9599aa3883ee020fea1ddddbc5788730
+      size: 891
+    - path: ml/evaluation/metrics.py
+      hash: md5
+      md5: 537c47c77a070ef092e3c098ffa0ad58
+      size: 5585
+    - path: ml/training/features.py
+      hash: md5
+      md5: 09ee27176af3ea52afb17ceb28e592f6
+      size: 1492
+    - path: ml/training/model_factory.py
+      hash: md5
+      md5: 23645c766a242aaf7378b4283d94642f
+      size: 1837
+    - path: ml/training/model_selection.py
+      hash: md5
+      md5: 0f86479525ddc2961cd8ce0b7660e1e6
+      size: 2488
+    - path: ml/training/train.py
+      hash: md5
+      md5: 887281dffc8d6e70d50fc556c5dee1da
+      size: 42847
+    - path: requirements-ml.txt
+      hash: md5
+      md5: 0a90ea5f4d9a8c031c53562d9cee5cf4
+      size: 189
+    - path: scripts/train_phase3.py
+      hash: md5
+      md5: 2540c4309e6e90e3316f192dd0b81141
+      size: 328
+    outs:
+    - path: models/phase3
+      hash: md5
+      md5: 92d30125d4cefc29c27b7af94e4abf6f.dir
+      size: 774102
+      nfiles: 3
+    - path: reports/evidence/model_card.md
+      hash: md5
+      md5: 2048498e89e3bcd0d5efc980eca58a10
+      size: 1854
+    - path: reports/evidence/model_selection_report.md
+      hash: md5
+      md5: c9f1393fab539365c0aeb97894e92dd1
+      size: 1052
+    - path: reports/evidence/model_training_report.md
+      hash: md5
+      md5: 9c558286cee21db31f187cc17c4869c2
+      size: 3985
+    - path: reports/phase3/training
+      hash: md5
+      md5: dbdf88579e5be0bd74ee6e55bb7d767c.dir
+      size: 24123
+      nfiles: 5
+    - path: reports/phase3/training_figures
+      hash: md5
+      md5: c5b3d8b8e0224f53eca06d66e6e6f58f.dir
+      size: 858302
+      nfiles: 24
+  evaluate_phase3_test:
+    cmd: python scripts/evaluate_phase3_test.py
+    deps:
+    - path: configs/phase3_ml.yaml
+      hash: md5
+      md5: 0bd8538a5baf3493968b6f8f9fc9b716
+      size: 3042
+    - path: data/manifests/uci_sms_split_manifest.json
+      hash: md5
+      md5: 610bbeb6d1a725adcfd8cea34aafc7f6
+      size: 455118
+    - path: data/processed/imc25_english_banking_external.csv
+      hash: md5
+      md5: 73ff2f59f2fa03364578c63a63266685
+      size: 1004424
+    - path: data/processed/imc25_english_external.csv
+      hash: md5
+      md5: 80b2c6c8774db03d73eabec1adf5de16
+      size: 2884577
+    - path: data/processed/uci_sms_spam_test.csv
+      hash: md5
+      md5: 05578fc4d595833cd7dbf7bb7b35e331
+      size: 107730
+    - path: ml/evaluation/benchmark.py
+      hash: md5
+      md5: 4c351879d07a0e9594a87a9f25eb2cd5
+      size: 2766
+    - path: ml/evaluation/calibration.py
+      hash: md5
+      md5: 9599aa3883ee020fea1ddddbc5788730
+      size: 891
+    - path: ml/evaluation/metrics.py
+      hash: md5
+      md5: 537c47c77a070ef092e3c098ffa0ad58
+      size: 5585
+    - path: models/phase3
+      hash: md5
+      md5: 92d30125d4cefc29c27b7af94e4abf6f.dir
+      size: 774102
+      nfiles: 3
+    - path: requirements-ml.txt
+      hash: md5
+      md5: 0a90ea5f4d9a8c031c53562d9cee5cf4
+      size: 189
+    - path: scripts/evaluate_phase3_test.py
+      hash: md5
+      md5: 5d66d2924ff86b2681f90e6c3c5a5151
+      size: 16364
+    outs:
+    - path: reports/evidence/model_evaluation_report.md
+      hash: md5
+      md5: cac9104a56d1b200f6e022841bf74b53
+      size: 1396
+    - path: reports/evidence/phase3_validation.md
+      hash: md5
+      md5: 461422b642ee86a7b996ffb9fcbeb948
+      size: 2764
+    - path: reports/phase3/evaluation
+      hash: md5
+      md5: c2809b935f1be27917092d26bc5cfbbb.dir
+      size: 3272
+      nfiles: 3
+    - path: reports/phase3/evaluation_figures
+      hash: md5
+      md5: cc162455957e96df81e2b5c776b81b55.dir
+      size: 94772
+      nfiles: 4
+  phase4_development_evaluation:
+    cmd: python scripts/evaluate_phase4_development.py
+    deps:
+    - path: configs/financial_indicators.yaml
+      hash: md5
+      md5: 132475fa5e51ed006194a88d503428aa
+      size: 18749
+    - path: configs/phase3_ml.yaml
+      hash: md5
+      md5: 0bd8538a5baf3493968b6f8f9fc9b716
+      size: 3042
+    - path: configs/phase4_evaluation.yaml
+      hash: md5
+      md5: e72cfff428b64ddecdc97a826b90bb10
+      size: 4149
+    - path: configs/phase4_risk.yaml
+      hash: md5
+      md5: 887bdaed2c825fe85e23957bf035db99
+      size: 1045
+    - path: data/synthetic/financial_scenarios.csv
+      hash: md5
+      md5: 4a95c6466c1eb6153521dc66e74fe659
+      size: 31682
+    - path: ml/fraud_indicators/detector.py
+      hash: md5
+      md5: c494a25525c1846bb667ac424c4f2bab
+      size: 5984
+    - path: ml/inference/predictor.py
+      hash: md5
+      md5: e366ae357d31f6460b0e2e2156969bac
+      size: 8516
+    - path: ml/preprocessing/text_normalization.py
+      hash: md5
+      md5: c99dcfa41cd3e59c62b80a880ea6ea23
+      size: 1390
+    - path: ml/preprocessing/url_features.py
+      hash: md5
+      md5: 56f8c2a29a8a170fe4f568e89c47e970
+      size: 3410
+    - path: ml/risk_engine/analysis_service.py
+      hash: md5
+      md5: 752f445eb1eee9ce6ff11e4b54a380ff
+      size: 4663
+    - path: ml/risk_engine/recommendations.py
+      hash: md5
+      md5: 28bc761b5c92bc4a65eb252da9bdad2b
+      size: 1907
+    - path: ml/risk_engine/risk_engine.py
+      hash: md5
+      md5: e6c172fcc494eee84d0499224e2385de
+      size: 7786
+    - path: models/phase3/locked_experiment.json
+      hash: md5
+      md5: b5af14a8c531821f965c65473dd2b5a3
+      size: 7972
+    - path: models/phase3/model_metadata.json
+      hash: md5
+      md5: 03f227c89a518c2715b5687a4fb5dc00
+      size: 1379
+    - path: models/phase3/selected_pipeline.joblib
+      hash: md5
+      md5: 18ea4907de9011202628312cafcc3d14
+      size: 764751
+    - path: requirements-ml.txt
+      hash: md5
+      md5: 0a90ea5f4d9a8c031c53562d9cee5cf4
+      size: 189
+    - path: scripts/evaluate_phase4_development.py
+      hash: md5
+      md5: 4fcd2a9161f2a9cf2d7652cc1930edbc
+      size: 27108
+    outs:
+    - path: reports/evidence/phase4_validation.md
+      hash: md5
+      md5: 28414161697cf8c43f6a4b43cd332e4f
+      size: 2856
+    - path: reports/phase4
+      hash: md5
+      md5: 5c24b720f18010a9dcc13a230acb854f.dir
+      size: 194343
+      nfiles: 9
+  phase4_1_development_validation:
+    cmd: python scripts/evaluate_phase4_1_development.py
+    deps:
+    - path: configs/financial_indicators.yaml
+      hash: md5
+      md5: 132475fa5e51ed006194a88d503428aa
+      size: 18749
+    - path: configs/phase3_ml.yaml
+      hash: md5
+      md5: 0bd8538a5baf3493968b6f8f9fc9b716
+      size: 3042
+    - path: configs/phase4_evaluation.yaml
+      hash: md5
+      md5: e72cfff428b64ddecdc97a826b90bb10
+      size: 4149
+    - path: configs/phase4_risk.yaml
+      hash: md5
+      md5: 887bdaed2c825fe85e23957bf035db99
+      size: 1045
+    - path: data/synthetic/financial_scenarios.csv
+      hash: md5
+      md5: 4a95c6466c1eb6153521dc66e74fe659
+      size: 31682
+    - path: data/synthetic/phase4_1_supplementary_benign_challenges.csv
+      hash: md5
+      md5: c492fa415faece7cf5ae2eadbc06ac78
+      size: 3376
+    - path: ml/fraud_indicators/detector.py
+      hash: md5
+      md5: c494a25525c1846bb667ac424c4f2bab
+      size: 5984
+    - path: ml/inference/predictor.py
+      hash: md5
+      md5: e366ae357d31f6460b0e2e2156969bac
+      size: 8516
+    - path: ml/preprocessing/url_features.py
+      hash: md5
+      md5: 56f8c2a29a8a170fe4f568e89c47e970
+      size: 3410
+    - path: ml/risk_engine/analysis_service.py
+      hash: md5
+      md5: 752f445eb1eee9ce6ff11e4b54a380ff
+      size: 4663
+    - path: ml/risk_engine/recommendations.py
+      hash: md5
+      md5: 28bc761b5c92bc4a65eb252da9bdad2b
+      size: 1907
+    - path: ml/risk_engine/risk_engine.py
+      hash: md5
+      md5: e6c172fcc494eee84d0499224e2385de
+      size: 7786
+    - path: models/phase3/locked_experiment.json
+      hash: md5
+      md5: b5af14a8c531821f965c65473dd2b5a3
+      size: 7972
+    - path: models/phase3/model_metadata.json
+      hash: md5
+      md5: 03f227c89a518c2715b5687a4fb5dc00
+      size: 1379
+    - path: models/phase3/selected_pipeline.joblib
+      hash: md5
+      md5: 18ea4907de9011202628312cafcc3d14
+      size: 764751
+    - path: scripts/evaluate_phase4_1_development.py
+      hash: md5
+      md5: 974dd2d30b988ee472483c1b48182f5c
+      size: 10099
+    - path: scripts/evaluate_phase4_development.py
+      hash: md5
+      md5: 4fcd2a9161f2a9cf2d7652cc1930edbc
+      size: 27108
+    outs:
+    - path: reports/phase4_1
+      hash: md5
+      md5: b9f097f8aa5ae845c8f71edf59cf9831.dir
+      size: 125601
+      nfiles: 3

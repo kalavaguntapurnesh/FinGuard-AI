@@ -1,0 +1,109 @@
+experiment:
+  seed: 42
+  dataset_version: uci-2026-12-24-phase2c
+  tracking_uri: mlruns
+  development_experiment: phase3-historical-development
+  evaluation_experiment: phase3-locked-evaluation
+  output_dir: models/phase3
+  metrics_dir: reports/phase3/training
+  figures_dir: reports/phase3/training_figures
+  evaluation_metrics_dir: reports/phase3/evaluation
+  evaluation_figures_dir: reports/phase3/evaluation_figures
+
+datasets:
+  train:
+    path: data/processed/uci_sms_spam_train.csv
+    sha256: 06994b229c5c93a2f3400625aec824506c33f94c508e1a3561bb485ba6155f1f
+    rows: 3577
+  validation:
+    path: data/processed/uci_sms_spam_validation.csv
+    sha256: 295bc210a0e92f4c395ab33c39674a1e76e215b14155727d68f7065e1d6d25d0
+    rows: 766
+  test:
+    path: data/processed/uci_sms_spam_test.csv
+    sha256: 10dd4462990e51d128311c06dc77f8c1ebf22105038e0b266c1f5614c7913c84
+    rows: 767
+  test_manifest: data/manifests/uci_sms_split_manifest.json
+  contemporary_english:
+    path: data/processed/imc25_english_external.csv
+    sha256: cd95aa84fb3a1492163172e5859a355b31e26fa8b7b74d451e42283f555f32ff
+  contemporary_banking:
+    path: data/processed/imc25_english_banking_external.csv
+    sha256: 7cd4be54dcd801c6337d6cf06bebc1a56db98fde532cea1936f28f46ac8f611b
+
+data:
+  text_column: redacted_text
+  label_column: label
+  group_column: duplicate_group_id
+  source_label_column: source_label
+  positive_label: 1
+  label_mapping:
+    ham: 0
+    spam: 1
+
+features:
+  word:
+    analyzer: word
+    ngram_range: [1, 2]
+    min_df: 2
+    max_features: 30000
+    sublinear_tf: true
+    lowercase: true
+  char:
+    analyzer: char
+    ngram_range: [3, 5]
+    min_df: 2
+    max_features: 50000
+    sublinear_tf: true
+    lowercase: true
+  combined:
+    word:
+      analyzer: word
+      ngram_range: [1, 2]
+      min_df: 2
+      max_features: 25000
+      sublinear_tf: true
+      lowercase: true
+    char:
+      analyzer: char
+      ngram_range: [3, 5]
+      min_df: 2
+      max_features: 25000
+      sublinear_tf: true
+      lowercase: true
+
+models:
+  naive_bayes:
+    alpha: [0.1, 0.5, 1.0, 2.0]
+  linear_svm:
+    C: [0.1, 1.0, 10.0]
+    class_weight: [null, balanced]
+    max_iter: 5000
+  logistic_regression:
+    C: [0.1, 1.0, 10.0]
+    class_weight: [null, balanced]
+    solver: liblinear
+    max_iter: 2000
+
+validation:
+  cv_splits: 3
+  scoring: spam_f1
+  selection_primary_metric: spam_f1
+  threshold_objective: maximize_validation_spam_f1
+  threshold_tie_break: [lower_false_positive_rate, higher_precision, closest_default, higher_threshold]
+  bootstrap_replicates: 1000
+
+contemporary:
+  label_compatibility: unresolved
+  allowed_metrics_when_positive_only: [prediction_counts, predicted_spam_fraction]
+  use_as_training_data: false
+  use_for_tuning: false
+
+calibration:
+  posthoc_calibration: disabled
+  probability_outputs: uncalibrated_classifier_estimates
+
+mlflow:
+  local_only: true
+  log_raw_text: false
+  log_dataset_payloads: false

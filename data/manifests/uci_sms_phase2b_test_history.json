@@ -1,0 +1,11 @@
+{
+  "source": "verified local DVC content-addressed cache artifact",
+  "cache_md5": "4392e01f988e7bbaf0206c6bc5d51818",
+  "sha256": "e67d2d95aac9a703519e3eca94eef4a140815af7f05d831d354d7f5b1efe123c",
+  "records": 767,
+  "class_distribution": {
+    "ham": 681,
+    "spam": 86
+  },
+  "verification": "Recovered cached CSV bytes and recomputed SHA-256 and source_label counts."
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-12-24",
+  "datasets": [
+    {
+      "id": "uci_sms_spam_collection",
+      "title": "SMS Spam Collection",
+      "status": "approved_for_local_acquisition",
+      "source_page": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+      "download_url": "https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip",
+      "license": "CC BY 4.0 as stated on the UCI dataset page",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "reference": "Almeida, T. and Hidalgo, J. (2011). SMS Spam Collection. UCI Machine Learning Repository. DOI: 10.24432/C5CC84.",
+      "expected_files": [
+        "data/raw/uci_sms_spam/source.zip",
+        "data/raw/uci_sms_spam/SMSSpamCollection",
+        "data/raw/uci_sms_spam/readme"
+      ],
+      "label_notes": "UCI describes one text file with class followed by message; verify local rows and labels before use.",
+      "privacy_notes": "Contains SMS text. Keep local and ignored by Git; do not publish raw records."
+    },
+    {
+      "id": "sms_phishing_dataset_2024",
+      "title": "On SMS Phishing Tactics and Infrastructure",
+      "status": "deferred_pending_data_rights_and_privacy_review",
+      "repository": "https://github.com/wspr-ncsu/sms-phishing",
+      "commit": "a4f18cedc9909cbf8234eea3c2028080a1e95cd4",
+      "readme": "https://raw.githubusercontent.com/wspr-ncsu/sms-phishing/a4f18cedc9909cbf8234eea3c2028080a1e95cd4/README.md",
+      "license_file": "https://raw.githubusercontent.com/wspr-ncsu/sms-phishing/a4f18cedc9909cbf8234eea3c2028080a1e95cd4/LICENSE",
+      "license_note": "Repository MIT text refers to the Software; scope for raw SMS and destination-number data is not explicit.",
+      "acquisition_decision": "Do not download until underlying data rights and privacy/ethics implications are confirmed.",
+      "privacy_notes": "Repository README describes raw messages and destination numbers."
+    },
+    {
+      "id": "smishing_dataset_imc25",
+      "title": "Fishing for Smishing: Understanding SMS Phishing Infrastructure and Strategies by Mining Public User Reports",
+      "status": "approved_for_local_acquisition",
+      "repository": "https://github.com/reportsmishing/Smishing-Dataset-IMC25",
+      "commit": "a6175560b57387199871e51fbef6bc523d2516b4",
+      "license": "CC BY 4.0 as stated in the repository README and LICENSE.txt",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "reference": "Agarwal, S., Papasavva, A., Suarez-Tangil, G., and Vasek, M. (2025). Proceedings of the 2025 ACM Internet Measurement Conference. DOI: 10.1145/3730567.3764431.",
+      "files": [
+        {
+          "path": "data/raw/smishing_imc25/final_dataset_output.csv",
+          "url": "https://raw.githubusercontent.com/reportsmishing/Smishing-Dataset-IMC25/a6175560b57387199871e51fbef6bc523d2516b4/dataset/final_dataset_output.csv"
+        },
+        {
+          "path": "data/raw/smishing_imc25/time_day.csv",
+          "url": "https://raw.githubusercontent.com/reportsmishing/Smishing-Dataset-IMC25/a6175560b57387199871e51fbef6bc523d2516b4/dataset/time_day.csv"
+        },
+        {
+          "path": "data/raw/smishing_imc25/README.md",
+          "url": "https://raw.githubusercontent.com/reportsmishing/Smishing-Dataset-IMC25/a6175560b57387199871e51fbef6bc523d2516b4/README.md"
+        },
+        {
+          "path": "data/raw/smishing_imc25/LICENSE.txt",
+          "url": "https://raw.githubusercontent.com/reportsmishing/Smishing-Dataset-IMC25/a6175560b57387199871e51fbef6bc523d2516b4/LICENSE.txt"
+        }
+      ],
+      "label_notes": "The artifact README identifies final_dataset_output.csv as a labeled smishing dataset; inspect the actual label schema and avoid assuming negative-class coverage.",
+      "privacy_notes": "Contains public user-reported SMS-related records; keep raw locally and ignored by Git."
+    }
+  ]
+}

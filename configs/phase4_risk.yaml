@@ -1,0 +1,36 @@
+policy_version: phase4-refined-risk-v1
+indicator_catalogue: configs/financial_indicators.yaml
+evaluation_config: configs/phase4_evaluation.yaml
+score:
+  maximum: 100
+  medium_minimum: 25
+  high_minimum: 55
+  insufficient_evidence_minimum_alphabetic_characters: 12
+  spam_support_points: 10
+  spam_support_requires_financial_points: 20
+url_points:
+  host_identity:
+    points: 18
+    indicators: [ip_host_indicator, punycode_indicator]
+  host_structure:
+    points: 8
+    indicators: [unusual_host_indicator]
+    minimum_subdomains: 3
+  authority:
+    points: 25
+    indicators: [userinfo_indicator]
+  transport:
+    points: 4
+    indicators: [nonstandard_port_indicator]
+  insecure_scheme:
+    points: 4
+    condition: url_present_and_no_https
+  malformed:
+    points: 10
+    indicators: [malformed_url_indicator]
+recommendation_policy:
+  always: [VERIFY_OFFICIAL_CHANNEL]
+  when_elevated: [PAUSE_AND_VERIFY]
+  when_url_present: [AVOID_LINKS]
+  when_spam_and_financial_evidence:
+    - VERIFY_OFFICIAL_CHANNEL

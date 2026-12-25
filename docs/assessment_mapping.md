@@ -1,0 +1,54 @@
+# Assessment Criteria Mapping
+
+| Assessment criterion | Project component | Planned evidence | Requirement link | Status |
+|---|---|---|---|---|
+| 1. Artefact Overview and Implementation — 20 | Architecture and runnable modular monolith | README, API, migrations, persistence evidence and Phase 7 frontend reports/screenshots; Docker remains future work | FR-001 to FR-009, SEC-002, SEC-005, DB-001, NFR-004 | Phase 7 customer interface and API integration implemented locally; administrator and deployment scope remains incomplete |
+| 2. Data, Methodology and Reproducibility — 20 | Provenance, cleaning, splits and experiments | `data/manifests/dataset_sources.json`, acquisition/feasibility reports, inventory/statistics tables, frozen split manifest and DVC pipeline logs | DR-001 to DR-004, ML-001 to ML-004, REP-001 | Phase 3 historical SMS experiment complete; source/label limitations remain |
+| 3. Verification, Validation and Experimental Results — 30 | Tests, measured historical experiments and functional integration | Phase 3 metrics, Phase 6 reports, Phase 7 frontend/backend test and fictional end-to-end reports | NFR-001, NFR-002, NFR-004, ML-001 to ML-004, FR-009 | Historical classifier and Phase 7 functional checks verified locally; Phase 9 system evaluation remains outstanding |
+| 4. Deployment, Scalability, Monitoring and Responsible AI — 20 | Local PostgreSQL, aggregate queries, privacy, security and responsible interface | Phase 6 and Phase 7 evidence; Docker deployment/admin dashboard remain future work | SEC-001 to SEC-007, ETH-001, OPS-001 to OPS-004, REP-002, NFR-003, NFR-004 | Local prototype evidence only; no production or comprehensive independent audit claim |
+| 5. Critical Reflection and Improvements — 10 | Limitations and future work | Report, risk register, roadmap | Risk and RQ evidence | Proposed |
+
+This matrix is a planning traceability aid. It does not claim that criteria or marks have been achieved.
+
+## Phase 4 evidence status
+
+| Area | Evidence | Status |
+|---|---|---|
+| Hybrid implementation | Local analysis service, rule catalogue, static URL extractor and recommendation module | Implemented at development boundary |
+| Explainability | Actual Logistic Regression TF-IDF coefficient contributions and reconstruction test | Implemented |
+| Experimental protocol | 60-development/40-held-out partition lock; only development data used | Implemented; held-out untouched |
+| Development evaluation | Risk agreement, ablation, indicator/action coverage and component latency | Reported as synthetic engineering evidence |
+| Responsible AI | Spam/financial target separation, uncertainty and privacy-safe output | Explicit limitations documented |
+
+## Phase 5 evidence status
+
+| Area | Evidence | Status |
+|---|---|---|
+| Backend integration | FastAPI application over existing Phase 4 service; no duplicate classifier/risk implementation | Implemented; local prototype only |
+| Security and privacy | Request validation/body limit, request IDs, restricted CORS, safe errors, no outbound URL calls, privacy-safe request logs | Backend tests and security report; frontend/admin controls remain pending |
+| API verification | Actual local model startup, readiness, OpenAPI, eight fictional examples and direct-service parity | Verify current results in `reports/evidence/phase5_validation.md` |
+| Performance | Local loopback HTTP smoke benchmark with small 1/5/10-client workloads | Preliminary only; not Phase 9 acceptance or production scalability evidence |
+
+## Phase 6 evidence status
+
+| Area | Evidence | Status |
+|---|---|---|
+| PostgreSQL schema | Alembic upgrade/downgrade/re-upgrade on isolated test database; `alembic check` against development DB | Verified locally |
+| Privacy-minimised persistence | Analysis schema inspection, capability digest and structured feedback integration tests | Verified for implemented API/database paths; no formal privacy review |
+| Operational safeguards | Degraded/best-effort and required-persistence outage tests; dry-run-first retention command; aggregate SQL monitoring queries | Local prototype verified; production operations not established |
+| Benchmark | Persistence enabled/disabled comparison with workload, hardware and measurement boundaries | Local, small-sample comparison only |
+| Administrator access | Prepared user/reviewer/audit schema; no login/review/metrics endpoint or seed account | Not implemented |
+| Deployment | Local PostgreSQL cluster and loopback-only test; Docker database deployment not configured | Deferred |
+
+## Phase 7 evidence status
+
+| Area | Evidence | Status |
+|---|---|---|
+| Customer frontend | Responsive React/TypeScript overview, analysis, results, performance, pipeline, privacy and about pages | Implemented locally; no administrator UI |
+| API integration | Actual health/readiness, analysis, model-info, risk-info and capability-protected feedback endpoints | Verified against local FastAPI and PostgreSQL; local-only |
+| Safety and privacy | Safe text rendering, loopback-only API origin, transient message/capability state, no external URL requests or browser storage | Focused tests and local browser checks passed; independent review remains outstanding |
+| Accessibility and responsive UI | Keyboard navigation, labels/statuses, reduced-motion styling and 375/768/1440 viewport overflow checks | Representative checks recorded; contrast audit and full WCAG 2.2 AA review pending |
+| Testing | Frontend Vitest/RTL, backend suite and scoped Phase 3/4 ML suite | See `reports/evidence/frontend_testing_report.md`; Phase 9 system/load tests remain outstanding |
+| Screenshots | Actual local browser captures under `reports/phase7/screenshots/` | Captured with fictional messages only; no capability tokens or credentials |
+| Phase 8 and deployment | Administrator login/review/metrics and Docker | Explicitly deferred; not implemented in Phase 7 |
+

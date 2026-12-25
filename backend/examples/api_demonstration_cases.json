@@ -1,0 +1,34 @@
+[
+  {
+    "id": "account-suspension",
+    "message": "Northstar Community Bank: your account is temporarily suspended. Review the notice at https://account-check.example/"
+  },
+  {
+    "id": "credential-request",
+    "message": "Example Mutual Bank: confirm your sign-in details at https://verify.example/secure to restore access."
+  },
+  {
+    "id": "suspicious-payment",
+    "message": "A payment of $480 is waiting. Reply with your card details to cancel this Northstar Community Bank payment."
+  },
+  {
+    "id": "transaction-notification",
+    "message": "Northstar Community Bank: a purchase of $24.50 was made using your card ending 0000. Contact the bank using its official app if this was not you."
+  },
+  {
+    "id": "otp-warning",
+    "message": "Example Mutual Bank: never share your one-time passcode. We will not ask you to read it to anyone."
+  },
+  {
+    "id": "personal-message",
+    "message": "Hi, I will meet you at the library at six. See you there!"
+  },
+  {
+    "id": "ambiguous-short",
+    "message": "Please call me when you can."
+  },
+  {
+    "id": "malformed-url",
+    "message": "Northstar Community Bank alert: check your account at https://[invalid"
+  }
+]

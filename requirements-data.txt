@@ -1,0 +1,12 @@
+# Phase 2A data engineering only; no model-training or plotting stack.
+numpy==2.1.3
+pandas==2.2.3
+requests==2.32.3
+pytest==8.3.4
+dvc==3.59.0
+# DVC 3.59 compatibility; pathspec 1.x is incompatible.
+pathspec==0.12.1
+scikit-learn==1.5.2
+matplotlib==3.9.3
+seaborn==0.13.2
+rapidfuzz==3.10.1

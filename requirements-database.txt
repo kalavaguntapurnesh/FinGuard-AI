@@ -1,0 +1,5 @@
+-r requirements-backend.txt
+
+SQLAlchemy==2.0.59
+alembic==1.20.1
+psycopg[binary]==3.2.9

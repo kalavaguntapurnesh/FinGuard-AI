@@ -1,0 +1,83 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node and frontend
+node_modules/
+dist/
+build/
+.next/
+coverage/
+*.tsbuildinfo
+frontend/vite.config.js
+frontend/vite.config.d.ts
+
+# Data and artefacts
+# Ignore data payloads but keep directories traversable for explicit metadata
+# exceptions. Put approved provenance in data/manifests/; DVC sidecars and
+# marker files remain trackable at any depth.
+data/raw/*
+!data/raw/*/
+data/raw/*/**
+!data/raw/*/**/
+!data/raw/**/*.dvc
+!data/raw/**/.gitkeep
+!data/raw/**/.gitignore
+!data/raw/.gitkeep
+data/interim/**
+!data/interim/**/
+!data/interim/**/*.dvc
+!data/interim/**/.gitkeep
+!data/interim/**/.gitignore
+!data/interim/.gitkeep
+data/processed/**
+!data/processed/**/
+!data/processed/**/*.dvc
+!data/processed/**/.gitkeep
+!data/processed/**/.gitignore
+!data/processed/.gitkeep
+data/external/**
+!data/external/**/
+!data/external/**/*.dvc
+!data/external/**/.gitkeep
+!data/external/**/.gitignore
+!data/external/.gitkeep
+data/restricted/**
+!data/restricted/**/
+!data/restricted/**/*.dvc
+!data/restricted/**/.gitkeep
+!data/restricted/**/.gitignore
+!data/restricted/.gitkeep
+models/*.bin
+models/*.joblib
+models/*.pkl
+models/*.pt
+models/*.onnx
+experiments/results/local/
+mlruns/
+models/phase3/
+.dvc/cache/
+database/volumes/
+*.dump
+
+# Logs and local tooling
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+

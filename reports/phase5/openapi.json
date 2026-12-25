@@ -1,0 +1,881 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "FinGuard AI",
+    "description": "Defensive SMS spam and financial-risk decision support. This prototype does not verify fraud or sender identity.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ready": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Ready",
+        "operationId": "ready_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadinessResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Not ready; required components are unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadinessResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyse": {
+      "post": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Analyse",
+        "operationId": "analyse_api_v1_analyse_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalysisRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported content type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid analysis request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected analysis failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Analysis service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/model/info": {
+      "get": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Model Info",
+        "operationId": "model_info_api_v1_model_info_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelInfoResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Model unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/risk/info": {
+      "get": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Risk Info",
+        "operationId": "risk_info_api_v1_risk_info_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RiskInfoResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Risk engine unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/": {
+      "get": {
+        "tags": [
+          "service"
+        ],
+        "summary": "Root",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Root  Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnalysisRequest": {
+        "properties": {
+          "message": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "title": "AnalysisRequest"
+      },
+      "AnalysisResponse": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          },
+          "analysis_status": {
+            "type": "string",
+            "const": "completed",
+            "title": "Analysis Status"
+          },
+          "model_available": {
+            "type": "boolean",
+            "const": true,
+            "title": "Model Available"
+          },
+          "spam_classification": {
+            "$ref": "#/components/schemas/SpamClassification"
+          },
+          "financial_risk": {
+            "$ref": "#/components/schemas/FinancialRisk"
+          },
+          "financial_indicators": {
+            "items": {
+              "$ref": "#/components/schemas/IndicatorEvidence"
+            },
+            "type": "array",
+            "title": "Financial Indicators"
+          },
+          "url_analysis": {
+            "$ref": "#/components/schemas/UrlAnalysis"
+          },
+          "model_explanation": {
+            "$ref": "#/components/schemas/ModelExplanation"
+          },
+          "recommendations": {
+            "items": {
+              "$ref": "#/components/schemas/Recommendation"
+            },
+            "type": "array",
+            "title": "Recommendations"
+          },
+          "processing_duration_ms": {
+            "type": "number",
+            "title": "Processing Duration Ms"
+          },
+          "component_duration_ms": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Component Duration Ms"
+          },
+          "uncertainty": {
+            "$ref": "#/components/schemas/Uncertainty"
+          },
+          "versions": {
+            "$ref": "#/components/schemas/AnalysisVersions"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "request_id",
+          "analysis_status",
+          "model_available",
+          "spam_classification",
+          "financial_risk",
+          "financial_indicators",
+          "url_analysis",
+          "model_explanation",
+          "recommendations",
+          "processing_duration_ms",
+          "component_duration_ms",
+          "uncertainty",
+          "versions"
+        ],
+        "title": "AnalysisResponse"
+      },
+      "AnalysisVersions": {
+        "properties": {
+          "model_sha256": {
+            "type": "string",
+            "title": "Model Sha256"
+          },
+          "indicator_catalogue": {
+            "type": "string",
+            "title": "Indicator Catalogue"
+          },
+          "risk_policy": {
+            "type": "string",
+            "title": "Risk Policy"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "model_sha256",
+          "indicator_catalogue",
+          "risk_policy"
+        ],
+        "title": "AnalysisVersions"
+      },
+      "ErrorDetail": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "request_id"
+        ],
+        "title": "ErrorDetail"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse"
+      },
+      "FeatureContribution": {
+        "properties": {
+          "direction": {
+            "type": "string",
+            "enum": [
+              "spam_supporting",
+              "ham_supporting"
+            ],
+            "title": "Direction"
+          },
+          "contribution": {
+            "type": "number",
+            "title": "Contribution"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "direction",
+          "contribution"
+        ],
+        "title": "FeatureContribution"
+      },
+      "FinancialRisk": {
+        "properties": {
+          "policy_version": {
+            "type": "string",
+            "title": "Policy Version"
+          },
+          "risk_level": {
+            "type": "string",
+            "enum": [
+              "LOW_OBSERVED_RISK",
+              "MEDIUM_RISK",
+              "HIGH_RISK",
+              "INSUFFICIENT_EVIDENCE"
+            ],
+            "title": "Risk Level"
+          },
+          "risk_index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Risk Index"
+          },
+          "risk_index_is_probability": {
+            "type": "boolean",
+            "const": false,
+            "title": "Risk Index Is Probability"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "text_indicator_points": {
+            "type": "integer",
+            "title": "Text Indicator Points"
+          },
+          "url_indicator_points": {
+            "type": "integer",
+            "title": "Url Indicator Points"
+          },
+          "spam_support_points": {
+            "type": "integer",
+            "title": "Spam Support Points"
+          },
+          "text_group_scores": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Text Group Scores"
+          },
+          "url_evidence": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Url Evidence"
+          },
+          "abstained": {
+            "type": "boolean",
+            "title": "Abstained"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "policy_version",
+          "risk_level",
+          "risk_index",
+          "risk_index_is_probability",
+          "summary",
+          "text_indicator_points",
+          "url_indicator_points",
+          "spam_support_points",
+          "text_group_scores",
+          "url_evidence",
+          "abstained"
+        ],
+        "title": "FinancialRisk"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "alive",
+            "title": "Status"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "HealthResponse"
+      },
+      "IndicatorEvidence": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "points": {
+            "type": "integer",
+            "title": "Points"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "description",
+          "points",
+          "source"
+        ],
+        "title": "IndicatorEvidence"
+      },
+      "ModelExplanation": {
+        "properties": {
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "interpretation": {
+            "type": "string",
+            "title": "Interpretation"
+          },
+          "decision_logit": {
+            "type": "number",
+            "title": "Decision Logit"
+          },
+          "reconstructed_decision_logit": {
+            "type": "number",
+            "title": "Reconstructed Decision Logit"
+          },
+          "feature_count": {
+            "type": "integer",
+            "title": "Feature Count"
+          },
+          "positive_contributions": {
+            "items": {
+              "$ref": "#/components/schemas/FeatureContribution"
+            },
+            "type": "array",
+            "title": "Positive Contributions"
+          },
+          "negative_contributions": {
+            "items": {
+              "$ref": "#/components/schemas/FeatureContribution"
+            },
+            "type": "array",
+            "title": "Negative Contributions"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "method",
+          "interpretation",
+          "decision_logit",
+          "reconstructed_decision_logit",
+          "feature_count",
+          "positive_contributions",
+          "negative_contributions"
+        ],
+        "title": "ModelExplanation"
+      },
+      "ModelInfoResponse": {
+        "properties": {
+          "model_identifier": {
+            "type": "string",
+            "title": "Model Identifier"
+          },
+          "algorithm": {
+            "type": "string",
+            "title": "Algorithm"
+          },
+          "feature_extraction": {
+            "type": "string",
+            "title": "Feature Extraction"
+          },
+          "classification_threshold": {
+            "type": "number",
+            "title": "Classification Threshold"
+          },
+          "score_type": {
+            "type": "string",
+            "title": "Score Type"
+          },
+          "historical_evaluation": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Historical Evaluation"
+          },
+          "intended_use": {
+            "type": "string",
+            "title": "Intended Use"
+          },
+          "known_limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Known Limitations"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "model_identifier",
+          "algorithm",
+          "feature_extraction",
+          "classification_threshold",
+          "score_type",
+          "historical_evaluation",
+          "intended_use",
+          "known_limitations"
+        ],
+        "title": "ModelInfoResponse"
+      },
+      "ReadinessComponents": {
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "available",
+              "unavailable"
+            ],
+            "title": "Model"
+          },
+          "risk_engine": {
+            "type": "string",
+            "enum": [
+              "available",
+              "unavailable"
+            ],
+            "title": "Risk Engine"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "model",
+          "risk_engine"
+        ],
+        "title": "ReadinessComponents"
+      },
+      "ReadinessResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "not_ready"
+            ],
+            "title": "Status"
+          },
+          "components": {
+            "$ref": "#/components/schemas/ReadinessComponents"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "components"
+        ],
+        "title": "ReadinessResponse"
+      },
+      "Recommendation": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "text"
+        ],
+        "title": "Recommendation"
+      },
+      "RiskInfoResponse": {
+        "properties": {
+          "risk_engine_version": {
+            "type": "string",
+            "title": "Risk Engine Version"
+          },
+          "supported_risk_levels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Supported Risk Levels"
+          },
+          "evidence_sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Sources"
+          },
+          "scoring_explanation": {
+            "type": "string",
+            "title": "Scoring Explanation"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "risk_engine_version",
+          "supported_risk_levels",
+          "evidence_sources",
+          "scoring_explanation",
+          "limitations"
+        ],
+        "title": "RiskInfoResponse"
+      },
+      "SpamClassification": {
+        "properties": {
+          "prediction": {
+            "type": "string",
+            "enum": [
+              "spam",
+              "ham"
+            ],
+            "title": "Prediction"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "score_type": {
+            "type": "string",
+            "title": "Score Type"
+          },
+          "threshold": {
+            "type": "number",
+            "title": "Threshold"
+          },
+          "calibration": {
+            "type": "string",
+            "title": "Calibration"
+          },
+          "model_name": {
+            "type": "string",
+            "title": "Model Name"
+          },
+          "dataset_version": {
+            "type": "string",
+            "title": "Dataset Version"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "prediction",
+          "score",
+          "score_type",
+          "threshold",
+          "calibration",
+          "model_name",
+          "dataset_version"
+        ],
+        "title": "SpamClassification"
+      },
+      "Uncertainty": {
+        "properties": {
+          "model_score_is_not_fraud_probability": {
+            "type": "boolean",
+            "title": "Model Score Is Not Fraud Probability"
+          },
+          "risk_index_is_not_fraud_probability": {
+            "type": "boolean",
+            "title": "Risk Index Is Not Fraud Probability"
+          },
+          "financial_fraud_ground_truth": {
+            "type": "string",
+            "title": "Financial Fraud Ground Truth"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "model_score_is_not_fraud_probability",
+          "risk_index_is_not_fraud_probability",
+          "financial_fraud_ground_truth",
+          "limitations"
+        ],
+        "title": "Uncertainty"
+      },
+      "UrlAnalysis": {
+        "properties": {
+          "features": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Features"
+          },
+          "interpretation": {
+            "type": "string",
+            "title": "Interpretation"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "features",
+          "interpretation"
+        ],
+        "title": "UrlAnalysis"
+      }
+    }
+  }
+}

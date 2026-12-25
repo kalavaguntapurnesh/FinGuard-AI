@@ -1,0 +1,119 @@
+stages:
+  prepare_datasets:
+    cmd: python scripts/prepare_datasets.py
+    deps:
+      - scripts/prepare_datasets.py
+      - ml/preprocessing/text_normalization.py
+      - ml/preprocessing/dataset_validation.py
+      - ml/preprocessing/deduplication.py
+      - ml/preprocessing/split_dataset.py
+      - data/raw/uci_sms_spam/SMSSpamCollection
+      - data/raw/smishing_imc25/final_dataset_output.csv
+      - data/manifests/uci_sms_phase2b_test_history.json
+    outs:
+      - data/processed
+      - data/synthetic/financial_scenarios.csv
+      - data/manifests/uci_sms_split_manifest.json
+      - data/manifests/phase2c_processing_summary.json
+
+  generate_eda:
+    cmd: python scripts/generate_eda.py
+    deps:
+      - scripts/generate_eda.py
+      - data/processed
+      - data/raw/smishing_imc25/final_dataset_output.csv
+      - data/synthetic/financial_scenarios.csv
+      - data/manifests/phase2c_processing_summary.json
+    outs:
+      - reports/figures
+      - reports/tables
+
+  train_phase3:
+    cmd: python scripts/train_phase3.py
+    deps:
+      - configs/phase3_ml.yaml
+      - data/processed/uci_sms_spam_train.csv
+      - data/processed/uci_sms_spam_validation.csv
+      - ml/evaluation/benchmark.py
+      - ml/evaluation/calibration.py
+      - ml/evaluation/metrics.py
+      - ml/training/features.py
+      - ml/training/model_factory.py
+      - ml/training/model_selection.py
+      - ml/training/train.py
+      - scripts/train_phase3.py
+      - requirements-ml.txt
+    outs:
+      - models/phase3
+      - reports/phase3/training
+      - reports/phase3/training_figures
+      - reports/evidence/model_selection_report.md
+      - reports/evidence/model_training_report.md
+      - reports/evidence/model_card.md
+
+  evaluate_phase3_test:
+    cmd: python scripts/evaluate_phase3_test.py
+    deps:
+      - configs/phase3_ml.yaml
+      - data/processed/uci_sms_spam_test.csv
+      - data/processed/imc25_english_external.csv
+      - data/processed/imc25_english_banking_external.csv
+      - data/manifests/uci_sms_split_manifest.json
+      - ml/evaluation/benchmark.py
+      - ml/evaluation/calibration.py
+      - ml/evaluation/metrics.py
+      - models/phase3
+      - requirements-ml.txt
+      - scripts/evaluate_phase3_test.py
+    outs:
+      - reports/phase3/evaluation
+      - reports/phase3/evaluation_figures
+      - reports/evidence/model_evaluation_report.md
+      - reports/evidence/phase3_validation.md
+
+  phase4_development_evaluation:
+    cmd: python scripts/evaluate_phase4_development.py
+    deps:
+      - scripts/evaluate_phase4_development.py
+      - configs/phase3_ml.yaml
+      - configs/financial_indicators.yaml
+      - configs/phase4_risk.yaml
+      - configs/phase4_evaluation.yaml
+      - data/synthetic/financial_scenarios.csv
+      - ml/inference/predictor.py
+      - ml/preprocessing/text_normalization.py
+      - ml/preprocessing/url_features.py
+      - ml/fraud_indicators/detector.py
+      - ml/risk_engine/risk_engine.py
+      - ml/risk_engine/recommendations.py
+      - ml/risk_engine/analysis_service.py
+      - models/phase3/selected_pipeline.joblib
+      - models/phase3/model_metadata.json
+      - models/phase3/locked_experiment.json
+      - requirements-ml.txt
+    outs:
+      - reports/phase4
+      - reports/evidence/phase4_validation.md
+
+  phase4_1_development_validation:
+    cmd: python scripts/evaluate_phase4_1_development.py
+    deps:
+      - scripts/evaluate_phase4_1_development.py
+      - scripts/evaluate_phase4_development.py
+      - configs/phase3_ml.yaml
+      - configs/financial_indicators.yaml
+      - configs/phase4_risk.yaml
+      - configs/phase4_evaluation.yaml
+      - data/synthetic/financial_scenarios.csv
+      - data/synthetic/phase4_1_supplementary_benign_challenges.csv
+      - ml/inference/predictor.py
+      - ml/preprocessing/url_features.py
+      - ml/fraud_indicators/detector.py
+      - ml/risk_engine/risk_engine.py
+      - ml/risk_engine/recommendations.py
+      - ml/risk_engine/analysis_service.py
+      - models/phase3/selected_pipeline.joblib
+      - models/phase3/model_metadata.json
+      - models/phase3/locked_experiment.json
+    outs:
+      - reports/phase4_1

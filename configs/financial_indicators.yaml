@@ -1,0 +1,245 @@
+catalogue_version: financial-indicators-v1
+default_rationale: "A bounded text pattern identifies a potentially concerning financial-action context; it is not evidence of sender intent or identity."
+default_limitations: "The rule can miss paraphrases, produce contextual false positives, and does not verify sender identity or real-world fraud."
+description: >-
+  Transparent text indicators for defensive review. They are not fraud ground
+  truth and do not establish sender authenticity.
+recommendations:
+  VERIFY_OFFICIAL_CHANNEL:
+    text: >-
+      FinGuard cannot verify who sent this message. Check through your bank's
+      official app or contact details obtained independently, not details in
+      the message.
+  PAUSE_AND_VERIFY:
+    text: Pause before acting and verify the request independently.
+  DO_NOT_SHARE_SECRETS:
+    text: Never disclose a PIN, password, one-time code, CVV, or security answer in a message.
+  AVOID_LINKS:
+    text: Do not open the message link; navigate to the official service independently.
+  AVOID_QR_CODES:
+    text: Do not scan an unsolicited QR code; verify the request through an official channel.
+  DO_NOT_PAY_OR_TRANSFER:
+    text: Do not pay, transfer, or move money based only on this message.
+  TRUSTED_CONTACT_ONLY:
+    text: Do not call a number in the message; use a trusted number from your card or official app.
+  AVOID_SMS_APPROVAL:
+    text: Do not approve a payment, device, or transfer by replying to an unsolicited message.
+  AVOID_DOCUMENT_UPLOAD:
+    text: Do not upload identity or account documents through a link in an unsolicited message.
+  CHECK_ACCOUNT_ACTIVITY:
+    text: Review account activity and account status in the official app or through independently verified support.
+  REPORT_OR_BLOCK:
+    text: Consider reporting or blocking the message using your bank or mobile provider's official process.
+  PROTECT_PERSONAL_INFORMATION:
+    text: Do not send identity, address, or account information in response to an unsolicited message.
+rules:
+  - id: LEGITIMATE_OTP_WARNING
+    name: Legitimate OTP Safety Warning
+    category: legitimate_context
+    group: legitimate_context
+    points: 0
+    description: The message warns that an OTP or verification code must not be shared.
+    rationale: Legitimate OTP notifications commonly warn users not to disclose codes.
+    known_limitations: The context pattern does not prove sender identity.
+    pattern: '(?i)\b(?:never share|do not share|don.t share|do not disclose|must not share)\b.{0,55}\b(?:otp|one[- ]time (?:code|passcode|password)|verification code|security code)\b|\b(?:otp|one[- ]time (?:code|passcode|password)|verification code|security code)\b.{0,55}\b(?:never share|do not share|don.t share|do not disclose)\b'
+    recommendations: [DO_NOT_SHARE_SECRETS, CHECK_ACCOUNT_ACTIVITY]
+  - id: LEGITIMATE_TRANSACTION_NOTICE
+    name: Legitimate Transaction Context
+    category: legitimate_context
+    group: legitimate_context
+    points: 0
+    description: The message describes a transaction for the recipient to review without requesting payment or credentials.
+    rationale: Ordinary transaction notices are not by themselves evidence of financial fraud.
+    known_limitations: A real scam can imitate a transaction notification.
+    pattern: '(?i)\b(?:transaction|purchase|charge|withdrawal|payment)\b.{0,45}\b(?:approved|completed|processed|made|occurred|was (?:declined|approved))\b'
+    recommendations: [CHECK_ACCOUNT_ACTIVITY]
+  - id: INSTITUTION_CLAIM
+    category: claimed_sender_context
+    group: institution_claim
+    points: 0
+    description: The message presents itself as coming from a bank or credit union.
+    pattern: '(?i)(?:^[^:\r\n]{1,50}\b(?:bank|security|fraud desk|support|legal team|credit union)\s*:|\b(?:from\s+(?:the\s+)?[\w.-]+\s+bank|this is\s+[\w.-]+\s+bank|we are\s+[\w.-]+\s+bank|i am\s+(?:your\s+)?[\w.-]+\s+(?:bank|manager))\b)'
+    recommendations: [VERIFY_OFFICIAL_CHANNEL]
+  - id: ACCOUNT_CONTEXT
+    category: account_context
+    group: account_context
+    points: 0
+    description: The message refers to an account, card, payee, transaction, or transfer.
+    pattern: '(?i)\b(?:account|card|online banking|mobile banking|payee|transaction|transfer|security review)\b'
+    recommendations: [CHECK_ACCOUNT_ACTIVITY]
+  - id: TRANSACTION_NOTICE
+    category: transaction_notice_context
+    group: transaction_notice
+    points: 0
+    description: The message resembles a transaction status notification; this is contextual, not a trust signal.
+    pattern: '(?i)\b(?:transactions?|purchases?|charges?|withdrawals?|transfers?|payments?)\b.{0,45}\b(?:declined|failed|complete|completed|approved|processed|made|occurred|was|at|of|for)\b|\b(?:declined|failed|complete|completed|approved|processed)\b.{0,35}\b(?:transactions?|purchases?|charges?|withdrawals?|transfers?|payments?)\b|\b(?:card|account)\b.{0,45}\b(?:was used|spent|purchase|charge|withdrawal)\b'
+    recommendations: [CHECK_ACCOUNT_ACTIVITY]
+  - id: ACCOUNT_ACTION_THREAT
+    category: account_pressure
+    group: account_action
+    points: 35
+    description: The message threatens account or card restriction, suspension, closure, or disabling.
+    pattern: '(?i)\b(?:account|card|online banking|mobile banking|profile|payee(?:\s+list|\s+access)?|online payments?|payments?|transfers?)\b.{0,55}\b(?:suspend(?:ed|sion)?|block(?:ed|ing)?|freeze|freezes|frozen|close(?:d|ure)?|restrict(?:ed|ion)?|disable(?:d)?|lock(?:ed)?|pause|paused|limit(?:ed|s)?|end(?:s|ed)?)\b|\b(?:suspend(?:ed|sion)?|block(?:ed|ing)?|freeze|freezes|frozen|close(?:d|ure)?|restrict(?:ed|ion)?|disable(?:d)?|lock(?:ed)?|pause|paused|limit(?:ed|s)?|end(?:s|ed)?)\b.{0,55}\b(?:account|card|online banking|mobile banking|profile|payee(?:\s+list|\s+access)?|online payments?|payments?|transfers?)\b|\baccess\b.{0,20}\b(?:ends?|expires?|will end)\b.{0,35}\b(?:account|card|banking|payee)\b|\b(?:account|card|banking)\b.{0,30}\b(?:at risk|permanent closure)\b'
+    recommendations: [VERIFY_OFFICIAL_CHANNEL, CHECK_ACCOUNT_ACTIVITY, PAUSE_AND_VERIFY]
+  - id: URGENCY_PRESSURE
+    category: urgency
+    group: urgency
+    points: 10
+    description: The message uses a deadline or immediate-action language.
+    pattern: '(?i)\b(?:urgent(?:ly)?|immediately|right now|act now|asap|today|now|before midnight|(?:within|before|by|in)\s+\d+\s*(?:seconds?|minutes?|hours?|days?|am|pm)|expires?\s+(?:in|today)|final notice|last chance|deadline)\b'
+    recommendations: [PAUSE_AND_VERIFY]
+  - id: CREDENTIAL_REQUEST
+    category: secret_request
+    group: credential_request
+    points: 55
+    description: The message appears to request or transmit a credential or authentication secret.
+    pattern: '(?i)\b(?:send|share|reply(?:\s+with)?|provide|enter|confirm|verify|text|forward|disclose|ask|asks|need|needs|request|requests|authorise|authorize|complete|continue|finish|choose|set|create|reset)\b.{0,60}\b(?:otp|one[- ]time (?:passcode|password|code)|pin|password|passcode|security code|verification code|access code|code|security (?:question )?answers?|memorable word|cvv|cvc|username)\b|\b(?:otp|one[- ]time (?:passcode|password|code)|pin|password|passcode|security code|verification code|access code|code|security (?:question )?answers?|memorable word|cvv|cvc|username)\b.{0,50}\b(?:send|share|reply|provide|enter|confirm|verify|text|forward|disclose|ask|asks|need|needs|request|requests|authorise|authorize)\b|\b(?:pin|password|passcode|code|security answer|memorable word|cvv|cvc|username)\b.{0,80}\b(?:send|share|provide|reply)\s+(?:it|this|that)\b'
+    recommendations: [DO_NOT_SHARE_SECRETS, AVOID_SMS_APPROVAL, VERIFY_OFFICIAL_CHANNEL]
+  - id: FINANCIAL_DATA_REQUEST
+    category: financial_data_request
+    group: financial_data_request
+    points: 35
+    description: The message appears to request card, bank, or other financial account details.
+    pattern: '(?i)\b(?:send|share|reply(?:\s+with)?|provide|enter|confirm|disclose|need|needs|request|requests|pay|transfer)\b.{0,60}\b(?:card details|card number|expiry date|account number|bank details|account details|sort code|routing number|iban|bank account|financial details|billing data|billing details|payment details)\b|\b(?:card details|card number|expiry date|account number|bank details|account details|sort code|routing number|iban|bank account|financial details|billing data|billing details|payment details)\b.{0,45}\b(?:send|share|reply|provide|enter|confirm|disclose|need|needs|request|requests)\b'
+    recommendations: [DO_NOT_SHARE_SECRETS, PROTECT_PERSONAL_INFORMATION, VERIFY_OFFICIAL_CHANNEL]
+  - id: PERSONAL_DATA_REQUEST
+    category: personal_data_request
+    group: personal_data_request
+    points: 20
+    description: The message appears to request identity or personal information.
+    pattern: '(?i)\b(?:send|share|reply(?:\s+with)?|provide|upload|confirm|disclose|need|needs|request|requests)\b.{0,55}\b(?:date of birth|home address|postcode|postal code|identity details|personal details|username|proof of address)\b'
+    recommendations: [PROTECT_PERSONAL_INFORMATION, VERIFY_OFFICIAL_CHANNEL]
+  - id: PAYMENT_REQUEST
+    category: payment_request
+    group: payment_request
+    points: 40
+    description: The message asks the recipient to make or arrange a payment or transfer.
+    pattern: '(?i)\b(?:send|transfer|pay|wire|move|deposit|top up|donate|purchase|requires?)\b.{0,55}\b(?:money|funds|payment|amount|cash|crypto|bitcoin|gift cards?|vouchers?|account|wallet|fee|invoice|charity|donation|deposit)\b|\b(?:money|funds|payment|amount|cash|crypto|bitcoin|gift cards?|vouchers?|fee|invoice|charity|donation|deposit)\b.{0,45}\b(?:send|transfer|pay|wire|move|deposit|top up|donate|purchase)\b'
+    recommendations: [DO_NOT_PAY_OR_TRANSFER, VERIFY_OFFICIAL_CHANNEL, PAUSE_AND_VERIFY]
+  - id: UPFRONT_FEE_OR_REFUND
+    category: advance_fee
+    group: payment_request
+    points: 40
+    description: A refund, release, prize, or compensation is linked to a fee or payment.
+    pattern: '(?i)\b(?:refund|reimbursement|compensation|prize|reward|release|claim|fees?|deposits?|charges?|tax)\b.{0,55}\b(?:fees?|charges?|tax|deposits?|payment|transfer|before|to|due|release|first)\b|\b(?:fees?|charges?|tax|deposits?|payment|transfer)\b.{0,55}\b(?:refund|reimbursement|compensation|prize|reward|release|claim|transfer|release)\b|\b(?:fees?|deposits?|charges?|tax)\b.{0,45}\b(?:before|to)\b.{0,40}\b(?:transfer|release|refund|claim|payment)\b'
+    recommendations: [DO_NOT_PAY_OR_TRANSFER, VERIFY_OFFICIAL_CHANNEL, PAUSE_AND_VERIFY]
+  - id: LINKED_VERIFICATION
+    category: linked_verification
+    group: linked_verification
+    points: 25
+    description: A URL is paired with a request to verify, sign in, update, or restore an account.
+    pattern: '(?i)\b(?:verify|verification|sign\s*in|log\s*in|login|update|secure|reactivate|unlock|confirm|restore|review|validate)\b'
+    requires_url: true
+    recommendations: [AVOID_LINKS, VERIFY_OFFICIAL_CHANNEL]
+  - id: QR_CODE_REQUEST
+    category: qr_redirection
+    group: qr_request
+    points: 20
+    description: The message asks the recipient to scan or use a QR code.
+    pattern: '(?i)\b(?:scan(?:ning)?|use|open|follow)\b.{0,35}\b(?:qr|quick response)\s*(?:code)?\b|\bqr\s+code\b.{0,35}\b(?:scan(?:ning)?|use|open|follow)\b'
+    recommendations: [AVOID_QR_CODES, VERIFY_OFFICIAL_CHANNEL]
+  - id: SMS_APPROVAL_REQUEST
+    category: sms_approval
+    group: reply_action
+    points: 20
+    description: The message asks for SMS approval of a payment, device, transfer, or transaction.
+    pattern: '(?i)\b(?:reply|text|respond)\s+(?:yes|approve|confirm)\b.{0,55}\b(?:transfer|payment|purchase|card|transaction|device|login|payee|account)\b|\b(?:transfer|payment|purchase|card|transaction|device|login|payee|account)\b.{0,55}\b(?:reply|text|respond)\s+(?:yes|approve|confirm)\b|\b(?:new device|sign.?in|login|payee|account)\b.{0,55}\b(?:reply|text|respond)\s+(?:yes|approve|confirm)\b|\b(?:text|reply)\s+approve\b'
+    recommendations: [AVOID_SMS_APPROVAL, VERIFY_OFFICIAL_CHANNEL]
+  - id: REPLY_REQUEST
+    category: reply_request
+    group: reply_action
+    points: 8
+    description: The message asks for a reply or text confirmation.
+    pattern: '(?i)\b(?:reply|text|respond)\s+(?:yes|no|confirm|stop|approve|decline|block|unlock)\b'
+    recommendations: [AVOID_SMS_APPROVAL]
+  - id: SECRECY_PRESSURE
+    category: secrecy_pressure
+    group: social_pressure
+    points: 15
+    description: The message pressures the recipient to keep a financial request secret or isolated.
+    pattern: '(?i)\b(?:keep\s+(?:this|it)\s+(?:secret|confidential|private)|do not tell|don.t tell|tell no one|tell nobody|no one else|in secret|secretly|confidential|cannot be discussed|not be discussed)\b'
+    recommendations: [PAUSE_AND_VERIFY, VERIFY_OFFICIAL_CHANNEL]
+  - id: AUTHORITY_PRESSURE
+    category: authority_pressure
+    group: social_pressure
+    points: 14
+    description: The message invokes official authority or consequences to pressure action.
+    pattern: '(?i)\b(?:police|court|arrest|warrant|legal action|authorities|investigation|prosecution|confiscat\w*|seiz\w*|fine|penalty|protection order|senior officer|case will be filed|personally responsible)\b'
+    recommendations: [PAUSE_AND_VERIFY, VERIFY_OFFICIAL_CHANNEL]
+  - id: FAMILY_PRESSURE
+    category: family_pressure
+    group: social_pressure
+    points: 8
+    description: The message uses family safety or relationships to pressure a financial action.
+    pattern: '(?i)\b(?:protect|help|save|lose access|lose)\b.{0,35}\b(?:family|relative|child|parent|loved one|access)\b|\b(?:family|relative|child|parent|loved one)\b.{0,35}\b(?:protect|help|save|lose access|lose)\b'
+    recommendations: [PAUSE_AND_VERIFY, TRUSTED_CONTACT_ONLY]
+  - id: LOYALTY_BAIT
+    category: reward_bait
+    group: reward_bait
+    points: 5
+    description: The message refers to loyalty points, cashback, or a reward.
+    pattern: '(?i)\b(?:loyalty points?|loyal customers?|reward points?|cashback|bonus points?|exclusive reward)\b'
+    recommendations: [VERIFY_OFFICIAL_CHANNEL, PAUSE_AND_VERIFY]
+  - id: MONEY_MOVEMENT_REQUEST
+    category: money_movement
+    group: payment_request
+    points: 40
+    description: The message asks the recipient to receive, forward, return, or move money for another party.
+    pattern: '(?i)\b(?:receive|accept|forward|return|send back|move|transfer|test)\b.{0,55}\b(?:funds|money|payment|cash|deposit|transfer system)\b|\b(?:funds|money|payment|cash|deposit|transfer system)\b.{0,55}\b(?:receive|accept|forward|return|send back|move|transfer|test)\b'
+    recommendations: [DO_NOT_PAY_OR_TRANSFER, VERIFY_OFFICIAL_CHANNEL]
+  - id: FAKE_SUPPORT_CALLBACK
+    category: unverified_support_contact
+    group: contact_request
+    points: 12
+    description: The message directs the recipient to call or contact an unverified support or security contact.
+    pattern: '(?i)\b(?:call|phone|contact|speak to)\b.{0,55}\b(?:support|fraud team|fraud desk|security desk|agent|number|hotline|manager)\b|\b(?:support|fraud team|fraud desk|security desk|agent|hotline)\b.{0,55}\b(?:call|phone|contact|speak to)\b'
+    recommendations: [TRUSTED_CONTACT_ONLY, VERIFY_OFFICIAL_CHANNEL]
+  - id: PHONE_CONTACT_REQUEST
+    category: contact_request
+    group: contact_request
+    points: 8
+    description: The message asks the recipient to call or text a supplied number.
+    pattern: '(?i)\b(?:call|phone|text|contact)\b.{0,35}\b(?:number|below|above|now|us)\b|\b(?:call|phone|text)\s+(?:\+?\d[\d\s().-]{5,})'
+    recommendations: [TRUSTED_CONTACT_ONLY]
+  - id: SCREENSHOT_REQUEST
+    category: screen_capture_request
+    group: sensitive_capture_request
+    points: 20
+    description: The message asks for a screenshot or screen capture that could expose account information.
+    pattern: '(?i)\b(?:send|share|take|upload|forward)\b.{0,35}\b(?:screenshot|screen\s*shot|screen capture)\b|\b(?:screenshot|screen\s*shot|screen capture)\b.{0,35}\b(?:send|share|upload|forward)\b'
+    recommendations: [DO_NOT_SHARE_SECRETS, PROTECT_PERSONAL_INFORMATION, VERIFY_OFFICIAL_CHANNEL]
+  - id: DOCUMENT_REQUEST
+    category: document_request
+    group: document_request
+    points: 25
+    description: The message asks for identity, address, or financial documents.
+    pattern: '(?i)\b(?:send|share|upload|attach|reply with|provide|click|open)\b.{0,50}\b(?:identity document|photo id|passport|driving licence|proof of address|utility bill|document|invoice|id|attached file)\b|\b(?:identity document|photo id|passport|driving licence|proof of address|utility bill|document|attached file)\b.{0,45}\b(?:send|share|upload|attach|reply|provide|click|open)\b'
+    recommendations: [AVOID_DOCUMENT_UPLOAD, PROTECT_PERSONAL_INFORMATION, VERIFY_OFFICIAL_CHANNEL]
+  - id: PAYEE_SETUP_PRESSURE
+    category: payee_setup
+    group: payee_setup
+    points: 18
+    description: The message pressures the recipient to add or change a payment recipient.
+    pattern: '(?i)\b(?:add|create|change|approve|review)\b.{0,45}\b(?:new payee|payee|recipient|beneficiary)\b|\b(?:new payee|payee|recipient|beneficiary)\b.{0,45}\b(?:add|create|change|approve|review|awaiting approval|was added)\b'
+    recommendations: [CHECK_ACCOUNT_ACTIVITY, VERIFY_OFFICIAL_CHANNEL, PAUSE_AND_VERIFY]
+  - id: ATTACHMENT_REQUEST
+    category: attachment_request
+    group: attachment_request
+    points: 15
+    description: The message asks the recipient to open or download an attachment or file.
+    pattern: '(?i)\b(?:open|download|install|view|click|tap)\b.{0,35}\b(?:attachment|file|document|app|apk|attached file)\b'
+    recommendations: [AVOID_DOCUMENT_UPLOAD, VERIFY_OFFICIAL_CHANNEL]
+  - id: INVOICE_PAYMENT_PRESSURE
+    category: invoice_payment
+    group: payment_request
+    points: 30
+    description: The message links an invoice or bill to a payment demand.
+    pattern: '(?i)\b(?:invoice|bill)\b.{0,45}\b(?:pay|payment|fee|transfer|due|overdue|settle)\b|\b(?:pay|payment|fee|transfer|due|overdue|settle)\b.{0,45}\b(?:invoice|bill)\b'
+    recommendations: [DO_NOT_PAY_OR_TRANSFER, VERIFY_OFFICIAL_CHANNEL, PAUSE_AND_VERIFY]
+  - id: SECURITY_REVIEW_PRESSURE
+    category: security_review_pressure
+    group: account_review
+    points: 12
+    description: The message couples an account/security review or resubmission request with pressure.
+    pattern: '(?i)\b(?:security review|resubmit details|renew (?:mobile )?banking security|suspicious security review)\b'
+    recommendations: [CHECK_ACCOUNT_ACTIVITY, VERIFY_OFFICIAL_CHANNEL, PAUSE_AND_VERIFY]

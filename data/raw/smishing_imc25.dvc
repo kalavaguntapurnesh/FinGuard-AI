@@ -1,0 +1,6 @@
+outs:
+- md5: d844b1df2dcf70c4dcd421adb7914d83.dir
+  size: 9654603
+  nfiles: 4
+  hash: md5
+  path: smishing_imc25

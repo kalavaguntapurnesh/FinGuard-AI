@@ -1,0 +1,1 @@
+"""Financial phishing indicator detection."""

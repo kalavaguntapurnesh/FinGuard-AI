@@ -1,0 +1,6 @@
+outs:
+- md5: 1e71d61b4873f26fc6fe2e37b9b7f77a.dir
+  size: 687190
+  nfiles: 3
+  hash: md5
+  path: uci_sms_spam

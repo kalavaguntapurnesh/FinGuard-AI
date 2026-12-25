@@ -1,0 +1,371 @@
+{
+  "evidence_type": "fictional PostgreSQL persistence/feedback demonstration; not a model evaluation",
+  "raw_message_saved": false,
+  "feedback_capability_saved": false,
+  "database_name": "finguard_dev",
+  "cases": [
+    {
+      "case_id": "fictional-account-notice",
+      "analysis_http_status": 200,
+      "analysis_response": {
+        "request_id": "36b27a5c724a495e90b3a01b4b9217f9",
+        "analysis_id": "71ec47e2-bf90-4632-8446-196abb62653e",
+        "persistence_status": "stored",
+        "analysis_status": "completed",
+        "model_available": true,
+        "spam_classification": {
+          "prediction": "ham",
+          "score": 0.47999215425306757,
+          "score_type": "uncalibrated_probability",
+          "threshold": 0.5,
+          "calibration": "No post-hoc calibration; probability outputs remain uncalibrated",
+          "model_name": "logistic_regression",
+          "dataset_version": "uci-2026-12-24-phase2c"
+        },
+        "financial_risk": {
+          "policy_version": "phase4-refined-risk-v1",
+          "risk_level": "LOW_OBSERVED_RISK",
+          "risk_index": 0,
+          "risk_index_is_probability": false,
+          "summary": "No configured high-risk combination was detected; this does not establish that the message is safe.",
+          "text_indicator_points": 0,
+          "url_indicator_points": 0,
+          "spam_support_points": 0,
+          "text_group_scores": {
+            "institution_claim": 0,
+            "account_context": 0
+          },
+          "url_evidence": [],
+          "abstained": false
+        },
+        "financial_indicators": [
+          {
+            "id": "INSTITUTION_CLAIM",
+            "category": "claimed_sender_context",
+            "description": "The message presents itself as coming from a bank or credit union.",
+            "points": 0,
+            "source": "message_text"
+          },
+          {
+            "id": "ACCOUNT_CONTEXT",
+            "category": "account_context",
+            "description": "The message refers to an account, card, payee, transaction, or transfer.",
+            "points": 0,
+            "source": "message_text"
+          }
+        ],
+        "url_analysis": {
+          "features": {
+            "url_present": 0,
+            "url_count": 0,
+            "url_total_length": 0,
+            "url_max_length": 0,
+            "https_url_count": 0,
+            "https_scheme_indicator": 0,
+            "ip_host_indicator": 0,
+            "punycode_indicator": 0,
+            "subdomain_count": 0,
+            "unusual_host_indicator": 0,
+            "userinfo_indicator": 0,
+            "nonstandard_port_indicator": 0,
+            "malformed_url_indicator": 0
+          },
+          "interpretation": "Structural URL indicators are static clues and do not establish maliciousness."
+        },
+        "model_explanation": {
+          "method": "logistic_regression_tfidf_character_contributions",
+          "interpretation": "Coefficient contributions explain historical SMS-spam log-odds. Character fragments are omitted to avoid exposing private vocabulary.",
+          "decision_logit": -0.08007414097427956,
+          "reconstructed_decision_logit": -0.08007414097427956,
+          "feature_count": 242,
+          "positive_contributions": [
+            {
+              "direction": "spam_supporting",
+              "contribution": 0.11039694963171585
+            },
+            {
+              "direction": "spam_supporting",
+              "contribution": 0.10285445814147379
+            },
+            {
+              "direction": "spam_supporting",
+              "contribution": 0.10001399588295283
+            },
+            {
+              "direction": "spam_supporting",
+              "contribution": 0.09676239087384064
+            },
+            {
+              "direction": "spam_supporting",
+              "contribution": 0.08602929296656978
+            },
+            {
+              "direction": "spam_supporting",
+              "contribution": 0.07098352617234861
+            },
+            {
+              "direction": "spam_supporting",
+              "contribution": 0.06586066731298441
+            },
+            {
+              "direction": "spam_supporting",
+              "contribution": 0.06473366732411633
+            }
+          ],
+          "negative_contributions": [
+            {
+              "direction": "ham_supporting",
+              "contribution": -0.03298172882888064
+            },
+            {
+              "direction": "ham_supporting",
+              "contribution": -0.023511611068286805
+            },
+            {
+              "direction": "ham_supporting",
+              "contribution": -0.01902806435314211
+            },
+            {
+              "direction": "ham_supporting",
+              "contribution": -0.01766744963031925
+            },
+            {
+              "direction": "ham_supporting",
+              "contribution": -0.014659316910464544
+            },
+            {
+              "direction": "ham_supporting",
+              "contribution": -0.012987208737693705
+            },
+            {
+              "direction": "ham_supporting",
+              "contribution": -0.012039253576388919
+            },
+            {
+              "direction": "ham_supporting",
+              "contribution": -0.01186842732369233
+            }
+          ]
+        },
+        "recommendations": [
+          {
+            "id": "VERIFY_OFFICIAL_CHANNEL",
+            "text": "FinGuard cannot verify who sent this message. Check through your bank's official app or contact details obtained independently, not details in the message."
+          },
+          {
+            "id": "CHECK_ACCOUNT_ACTIVITY",
+            "text": "Review account activity and account status in the official app or through independently verified support."
+          }
+        ],
+        "processing_duration_ms": 2.958299999590963,
+        "component_duration_ms": {
+          "model_prediction_ms": 1.114499998948304,
+          "financial_rule_ms": 0.6126999978732783,
+          "static_url_ms": 0.026399997295811772,
+          "model_explanation_ms": 1.1658000003080815
+        },
+        "uncertainty": {
+          "model_score_is_not_fraud_probability": true,
+          "risk_index_is_not_fraud_probability": true,
+          "financial_fraud_ground_truth": "unverified",
+          "limitations": [
+            "The result is decision support, not a guarantee of legitimacy or fraud.",
+            "The historical score measures SMS spam; it is not calibrated for fraud.",
+            "Static URL indicators do not establish maliciousness."
+          ]
+        },
+        "versions": {
+          "model_sha256": "c4ecdb4a09a260c74819baea567d145118a639e3756c3b0de151c1f7c46fce6d",
+          "indicator_catalogue": "financial-indicators-v1",
+          "risk_policy": "phase4-refined-risk-v1"
+        }
+      },
+      "feedback_http_status": 202,
+      "feedback_response": {
+        "feedback_id": "cd9a5058-ee7a-4f06-9a6c-d230d2bef343",
+        "status": "received_for_review"
+      }
+    },
+    {
+      "case_id": "fictional-link-warning",
+      "analysis_http_status": 200,
+      "analysis_response": {
+        "request_id": "c48f1d06aee14b5bb8cd1b00d6d7d5a6",
+        "analysis_id": "173f6789-d5f7-4458-acd0-00e60b926ad2",
+        "persistence_status": "stored",
+        "analysis_status": "completed",
+        "model_available": true,
+        "spam_classification": {
+          "prediction": "spam",
+          "score": 0.7167537592029727,
+          "score_type": "uncalibrated_probability",
+          "threshold": 0.5,
+          "calibration": "No post-hoc calibration; probability outputs remain uncalibrated",
+          "model_name": "logistic_regression",
+          "dataset_version": "uci-2026-12-24-phase2c"
+        },
+        "financial_risk": {
+          "policy_version": "phase4-refined-risk-v1",
+          "risk_level": "LOW_OBSERVED_RISK",
+          "risk_index": 0,
+          "risk_index_is_probability": false,
+          "summary": "No configured high-risk combination was detected; this does not establish that the message is safe.",
+          "text_indicator_points": 0,
+          "url_indicator_points": 0,
+          "spam_support_points": 0,
+          "text_group_scores": {
+            "institution_claim": 0
+          },
+          "url_evidence": [
+            {
+              "id": "URL_PRESENT",
+              "description": "One or more URLs were detected; presence alone is not evidence of maliciousness.",
+              "value": 1,
+              "points": 0
+            }
+          ],
+          "abstained": false
+        },
+        "financial_indicators": [
+          {
+            "id": "INSTITUTION_CLAIM",
+            "category": "claimed_sender_context",
+            "description": "The message presents itself as coming from a bank or credit union.",
+            "points": 0,
+            "source": "message_text"
+          }
+        ],
+        "url_analysis": {
+          "features": {
+            "url_present": 1,
+            "url_count": 1,
+            "url_total_length": 36,
+            "url_max_length": 36,
+            "https_url_count": 1,
+            "https_scheme_indicator": 1,
+            "ip_host_indicator": 0,
+            "punycode_indicator": 0,
+            "subdomain_count": 0,
+            "unusual_host_indicator": 0,
+            "userinfo_indicator": 0,
+            "nonstandard_port_indicator": 0,
+            "malformed_url_indicator": 0
+          },
+          "interpretation": "Structural URL indicators are static clues and do not establish maliciousness."
+        },
+        "model_explanation": {
+          "method": "logistic_regression_tfidf_character_contributions",
+          "interpretation": "Coefficient contributions explain historical SMS-spam log-odds. Character fragments are omitted to avoid exposing private vocabulary.",
+          "decision_logit": 0.9284157213979491,
+          "reconstructed_decision_logit": 0.9284157213979491,
+          "feature_count": 194,
+          "positive_contributions": [
+            {
+              "direction": "spam_supporting",
+              "contribution": 0.1387078352563788
+            },
+            {
+              "direction": "spam_supporting",
+              "contribution": 0.1387078352563788
+            },
+            {
+              "direction": "spam_supporting",
+              "contribution": 0.13818041780301968
+            },
+            {
+              "direction": "spam_supporting",
+              "contribution": 0.13818041780301968
+            },
+            {
+              "direction": "spam_supporting",
+              "contribution": 0.13818041780301968
+            },
+            {
+              "direction": "spam_supporting",
+              "contribution": 0.13818041780301968
+            },
+            {
+              "direction": "spam_supporting",
+              "contribution": 0.13818041780301968
+            },
+            {
+              "direction": "spam_supporting",
+              "contribution": 0.13790858990428836
+            }
+          ],
+          "negative_contributions": [
+            {
+              "direction": "ham_supporting",
+              "contribution": -0.03227565526666908
+            },
+            {
+              "direction": "ham_supporting",
+              "contribution": -0.030880371392967218
+            },
+            {
+              "direction": "ham_supporting",
+              "contribution": -0.030851528285222606
+            },
+            {
+              "direction": "ham_supporting",
+              "contribution": -0.0285712528810977
+            },
+            {
+              "direction": "ham_supporting",
+              "contribution": -0.02812683183980093
+            },
+            {
+              "direction": "ham_supporting",
+              "contribution": -0.02812683183980093
+            },
+            {
+              "direction": "ham_supporting",
+              "contribution": -0.02673801989228213
+            },
+            {
+              "direction": "ham_supporting",
+              "contribution": -0.022984753567158806
+            }
+          ]
+        },
+        "recommendations": [
+          {
+            "id": "VERIFY_OFFICIAL_CHANNEL",
+            "text": "FinGuard cannot verify who sent this message. Check through your bank's official app or contact details obtained independently, not details in the message."
+          },
+          {
+            "id": "AVOID_LINKS",
+            "text": "Do not open the message link; navigate to the official service independently."
+          }
+        ],
+        "processing_duration_ms": 3.886800001055235,
+        "component_duration_ms": {
+          "model_prediction_ms": 1.276700000744313,
+          "financial_rule_ms": 0.4778000002261251,
+          "static_url_ms": 0.40549999903305434,
+          "model_explanation_ms": 1.6605999990133569
+        },
+        "uncertainty": {
+          "model_score_is_not_fraud_probability": true,
+          "risk_index_is_not_fraud_probability": true,
+          "financial_fraud_ground_truth": "unverified",
+          "limitations": [
+            "The result is decision support, not a guarantee of legitimacy or fraud.",
+            "The historical score measures SMS spam; it is not calibrated for fraud.",
+            "Static URL indicators do not establish maliciousness."
+          ]
+        },
+        "versions": {
+          "model_sha256": "c4ecdb4a09a260c74819baea567d145118a639e3756c3b0de151c1f7c46fce6d",
+          "indicator_catalogue": "financial-indicators-v1",
+          "risk_policy": "phase4-refined-risk-v1"
+        }
+      },
+      "feedback_http_status": 202,
+      "feedback_response": {
+        "feedback_id": "96884d66-da98-4835-ac05-36bcfae9cc8f",
+        "status": "received_for_review"
+      }
+    }
+  ]
+}

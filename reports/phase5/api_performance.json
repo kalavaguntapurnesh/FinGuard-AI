@@ -1,0 +1,80 @@
+{
+  "measurement_boundary": "Real local HTTP via HTTPX to loopback Uvicorn; includes client and loopback overhead; excludes cold start from warm request latencies.",
+  "cold_start_to_ready_ms": 6669.148400000267,
+  "process_launch_to_ready_ms": 6669.148400000267,
+  "warm_single_request_ms": 67.9154000026756,
+  "workload": {
+    "message_source": "fictional static input",
+    "requests_per_client": 20,
+    "concurrency_levels": [
+      {
+        "concurrent_clients": 1,
+        "requests": 20,
+        "duration_seconds": 0.5698577000002842,
+        "throughput_requests_per_second": 35.09648110394933,
+        "successes": 20,
+        "errors": 0,
+        "error_rate": 0.0,
+        "latency_ms": {
+          "min": 20.201299998007016,
+          "median": 25.438350001422805,
+          "p95": 34.20826000110538,
+          "p99": 40.217732001692625,
+          "max": 41.720100001839455
+        }
+      },
+      {
+        "concurrent_clients": 5,
+        "requests": 100,
+        "duration_seconds": 2.61024279999765,
+        "throughput_requests_per_second": 38.31061233081077,
+        "successes": 100,
+        "errors": 0,
+        "error_rate": 0.0,
+        "latency_ms": {
+          "min": 81.23370000248542,
+          "median": 122.12910000016564,
+          "p95": 158.35907999789902,
+          "p99": 289.7363070027132,
+          "max": 302.4386999968556
+        }
+      },
+      {
+        "concurrent_clients": 10,
+        "requests": 200,
+        "duration_seconds": 4.755862999998499,
+        "throughput_requests_per_second": 42.053356036551754,
+        "successes": 200,
+        "errors": 0,
+        "error_rate": 0.0,
+        "latency_ms": {
+          "min": 146.99859999745968,
+          "median": 220.68764999858104,
+          "p95": 291.8549449994316,
+          "p99": 439.8833280004327,
+          "max": 475.71940000125323
+        }
+      }
+    ]
+  },
+  "hardware": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+    "logical_cpus": 12,
+    "physical_cpus": 6,
+    "ram_bytes": 34064781312,
+    "process_cpu_seconds_during_measurement": 12.609375,
+    "process_peak_rss_bytes_during_measurement": 223629312
+  },
+  "software": {
+    "python": "3.10.11",
+    "fastapi": "0.115.12",
+    "uvicorn": "0.34.0",
+    "httpx": "0.28.1"
+  },
+  "limitations": [
+    "Single local machine and one process; not production scalability evidence.",
+    "P99 values from these small samples are descriptive and unstable.",
+    "CPU and RSS include this benchmark client and server in one process."
+  ]
+}

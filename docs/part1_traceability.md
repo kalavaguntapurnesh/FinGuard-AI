@@ -1,0 +1,29 @@
+# Part 1 Traceability
+
+The original Part 1 SMS classification baseline is a **mandatory component** of FinGuard AI: SMS spam classification using TF-IDF and conventional machine-learning models. The project extends this foundation into financial-fraud risk assessment; extension work must not replace or omit the baseline.
+
+Formal approval status is **unconfirmed**. No individual Part 1 requirement identifier or professor approval is assumed. Exact original requirements must be extracted from the submitted Part 1 report and mapped before the implementation scope is treated as academically compliant. The report has not yet been transcribed into this matrix. This document is a continuity map, not proof of authorisation.
+
+| FinGuard area | Original Part 1 continuity | Extension | Academic compliance status |
+|---|---|---|---|
+| SMS classification (mandatory baseline) | UCI SMS Spam Collection, TF-IDF, NB/SVM | Logistic Regression and character TF-IDF comparisons | Proposed, original requirement details pending extraction |
+| Explainability | Explainable AI for SMS classification | Evidence-linked financial and URL explanations | Proposed |
+| Reproducibility | DVC, MLflow and pinned training | Broader dataset and system reproducibility | Proposed |
+| API | FastAPI | Hybrid risk API; feedback remains future work | Phase 5 local analysis, health, readiness, model-info and risk-info routes implemented; exact original requirement mapping still pending |
+| Deployment | Docker | Docker Compose, monitoring and database | Proposed |
+| New domain assessment | Not part of original baseline | Financial fraud, phishing and static URL indicators | Substantial-departure risk to document |
+
+The Part 1 assessment brief remains subject to verification. The substantial-departure academic compliance risk is unresolved; departures must be disclosed and formal confirmation sought through the appropriate academic process.
+
+## Phase 4 continuation
+
+Phase 4 preserves the mandatory SMS classification component and adds a separate financial-risk indicator/XAI layer. The locked E08 historical classifier remains unchanged. No hybrid result is represented as a replacement for or proof of the original SMS baseline. Formal approval and exact Part 1 requirement extraction remain outstanding.
+
+## Phase 5 continuation
+
+The local API integrates the Phase 4 service without changing its model, threshold or frozen risk policy. It is an implementation contribution to the integrated AI artefact, not evidence that exact Part 1 API requirements or formal academic approval have been confirmed. At the end of Phase 5, database, frontend and remaining integrations were deferred; Phase 6 added local persistence and Phase 7 added the customer frontend.
+
+## Phase 7 continuation
+
+The Phase 7 customer interface presents the existing SMS-spam baseline separately from financial-risk indicators and the backend hybrid outcome. It neither replaces nor retrains the original classifier. This integration does not resolve the academic compliance risk: formal approval remains unconfirmed, and exact original Part 1 requirements still need extraction from the submitted report. Administrator features remain explicitly deferred to Phase 8.
+

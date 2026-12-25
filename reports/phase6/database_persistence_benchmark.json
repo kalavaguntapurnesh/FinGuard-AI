@@ -1,0 +1,36 @@
+{
+  "all_http_requests_succeeded": true,
+  "analysis_records_cleaned_up": 21,
+  "concurrency": 1,
+  "database_name": "finguard_dev",
+  "evidence_type": "local persistence overhead comparison; not acceptance or production capacity evidence",
+  "hardware": {
+    "logical_cpu_count": 12,
+    "physical_memory_bytes": 34064781312,
+    "platform": "Windows-10-10.0.26300-SP0",
+    "process_cpu_seconds": 2.328125,
+    "process_peak_rss_bytes": 232312832,
+    "process_start_rss_bytes": 99463168,
+    "processor": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel"
+  },
+  "measured_requests_per_mode": 20,
+  "measurement_boundary": "Python FastAPI TestClient caller wall time around the in-process ASGI request; includes validation, inference, persistence where enabled, serialization and test-client overhead; excludes network transport.",
+  "postgresql_version": "16.13",
+  "raw_sms_saved": false,
+  "request_mix": "Fictional short bank-notification SMS without URLs.",
+  "results": {
+    "persistence_disabled": {
+      "median_client_observed_ms": 3.773499998715124,
+      "p95_client_observed_ms": 4.51046999951359,
+      "p99_client_observed_ms": 5.046574000734835,
+      "samples": 20
+    },
+    "persistence_enabled": {
+      "median_client_observed_ms": 7.221750000098837,
+      "p95_client_observed_ms": 8.122849999199389,
+      "p99_client_observed_ms": 8.237609999341657,
+      "samples": 20
+    }
+  },
+  "warmup_requests_per_mode": 1
+}

@@ -1,0 +1,5 @@
+/processed/**
+!/processed/**/
+!/processed/**/*.dvc
+!/processed/**/.gitkeep
+!/processed/**/.gitignore
