@@ -37,12 +37,12 @@ class FeedbackRecord(Base):
             name="ck_feedback_records_perceived_risk",
         ),
         CheckConstraint(
-            "review_status IN ('pending', 'reviewed', 'rejected')",
+            "review_status IN ('pending', 'reviewed', 'dismissed', 'needs_investigation')",
             name="ck_feedback_records_review_status",
         ),
         CheckConstraint(
             "review_outcome IS NULL OR review_outcome IN "
-            "('accepted', 'rejected', 'inconclusive')",
+            "('accepted', 'rejected', 'inconclusive', 'dismissed', 'needs_investigation')",
             name="ck_feedback_records_review_outcome",
         ),
         CheckConstraint(

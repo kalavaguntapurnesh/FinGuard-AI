@@ -1,0 +1,18 @@
+{
+  "phase": "10",
+  "docker_decision": "CONDITIONAL_COMPLETION",
+  "docker_client_version": "29.10.1",
+  "docker_compose_version": "v5.8.1",
+  "docker_daemon_available": false,
+  "compose_config_validated": true,
+  "images_built": false,
+  "containers_started": false,
+  "migrations_applied": false,
+  "live_frontend_verified": false,
+  "live_backend_verified": false,
+  "live_postgres_verified": false,
+  "restart_persistence_verified": false,
+  "protected_artifacts_unchanged": true,
+  "phase10_1_started": false,
+  "phase10_2_started": false
+}

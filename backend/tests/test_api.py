@@ -33,7 +33,7 @@ def test_root_health_ready_docs_and_openapi(client):
     spec = client.get("/openapi.json").json()
     assert "/api/v1/analyse" in spec["paths"]
     assert "/api/v1/feedback" in spec["paths"]
-    assert not any(path.startswith("/api/v1/admin/") for path in spec["paths"])
+    assert any(path.startswith("/api/v1/admin/") for path in spec["paths"])
     assert "/api/v1/model/info" in spec["paths"]
     assert "/api/v1/risk/info" in spec["paths"]
     assert "ErrorResponse" in (

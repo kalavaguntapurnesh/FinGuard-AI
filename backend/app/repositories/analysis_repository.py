@@ -65,6 +65,16 @@ def create_analysis_record(
         financial_indicator_ids=[
             str(item["id"]) for item in result["financial_indicators"]
         ],
+        threat_category_ids=[
+            str(item["id"])
+            for item in (
+                result.get("financial_threat_categories", {})
+                .get("observed_categories", [])
+            )
+        ],
+        threat_category_mapping_version=(
+            result.get("financial_threat_categories", {}).get("mapping_version")
+        ),
         feedback_capability_digest=capability_digest,
         feedback_capability_expires_at=capability_expires_at,
     )

@@ -1,0 +1,42 @@
+{
+  "freeze_timestamp": "2026-12-28T15:24:59.430657+00:00",
+  "git_revision": "4e240c128a6c7a2b9c72310aa5900e327c668933",
+  "heldout_evaluation_first_occurs_after_freeze": true,
+  "heldout_evaluation_completed": true,
+  "heldout_first_access": "2026-12-28T15:28:08.746107+00:00",
+  "heldout_metadata": {
+    "expected_count": 40,
+    "metadata_sha256": "689fb0088830e2b67a39df02a5e36b5207c527a6259991e7688101cffcf305bd",
+    "observed_metadata_count": 40,
+    "scope": "scenario IDs and template-family identifiers only",
+    "source_file": "data/synthetic/financial_scenarios.csv",
+    "template_families": 8,
+    "text_or_expected_outcomes_read": true,
+    "unique_ids": 40
+  },
+  "heldout_actual_distribution": {
+    "HIGH_RISK": 7,
+    "MEDIUM_RISK": 4,
+    "LOW_OBSERVED_RISK": 19,
+    "INSUFFICIENT_EVIDENCE": 10
+  },
+  "phase": "9",
+  "protected_checksums": {
+    "frozen_historical_test": "10dd4462990e51d128311c06dc77f8c1ebf22105038e0b266c1f5614c7913c84",
+    "historical_model": "c4ecdb4a09a260c74819baea567d145118a639e3756c3b0de151c1f7c46fce6d",
+    "refined_indicator_catalogue": "7ef5f08b94051db448052599ced856b8bb945d51f40d305be03c0069f512b094",
+    "refined_risk_config": "cb88aa809f0d889ecafd9a37e47cc00e4b1aa3adba7769b068872f26af2a818b",
+    "synthetic_dataset": "36bed6d371b738c9cb3e3b0fe83d2f3f54d13624d5d7b738e0c012729dc755a1",
+    "threat_category_mapping": "4a23c0d02828945113c41c6b6e2bc10e42bf03985da96cee7d0c1becf0beaa14"
+  },
+  "protocol_frozen": true,
+  "seed": 42,
+  "software": {
+    "numpy": "2.1.3",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "pytest": "8.3.4",
+    "python": "3.10.11",
+    "scikit_learn": "1.5.2"
+  },
+  "worktree_dirty": true
+}

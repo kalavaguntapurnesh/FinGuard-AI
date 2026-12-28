@@ -37,7 +37,45 @@ class FinancialIndicatorDetector:
         if not isinstance(catalogue, dict) or not isinstance(
             catalogue.get("rules"), list
         ):
-            raise ValueError("Financial indicator catalogue is malformed.")
+            if not isinstance(catalogue, dict) or not isinstance(
+                catalogue.get("base_catalogue"), str
+            ):
+                raise ValueError("Financial indicator catalogue is malformed.")
+            base_path = catalogue_path.parent / catalogue["base_catalogue"]
+            catalogue = yaml.safe_load(base_path.read_text(encoding="utf-8"))
+            if not isinstance(catalogue, dict):
+                raise ValueError("Base financial indicator catalogue is malformed.")
+            overrides = catalogue_path.read_text(encoding="utf-8")
+            override_catalogue = yaml.safe_load(overrides)
+            for rule_override in override_catalogue.get("rule_overrides", []):
+                rule_id = str(rule_override["id"])
+                for rule in catalogue["rules"]:
+                    if str(rule["id"]) == rule_id:
+                        rule.update(
+                            {
+                                key: value
+                                for key, value in rule_override.items()
+                                if key != "id"
+                            }
+                        )
+                        break
+                else:
+                    raise ValueError(
+                        f"Candidate override references unknown rule: {rule_id}"
+                    )
+            catalogue["rules"].extend(override_catalogue.get("additional_rules", []))
+            if "catalogue_version" in override_catalogue:
+                catalogue["catalogue_version"] = override_catalogue[
+                    "catalogue_version"
+                ]
+            if "suppress_safe_context_rules" in override_catalogue:
+                catalogue["suppress_safe_context_rules"] = override_catalogue[
+                    "suppress_safe_context_rules"
+                ]
+            if "suppress_safe_context_categories" in override_catalogue:
+                catalogue["suppress_safe_context_categories"] = override_catalogue[
+                    "suppress_safe_context_categories"
+                ]
         self.version = str(catalogue.get("catalogue_version", ""))
         self.default_rationale = str(
             catalogue.get(
@@ -53,6 +91,13 @@ class FinancialIndicatorDetector:
         )
         if not self.version:
             raise ValueError("Financial indicator catalogue has no version.")
+        self.suppress_safe_context_rules = bool(
+            catalogue.get("suppress_safe_context_rules", True)
+        )
+        self.suppress_safe_context_categories = {
+            str(item)
+            for item in catalogue.get("suppress_safe_context_categories", [])
+        }
         self.recommendations: dict[str, str] = {}
         for key, value in catalogue.get("recommendations", {}).items():
             if not isinstance(value, dict) or not isinstance(value.get("text"), str):
@@ -109,13 +154,19 @@ class FinancialIndicatorDetector:
         for rule in self.rules:
             if rule["requires_url"] and not url_features["url_present"]:
                 continue
-            if safe_context and rule["category"] in {
-                "secret_request",
-                "financial_data_request",
-                "payment_request",
-                "invoice_payment",
-                "linked_verification",
-            }:
+            if safe_context and (
+                (
+                    self.suppress_safe_context_rules
+                    and rule["category"] in {
+                        "secret_request",
+                        "financial_data_request",
+                        "payment_request",
+                        "invoice_payment",
+                        "linked_verification",
+                    }
+                )
+                or rule["category"] in self.suppress_safe_context_categories
+            ):
                 continue
             match = next(
                 (

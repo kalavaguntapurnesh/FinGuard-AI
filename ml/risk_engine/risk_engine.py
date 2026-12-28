@@ -27,6 +27,8 @@ class FinancialRiskEngine:
         self.url_policy = policy["url_points"]
         self.medium_minimum = int(self.score_policy["medium_minimum"])
         self.high_minimum = int(self.score_policy["high_minimum"])
+        self.combination_points = policy.get("combination_points", [])
+        self.context_poor = policy.get("context_poor", {})
         if not 0 <= self.medium_minimum < self.high_minimum <= 100:
             raise ValueError("Financial risk thresholds are inconsistent.")
 
@@ -58,6 +60,38 @@ class FinancialRiskEngine:
             )
         maximum = int(self.score_policy["maximum"])
         financial_points = min(maximum, sum(text_group_scores.values()))
+        matched_categories = {
+            str(item["category"]) for item in matched_indicators
+        }
+        matched_groups = {
+            str(item["group"]) for item in matched_indicators
+        }
+        combination_points = 0
+        combination_ids: list[str] = []
+        for combination in self.combination_points:
+            required_categories = {
+                str(item) for item in combination.get("categories", [])
+            }
+            required_groups = {
+                str(item) for item in combination.get("groups", [])
+            }
+            category_match = (
+                not required_categories
+                or required_categories.issubset(matched_categories)
+            )
+            group_match = (
+                not required_groups
+                or required_groups.issubset(matched_groups)
+            )
+            if category_match and group_match:
+                bonus = int(combination["points"])
+                if combination_points + bonus <= maximum:
+                    combination_points += bonus
+                    combination_ids.append(str(combination["id"]))
+        financial_points = min(
+            maximum,
+            financial_points + combination_points,
+        )
 
         url_group_scores: dict[str, int] = {}
         url_evidence: list[dict[str, Any]] = []
@@ -130,6 +164,29 @@ class FinancialRiskEngine:
             url_points = 0
             spam_support_points = 0
             score = 0
+        context_poor = False
+        weak_categories = {
+            str(item)
+            for item in self.context_poor.get("weak_categories", [])
+        }
+        strong_categories = {
+            str(item)
+            for item in self.context_poor.get("strong_categories", [])
+        }
+        if (
+            weak_categories
+            and matched_categories
+            and matched_categories.issubset(weak_categories)
+            and not (matched_categories & strong_categories)
+            and url_points == 0
+            and financial_points == 0
+        ):
+            account_only = matched_categories == {"account_context"}
+            institution_url_only = (
+                matched_categories == {"claimed_sender_context"}
+                and url_features["url_present"] == 1
+            )
+            context_poor = account_only or institution_url_only
         alphabetic_characters = sum(character.isalpha() for character in message)
         insufficient = (
             (
@@ -152,6 +209,7 @@ class FinancialRiskEngine:
                 and url_points == 0
                 and spam_prediction["prediction"] == "ham"
             )
+            or context_poor
         )
         if insufficient:
             level = "INSUFFICIENT_EVIDENCE"
@@ -179,6 +237,8 @@ class FinancialRiskEngine:
             "text_indicator_points": financial_points,
             "url_indicator_points": url_points,
             "spam_support_points": spam_support_points,
+            "combination_points": combination_points,
+            "combination_evidence": combination_ids,
             "text_group_scores": text_group_scores,
             "url_evidence": url_evidence,
             "abstained": insufficient,

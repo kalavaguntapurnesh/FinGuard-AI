@@ -1,0 +1,59 @@
+{
+  "phase": "9.1",
+  "protocol": "Original Part 1 requirements verification using existing implementation and evidence",
+  "dvc_status": "Prior Phase 4 and Phase 4.1 dependency/output drift remains; no reproduction",
+  "original_requirements": {
+    "PASS": 4,
+    "PARTIALLY_VERIFIED": 6,
+    "FAIL": 0,
+    "NOT_VERIFIED": 0,
+    "total": 10
+  },
+  "requirement_statuses": {
+    "FR-01": "PARTIALLY_VERIFIED",
+    "FR-02": "PASS",
+    "FR-03": "PARTIALLY_VERIFIED",
+    "MR-01": "PASS",
+    "MR-02": "PASS",
+    "NFR-01": "PASS",
+    "NFR-02": "PARTIALLY_VERIFIED",
+    "NFR-03": "PARTIALLY_VERIFIED",
+    "NFR-04": "PARTIALLY_VERIFIED",
+    "NFR-05": "PARTIALLY_VERIFIED"
+  },
+  "actual_metrics": {
+    "historical_spam_f1": 0.9491525423728814,
+    "historical_spam_recall": 0.9130434782608695,
+    "historical_false_positive_rate": 0.0014814814814814814,
+    "historical_test_support": 767,
+    "historical_tn": 674,
+    "historical_fp": 1,
+    "historical_fn": 8,
+    "historical_tp": 84,
+    "local_http_10_client_p95_ms": 291.8549449994316,
+    "local_http_10_client_successes": 200,
+    "local_http_10_client_errors": 0,
+    "invalid_payload_cases": 5,
+    "invalid_payload_status": 422,
+    "malformed_json_status": 400,
+    "unsupported_media_status": 415,
+    "oversized_request_status": 413,
+    "model_unavailable_status": 503,
+    "safety_response_cases": "documented",
+    "frontend_tests": 15,
+    "relevant_python_postgresql_tests": 50
+  },
+  "acceptance_decision": "CONDITIONAL_COMPLETION",
+  "heldout_evaluated": true,
+  "model_retraining": false,
+  "threshold_changed": false,
+  "heldout_labels_changed": false,
+  "phase10_started": false,
+  "final_test_outcomes": {
+    "relevant_backend_database_admin_tests": 50,
+    "frontend_tests": 15,
+    "pip_check": "pass",
+    "git_diff_check": "pass",
+    "dvc_status": "Phase 4 and Phase 4.1 dependency/output drift remains; no reproduction"
+  }
+}

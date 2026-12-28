@@ -1,0 +1,6 @@
+approach,exact_matches,denominator,agreement_rate,high_expected,high_under_escalation,high_to_medium,high_to_low,high_to_insufficient,abstentions,coverage
+E2,20,40,0.5,7,7,3,4,0,0,1.0
+E3,21,40,0.525,7,3,0,3,0,0,1.0
+E4,19,40,0.475,7,3,0,1,2,10,0.75
+E5,19,40,0.475,7,7,4,3,0,0,1.0
+E6,19,40,0.475,7,3,0,2,1,9,0.775

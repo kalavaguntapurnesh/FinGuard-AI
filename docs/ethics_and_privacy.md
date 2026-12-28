@@ -24,6 +24,10 @@ Feedback must be reviewed by an administrator. Feedback must not trigger automat
 
 Human participants require institutional ethics approval and informed consent. Collected feedback should be minimised and participant withdrawal honoured. If approval or access is unavailable, scenario-based validation is used and its limitations disclosed.
 
+## Phase 8 administrator oversight
+
+Phase 8 persists only derived category identifiers and review metadata. It does not persist raw message or URL content in the administrator dashboard. Administrator passwords are hashed and bearer sessions are stored only by digest. Dashboard counts are aggregated and must not be presented as real fraud incidents or production-scale evidence. Feedback review is structured human oversight; it does not become verified ground truth or trigger retraining.
+
 ## Responsible claims
 
 Results must distinguish spam classification from financial-fraud risk. Low observed risk must not be presented as confirmation that a message is safe. All evidence and probability claims must be traceable to measured outputs.

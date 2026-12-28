@@ -1,0 +1,109 @@
+mapping_version: financial-threat-categories-v1
+categories:
+  - id: BANK_IMPERSONATION
+    name: Bank impersonation indicators
+    description: Evidence suggests the message claims to represent a bank or financial institution.
+    indicator_ids:
+      - INSTITUTION_CLAIM
+    privacy_safe_explanation: The indicator reflects wording in the message, not verified sender identity.
+    recommendation_ids:
+      - VERIFY_OFFICIAL_CHANNEL
+
+  - id: ACCOUNT_RESTRICTION
+    name: Account restriction or suspension threats
+    description: Evidence suggests an account, card or banking access may be threatened or restricted.
+    indicator_ids:
+      - ACCOUNT_ACTION_THREAT
+      - SECURITY_REVIEW_PRESSURE
+      - ACCOUNT_VERIFICATION_REQUEST
+    privacy_safe_explanation: These patterns indicate account-pressure wording, not a confirmed account status.
+    recommendation_ids:
+      - CHECK_ACCOUNT_ACTIVITY
+      - VERIFY_OFFICIAL_CHANNEL
+
+  - id: PAYMENT_MONEY_TRANSFER
+    name: Payment and money-transfer scam indicators
+    description: Evidence suggests a request to pay, transfer or move money.
+    indicator_ids:
+      - PAYMENT_REQUEST
+      - MONEY_MOVEMENT_REQUEST
+      - INVOICE_PAYMENT_PRESSURE
+      - UPFRONT_FEE_OR_REFUND
+      - PAYEE_SETUP_PRESSURE
+    privacy_safe_explanation: The indicator reflects a payment or transfer request, not a verified fraudulent transaction.
+    recommendation_ids:
+      - DO_NOT_PAY_OR_TRANSFER
+      - VERIFY_OFFICIAL_CHANNEL
+
+  - id: CREDENTIAL_OTP_THEFT
+    name: Credential theft or OTP solicitation indicators
+    description: Evidence suggests the message requests a PIN, OTP, password or other secret.
+    indicator_ids:
+      - CREDENTIAL_REQUEST
+      - FINANCIAL_DATA_REQUEST
+      - PERSONAL_DATA_REQUEST
+      - SCREENSHOT_REQUEST
+      - DOCUMENT_REQUEST
+    privacy_safe_explanation: Legitimate OTP warnings and ordinary account notices are not treated as credential requests.
+    recommendation_ids:
+      - DO_NOT_SHARE_SECRETS
+      - VERIFY_OFFICIAL_CHANNEL
+
+  - id: SUSPICIOUS_TRANSACTION_ALERT
+    name: Suspicious transaction alert indicators
+    description: Evidence suggests a transaction, card charge or approval request is being used to pressure action.
+    indicator_ids:
+      - TRANSACTION_NOTICE
+      - CARD_TRANSACTION_LINK
+      - SMS_APPROVAL_REQUEST
+      - REPLY_REQUEST
+    privacy_safe_explanation: Transaction wording and reply requests are contextual indicators, not proof of fraudulent activity.
+    recommendation_ids:
+      - CHECK_ACCOUNT_ACTIVITY
+      - AVOID_SMS_APPROVAL
+
+  - id: FINANCIAL_PHISHING
+    name: Financial phishing or deceptive verification indicators
+    description: Evidence suggests deceptive verification, suspicious links, QR codes or unverified support contacts.
+    indicator_ids:
+      - LINKED_VERIFICATION
+      - QR_CODE_REQUEST
+      - FAKE_SUPPORT_CALLBACK
+      - PHONE_CONTACT_REQUEST
+      - BILL_ACTION_LINK
+      - ATTACHMENT_REQUEST
+    privacy_safe_explanation: Structural and pattern evidence do not confirm a sender or destination identity.
+    recommendation_ids:
+      - AVOID_LINKS
+      - VERIFY_OFFICIAL_CHANNEL
+      - TRUSTED_CONTACT_ONLY
+
+  - id: REFUND_COMPENSATION
+    name: Refund or compensation scam indicators
+    description: Evidence suggests a refund, prize or compensation is tied to a fee or money movement.
+    indicator_ids:
+      - UPFRONT_FEE_OR_REFUND
+      - MONEY_MOVEMENT_REQUEST
+    privacy_safe_explanation: The match indicates a refund or compensation request pattern, not verified fraud.
+    recommendation_ids:
+      - DO_NOT_PAY_OR_TRANSFER
+      - VERIFY_OFFICIAL_CHANNEL
+
+  - id: OTHER_SOCIAL_ENGINEERING
+    name: Other financial social-engineering indicators
+    description: Evidence suggests secrecy, authority, family pressure or other coercive social engineering.
+    indicator_ids:
+      - SECRECY_PRESSURE
+      - AUTHORITY_PRESSURE
+      - FAMILY_PRESSURE
+      - LOYALTY_BAIT
+    privacy_safe_explanation: Coercive language is an indicator of pressure, not proof of identity or intent.
+    recommendation_ids:
+      - PAUSE_AND_VERIFY
+      - TRUSTED_CONTACT_ONLY
+
+no_observed_category:
+  id: NO_OBSERVED_CATEGORY
+  name: No observed financial threat category
+  description: No supported financial threat category is evidenced by the matched indicators.
+  privacy_safe_explanation: This is not evidence that the message is safe.

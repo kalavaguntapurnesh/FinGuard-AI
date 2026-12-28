@@ -27,3 +27,23 @@ The local API integrates the Phase 4 service without changing its model, thresho
 
 The Phase 7 customer interface presents the existing SMS-spam baseline separately from financial-risk indicators and the backend hybrid outcome. It neither replaces nor retrains the original classifier. This integration does not resolve the academic compliance risk: formal approval remains unconfirmed, and exact original Part 1 requirements still need extraction from the submitted report. Administrator features remain explicitly deferred to Phase 8.
 
+## Phase 7.2 continuation
+
+Phase 7.2 refined only the separate financial-risk heuristic using 60 original and 20 supplementary development scenarios. It did not retrain or replace the locked SMS classifier, change the 0.5 threshold, inspect held-out scenarios or alter any Part 1 requirement identifier or acceptance criterion. The original risk configuration remains reproducible; the selected refined configuration is separately versioned for future evaluation.
+
+## Phase 7.3 continuation
+
+Phase 7.3 adds only presentation-layer financial threat categories derived from existing matched indicators. It does not change the classifier, TF-IDF, threshold, historical result, risk index, risk level or any Part 1 requirement.
+
+## Phase 8 continuation
+
+Phase 8 adds authentication, monitoring and human feedback review around the existing system without changing Part 1 model or requirement behavior.
+
+## Phase 9 continuation
+
+Phase 9 independently evaluates the frozen historical, contemporary and synthetic held-out evidence. It does not retrain or tune the classifier/risk engine or alter original requirement identifiers and acceptance criteria.
+
+## Phase 9.1 continuation
+
+Phase 9.1 performs a requirement-by-requirement verification of FR-01, FR-02, FR-03, MR-01, MR-02, NFR-01, NFR-02, NFR-03, NFR-04 and NFR-05. Actual evidence determines PASS, PARTIALLY_VERIFIED, FAIL or NOT_VERIFIED. No original acceptance criterion is changed. FR-01 and FR-03 remain partially verified where original corpus denominators are unavailable; NFR-02 remains partial outside the original Colab CPU environment; NFR-03 is partial until the original invalid corpus is recovered; NFR-04 remains partial while prior Phase 4 DVC lock drift exists; NFR-05 is partial pending formal privacy/security assurance.
+

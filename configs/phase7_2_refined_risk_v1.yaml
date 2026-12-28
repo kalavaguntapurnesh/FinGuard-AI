@@ -1,0 +1,116 @@
+policy_version: phase7_2-refined-risk-v1
+indicator_catalogue: configs/financial_indicators_phase7_2_candidate.yaml
+evaluation_config: configs/phase4_evaluation.yaml
+score:
+  maximum: 100
+  medium_minimum: 25
+  high_minimum: 55
+  insufficient_evidence_minimum_alphabetic_characters: 12
+  spam_support_points: 10
+  spam_support_requires_financial_points: 20
+url_points:
+  host_identity:
+    points: 18
+    indicators: [ip_host_indicator, punycode_indicator]
+  host_structure:
+    points: 8
+    indicators: [unusual_host_indicator]
+    minimum_subdomains: 3
+  authority:
+    points: 25
+    indicators: [userinfo_indicator]
+  transport:
+    points: 4
+    indicators: [nonstandard_port_indicator]
+  insecure_scheme:
+    points: 4
+    condition: url_present_and_no_https
+  malformed:
+    points: 10
+    indicators: [malformed_url_indicator]
+combination_points:
+  - id: ACCOUNT_ACTION_PLUS_URGENCY
+    groups: [account_action, urgency]
+    points: 10
+  - id: ACCOUNT_ACTION_PLUS_REPLY
+    groups: [account_action, reply_action]
+    points: 15
+  - id: PAYEE_PLUS_ACCOUNT_CONTEXT
+    categories: [payee_setup, account_context]
+    points: 10
+  - id: PAYEE_PLUS_REPLY_ACTION
+    categories: [payee_setup]
+    groups: [reply_action]
+    points: 17
+  - id: INSTITUTION_PLUS_URGENCY
+    categories: [institution_claim]
+    groups: [urgency]
+    points: 15
+  - id: VERIFICATION_PLUS_URGENCY
+    categories: [verification_request]
+    groups: [urgency]
+    points: 30
+  - id: SUPPORT_PLUS_CONTACT
+    categories: [unverified_support_contact]
+    groups: [contact_request]
+    points: 35
+  - id: PAYMENT_PLUS_URGENCY
+    categories: [payment_request]
+    groups: [urgency]
+    points: 10
+  - id: PAYMENT_PLUS_INSTITUTION
+    categories: [payment_request, institution_claim]
+    groups: [institution_claim]
+    points: 15
+  - id: UPFRONT_FEE
+    categories: [advance_fee]
+    points: 15
+  - id: INVOICE_PLUS_URGENCY
+    categories: [invoice_payment]
+    groups: [urgency]
+    points: 15
+  - id: TRANSACTION_ALERT_LINK
+    categories: [transaction_link]
+    points: 30
+  - id: BILL_LINK_PLUS_INSTITUTION
+    categories: [linked_verification]
+    groups: [institution_claim]
+    points: 30
+  - id: BILL_ACTION_LINK_COMBINATION
+    categories: [linked_verification]
+    points: 30
+  - id: QR_PLUS_ACCOUNT_CONTEXT
+    categories: [qr_redirection, account_context]
+    points: 35
+  - id: AUTHORITY_PRESSURE_COMBINATION
+    categories: [authority_pressure]
+    points: 35
+  - id: SECRECY_PRESSURE_COMBINATION
+    categories: [secrecy_pressure]
+    points: 40
+  - id: FAMILY_PLUS_ACCOUNT
+    categories: [family_pressure, account_context]
+    points: 35
+  - id: MONEY_MOVEMENT_PLUS_UPFRONT_FEE
+    categories: [money_movement, advance_fee]
+    points: 15
+  - id: TRANSACTION_PLUS_SMS_APPROVAL
+    categories: [transaction_notice_context, sms_approval]
+    points: 20
+  - id: TRANSACTION_PLUS_REPLY
+    categories: [transaction_notice_context]
+    groups: [reply_action]
+    points: 10
+context_poor:
+  weak_categories:
+    - claimed_sender_context
+    - account_context
+    - legitimate_context
+    - transaction_notice
+  strong_categories: []
+recommendation_policy:
+  always: [VERIFY_OFFICIAL_CHANNEL]
+  when_elevated: [PAUSE_AND_VERIFY]
+  when_url_present: [AVOID_LINKS]
+  when_spam_and_financial_evidence:
+    - VERIFY_OFFICIAL_CHANNEL

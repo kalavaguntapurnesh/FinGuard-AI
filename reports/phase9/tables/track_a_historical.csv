@@ -1,0 +1,11 @@
+configuration_id,model,feature,validation_spam_f1,test_spam_precision,test_spam_recall,test_spam_f1,test_false_positive_rate,test_accuracy,test_tn,test_fp,test_fn,test_tp
+E01,naive_bayes,word,0.9666666666666667,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A
+E02,naive_bayes,char,0.9777777777777777,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A
+E03,naive_bayes,combined,0.972972972972973,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A
+E04,linear_svm,word,0.9444444444444444,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A
+E05,linear_svm,char,0.9777777777777777,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A
+E06,linear_svm,combined,0.9608938547486033,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A
+E07,logistic_regression,word,0.9513513513513514,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A
+E08,logistic_regression,char,0.9836065573770492,0.9882352941176471,0.9130434782608695,0.9491525423728814,0.0014814814814814814,0.9882659713168188,674,1,8,84
+E09,logistic_regression,combined,0.972972972972973,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A
+D00,majority_dummy,none,0.0,N/A,N/A,N/A,N/A,0.8798955613577023,674,0,92,0

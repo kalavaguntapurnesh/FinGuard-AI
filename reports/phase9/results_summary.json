@@ -1,0 +1,617 @@
+{
+  "approach_results": {
+    "E2": {
+      "abstention": {
+        "count": 0,
+        "coverage": 1.0,
+        "denominator": 40,
+        "rate": 0.0
+      },
+      "agreement_wilson_95": [
+        0.35199278797099753,
+        0.6480072120290025
+      ],
+      "confusion_matrix": {
+        "HIGH_RISK": {
+          "HIGH_RISK": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "LOW_OBSERVED_RISK": 4,
+          "MEDIUM_RISK": 3
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "HIGH_RISK": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "LOW_OBSERVED_RISK": 10,
+          "MEDIUM_RISK": 0
+        },
+        "LOW_OBSERVED_RISK": {
+          "HIGH_RISK": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "LOW_OBSERVED_RISK": 19,
+          "MEDIUM_RISK": 0
+        },
+        "MEDIUM_RISK": {
+          "HIGH_RISK": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "LOW_OBSERVED_RISK": 3,
+          "MEDIUM_RISK": 1
+        }
+      },
+      "exact_agreement": {
+        "agreement": 0.5,
+        "denominator": 40,
+        "matched": 20,
+        "mismatched": 20
+      },
+      "over_escalation": {
+        "low_expected": 19,
+        "low_to_high": 0,
+        "rate": 0.0
+      },
+      "per_class_metrics": {
+        "HIGH_RISK": {
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 7
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 10
+        },
+        "LOW_OBSERVED_RISK": {
+          "f1": 0.6909090909090909,
+          "precision": 0.5277777777777778,
+          "predicted": 36,
+          "recall": 1.0,
+          "support": 19
+        },
+        "MEDIUM_RISK": {
+          "f1": 0.25,
+          "precision": 0.25,
+          "predicted": 4,
+          "recall": 0.25,
+          "support": 4
+        }
+      },
+      "under_escalation": {
+        "high_expected": 7,
+        "high_to_insufficient": 0,
+        "high_to_low": 4,
+        "high_to_medium": 3,
+        "rate": 1.0,
+        "total_under_escalation": 7
+      }
+    },
+    "E3": {
+      "abstention": {
+        "count": 0,
+        "coverage": 1.0,
+        "denominator": 40,
+        "rate": 0.0
+      },
+      "agreement_wilson_95": [
+        0.37497106853929735,
+        0.6706477044981831
+      ],
+      "confusion_matrix": {
+        "HIGH_RISK": {
+          "HIGH_RISK": 4,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "LOW_OBSERVED_RISK": 3,
+          "MEDIUM_RISK": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "HIGH_RISK": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "LOW_OBSERVED_RISK": 9,
+          "MEDIUM_RISK": 1
+        },
+        "LOW_OBSERVED_RISK": {
+          "HIGH_RISK": 1,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "LOW_OBSERVED_RISK": 17,
+          "MEDIUM_RISK": 1
+        },
+        "MEDIUM_RISK": {
+          "HIGH_RISK": 2,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "LOW_OBSERVED_RISK": 2,
+          "MEDIUM_RISK": 0
+        }
+      },
+      "exact_agreement": {
+        "agreement": 0.525,
+        "denominator": 40,
+        "matched": 21,
+        "mismatched": 19
+      },
+      "over_escalation": {
+        "low_expected": 19,
+        "low_to_high": 1,
+        "rate": 0.05263157894736842
+      },
+      "per_class_metrics": {
+        "HIGH_RISK": {
+          "f1": 0.5714285714285714,
+          "precision": 0.5714285714285714,
+          "predicted": 7,
+          "recall": 0.5714285714285714,
+          "support": 7
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 10
+        },
+        "LOW_OBSERVED_RISK": {
+          "f1": 0.6799999999999999,
+          "precision": 0.5483870967741935,
+          "predicted": 31,
+          "recall": 0.8947368421052632,
+          "support": 19
+        },
+        "MEDIUM_RISK": {
+          "f1": null,
+          "precision": 0.0,
+          "predicted": 2,
+          "recall": 0.0,
+          "support": 4
+        }
+      },
+      "under_escalation": {
+        "high_expected": 7,
+        "high_to_insufficient": 0,
+        "high_to_low": 3,
+        "high_to_medium": 0,
+        "rate": 0.42857142857142855,
+        "total_under_escalation": 3
+      }
+    },
+    "E4": {
+      "abstention": {
+        "count": 10,
+        "coverage": 0.75,
+        "denominator": 40,
+        "rate": 0.25
+      },
+      "agreement_wilson_95": [
+        0.32935229550181694,
+        0.6250289314607027
+      ],
+      "confusion_matrix": {
+        "HIGH_RISK": {
+          "HIGH_RISK": 4,
+          "INSUFFICIENT_EVIDENCE": 2,
+          "LOW_OBSERVED_RISK": 1,
+          "MEDIUM_RISK": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "HIGH_RISK": 1,
+          "INSUFFICIENT_EVIDENCE": 3,
+          "LOW_OBSERVED_RISK": 6,
+          "MEDIUM_RISK": 0
+        },
+        "LOW_OBSERVED_RISK": {
+          "HIGH_RISK": 1,
+          "INSUFFICIENT_EVIDENCE": 5,
+          "LOW_OBSERVED_RISK": 12,
+          "MEDIUM_RISK": 1
+        },
+        "MEDIUM_RISK": {
+          "HIGH_RISK": 2,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "LOW_OBSERVED_RISK": 2,
+          "MEDIUM_RISK": 0
+        }
+      },
+      "exact_agreement": {
+        "agreement": 0.475,
+        "denominator": 40,
+        "matched": 19,
+        "mismatched": 21
+      },
+      "over_escalation": {
+        "low_expected": 19,
+        "low_to_high": 1,
+        "rate": 0.05263157894736842
+      },
+      "per_class_metrics": {
+        "HIGH_RISK": {
+          "f1": 0.5333333333333333,
+          "precision": 0.5,
+          "predicted": 8,
+          "recall": 0.5714285714285714,
+          "support": 7
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "f1": 0.3,
+          "precision": 0.3,
+          "predicted": 10,
+          "recall": 0.3,
+          "support": 10
+        },
+        "LOW_OBSERVED_RISK": {
+          "f1": 0.6,
+          "precision": 0.5714285714285714,
+          "predicted": 21,
+          "recall": 0.631578947368421,
+          "support": 19
+        },
+        "MEDIUM_RISK": {
+          "f1": null,
+          "precision": 0.0,
+          "predicted": 1,
+          "recall": 0.0,
+          "support": 4
+        }
+      },
+      "under_escalation": {
+        "high_expected": 7,
+        "high_to_insufficient": 2,
+        "high_to_low": 1,
+        "high_to_medium": 0,
+        "rate": 0.42857142857142855,
+        "total_under_escalation": 3
+      }
+    },
+    "E5": {
+      "abstention": {
+        "count": 0,
+        "coverage": 1.0,
+        "denominator": 40,
+        "rate": 0.0
+      },
+      "agreement_wilson_95": [
+        0.32935229550181694,
+        0.6250289314607027
+      ],
+      "confusion_matrix": {
+        "HIGH_RISK": {
+          "HIGH_RISK": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "LOW_OBSERVED_RISK": 3,
+          "MEDIUM_RISK": 4
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "HIGH_RISK": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "LOW_OBSERVED_RISK": 10,
+          "MEDIUM_RISK": 0
+        },
+        "LOW_OBSERVED_RISK": {
+          "HIGH_RISK": 1,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "LOW_OBSERVED_RISK": 17,
+          "MEDIUM_RISK": 1
+        },
+        "MEDIUM_RISK": {
+          "HIGH_RISK": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "LOW_OBSERVED_RISK": 2,
+          "MEDIUM_RISK": 2
+        }
+      },
+      "exact_agreement": {
+        "agreement": 0.475,
+        "denominator": 40,
+        "matched": 19,
+        "mismatched": 21
+      },
+      "over_escalation": {
+        "low_expected": 19,
+        "low_to_high": 1,
+        "rate": 0.05263157894736842
+      },
+      "per_class_metrics": {
+        "HIGH_RISK": {
+          "f1": null,
+          "precision": 0.0,
+          "predicted": 1,
+          "recall": 0.0,
+          "support": 7
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 10
+        },
+        "LOW_OBSERVED_RISK": {
+          "f1": 0.6666666666666666,
+          "precision": 0.53125,
+          "predicted": 32,
+          "recall": 0.8947368421052632,
+          "support": 19
+        },
+        "MEDIUM_RISK": {
+          "f1": 0.36363636363636365,
+          "precision": 0.2857142857142857,
+          "predicted": 7,
+          "recall": 0.5,
+          "support": 4
+        }
+      },
+      "under_escalation": {
+        "high_expected": 7,
+        "high_to_insufficient": 0,
+        "high_to_low": 3,
+        "high_to_medium": 4,
+        "rate": 1.0,
+        "total_under_escalation": 7
+      }
+    },
+    "E6": {
+      "abstention": {
+        "count": 9,
+        "coverage": 0.775,
+        "denominator": 40,
+        "rate": 0.225
+      },
+      "agreement_wilson_95": [
+        0.32935229550181694,
+        0.6250289314607027
+      ],
+      "confusion_matrix": {
+        "HIGH_RISK": {
+          "HIGH_RISK": 4,
+          "INSUFFICIENT_EVIDENCE": 1,
+          "LOW_OBSERVED_RISK": 2,
+          "MEDIUM_RISK": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "HIGH_RISK": 0,
+          "INSUFFICIENT_EVIDENCE": 3,
+          "LOW_OBSERVED_RISK": 6,
+          "MEDIUM_RISK": 1
+        },
+        "LOW_OBSERVED_RISK": {
+          "HIGH_RISK": 1,
+          "INSUFFICIENT_EVIDENCE": 5,
+          "LOW_OBSERVED_RISK": 12,
+          "MEDIUM_RISK": 1
+        },
+        "MEDIUM_RISK": {
+          "HIGH_RISK": 2,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "LOW_OBSERVED_RISK": 2,
+          "MEDIUM_RISK": 0
+        }
+      },
+      "exact_agreement": {
+        "agreement": 0.475,
+        "denominator": 40,
+        "matched": 19,
+        "mismatched": 21
+      },
+      "over_escalation": {
+        "low_expected": 19,
+        "low_to_high": 1,
+        "rate": 0.05263157894736842
+      },
+      "per_class_metrics": {
+        "HIGH_RISK": {
+          "f1": 0.5714285714285714,
+          "precision": 0.5714285714285714,
+          "predicted": 7,
+          "recall": 0.5714285714285714,
+          "support": 7
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "f1": 0.3157894736842105,
+          "precision": 0.3333333333333333,
+          "predicted": 9,
+          "recall": 0.3,
+          "support": 10
+        },
+        "LOW_OBSERVED_RISK": {
+          "f1": 0.5853658536585366,
+          "precision": 0.5454545454545454,
+          "predicted": 22,
+          "recall": 0.631578947368421,
+          "support": 19
+        },
+        "MEDIUM_RISK": {
+          "f1": null,
+          "precision": 0.0,
+          "predicted": 2,
+          "recall": 0.0,
+          "support": 4
+        }
+      },
+      "under_escalation": {
+        "high_expected": 7,
+        "high_to_insufficient": 1,
+        "high_to_low": 2,
+        "high_to_medium": 0,
+        "rate": 0.42857142857142855,
+        "total_under_escalation": 3
+      }
+    }
+  },
+  "category_summary": {
+    "category_frequency": {
+      "ACCOUNT_RESTRICTION": 2,
+      "BANK_IMPERSONATION": 1,
+      "CREDENTIAL_OTP_THEFT": 1,
+      "FINANCIAL_PHISHING": 7
+    },
+    "independent_category_labels": "not_available",
+    "mapping_median_ms": 0.005900000132896821,
+    "mapping_p95_ms": 0.030230000152187117,
+    "multiple_category_scenarios": 2,
+    "no_category_scenarios": 31,
+    "observed_category_scenarios": 9,
+    "scenario_count": 40
+  },
+  "checksums": {
+    "category_mapping": "4a23c0d02828945113c41c6b6e2bc10e42bf03985da96cee7d0c1becf0beaa14",
+    "frozen_historical_test": "10dd4462990e51d128311c06dc77f8c1ebf22105038e0b266c1f5614c7913c84",
+    "historical_model": "c4ecdb4a09a260c74819baea567d145118a639e3756c3b0de151c1f7c46fce6d",
+    "original_indicators": "f5abcc0c8d9c32f4954e955a20fd425b524ca8c3f446e227db2414a58a789b6d",
+    "original_risk": "c1ce7bad69113ff982c4d095d97e4af9ccb72f4a276f53324fcd419479ba2a20",
+    "refined_indicators": "7ef5f08b94051db448052599ced856b8bb945d51f40d305be03c0069f512b094",
+    "refined_risk": "cb88aa809f0d889ecafd9a37e47cc00e4b1aa3adba7769b068872f26af2a818b",
+    "synthetic_dataset": "36bed6d371b738c9cb3e3b0fe83d2f3f54d13624d5d7b738e0c012729dc755a1"
+  },
+  "expected_distribution": {
+    "HIGH_RISK": 7,
+    "INSUFFICIENT_EVIDENCE": 10,
+    "LOW_OBSERVED_RISK": 19,
+    "MEDIUM_RISK": 4
+  },
+  "first_heldout_access_record": "reports/evidence/phase9_pre_evaluation_freeze.json",
+  "heldout_evaluated": true,
+  "indicator_coverage_original": {
+    "additional": [
+      "ACCOUNT_ACTION_THREAT",
+      "ACCOUNT_CONTEXT",
+      "ATTACHMENT_REQUEST",
+      "CREDENTIAL_REQUEST",
+      "FAKE_SUPPORT_CALLBACK",
+      "INSTITUTION_CLAIM",
+      "IP_HOST_INDICATOR",
+      "LEGITIMATE_TRANSACTION_NOTICE",
+      "LINKED_VERIFICATION",
+      "NONSTANDARD_PORT_INDICATOR",
+      "NON_HTTPS_SCHEME",
+      "PHONE_CONTACT_REQUEST",
+      "PUNYCODE_INDICATOR",
+      "SECURITY_REVIEW_PRESSURE",
+      "SUBDOMAIN_COUNT",
+      "TRANSACTION_NOTICE",
+      "URGENCY_PRESSURE",
+      "URL_PRESENT"
+    ],
+    "coverage": 0.6,
+    "expected_occurrences": 5,
+    "matched_occurrences": 3,
+    "missing": [
+      "SMS_APPROVAL_REQUEST",
+      "URL_PRESENT"
+    ]
+  },
+  "indicator_coverage_refined": {
+    "additional": [
+      "ACCOUNT_ACTION_THREAT",
+      "ACCOUNT_CONTEXT",
+      "ACCOUNT_VERIFICATION_REQUEST",
+      "ATTACHMENT_REQUEST",
+      "CREDENTIAL_REQUEST",
+      "FAKE_SUPPORT_CALLBACK",
+      "INSTITUTION_CLAIM",
+      "IP_HOST_INDICATOR",
+      "LEGITIMATE_TRANSACTION_NOTICE",
+      "LINKED_VERIFICATION",
+      "NONSTANDARD_PORT_INDICATOR",
+      "NON_HTTPS_SCHEME",
+      "PHONE_CONTACT_REQUEST",
+      "PUNYCODE_INDICATOR",
+      "SECURITY_REVIEW_PRESSURE",
+      "SMS_APPROVAL_REQUEST",
+      "SUBDOMAIN_COUNT",
+      "TRANSACTION_NOTICE",
+      "URGENCY_PRESSURE",
+      "URL_PRESENT"
+    ],
+    "coverage": 0.6,
+    "expected_occurrences": 5,
+    "matched_occurrences": 3,
+    "missing": [
+      "SMS_APPROVAL_REQUEST",
+      "URL_PRESENT"
+    ]
+  },
+  "paired_comparisons": [
+    {
+      "bootstrap": "not_run; 8 template families insufficient for broad generalisation",
+      "difference_right_minus_left": -2,
+      "left": "E3",
+      "left_correct": 21,
+      "right": "E4",
+      "right_correct": 19
+    },
+    {
+      "bootstrap": "not_run; 8 template families insufficient for broad generalisation",
+      "difference_right_minus_left": 0,
+      "left": "E4",
+      "left_correct": 19,
+      "right": "E6",
+      "right_correct": 19
+    },
+    {
+      "bootstrap": "not_run; 8 template families insufficient for broad generalisation",
+      "difference_right_minus_left": 0,
+      "left": "E5",
+      "left_correct": 19,
+      "right": "E6",
+      "right_correct": 19
+    },
+    {
+      "bootstrap": "not_run; 8 template families insufficient for broad generalisation",
+      "difference_right_minus_left": -2,
+      "left": "E3",
+      "left_correct": 21,
+      "right": "E6",
+      "right_correct": 19
+    }
+  ],
+  "partition": {
+    "heldout_count": 40,
+    "heldout_metadata_sha256": "689fb0088830e2b67a39df02a5e36b5207c527a6259991e7688101cffcf305bd",
+    "heldout_template_families": 8,
+    "heldout_text_and_outcomes_read": true,
+    "heldout_unique_ids": 40,
+    "partition_isolation_verified": true
+  },
+  "phase": "9",
+  "recommendation_coverage_original": {
+    "additional": [
+      "AVOID_DOCUMENT_UPLOAD",
+      "AVOID_LINKS",
+      "CHECK_ACCOUNT_ACTIVITY",
+      "DO_NOT_SHARE_SECRETS",
+      "PAUSE_AND_VERIFY",
+      "VERIFY_OFFICIAL_CHANNEL"
+    ],
+    "coverage": 0.6122448979591837,
+    "expected_occurrences": 49,
+    "matched_occurrences": 30,
+    "missing": [
+      "AVOID_LINKS",
+      "AVOID_SMS_APPROVAL",
+      "DO_NOT_SHARE_SECRETS",
+      "PAUSE_AND_VERIFY",
+      "REPORT_OR_BLOCK"
+    ]
+  },
+  "recommendation_coverage_refined": {
+    "additional": [
+      "AVOID_DOCUMENT_UPLOAD",
+      "AVOID_LINKS",
+      "AVOID_SMS_APPROVAL",
+      "CHECK_ACCOUNT_ACTIVITY",
+      "DO_NOT_SHARE_SECRETS",
+      "PAUSE_AND_VERIFY",
+      "VERIFY_OFFICIAL_CHANNEL"
+    ],
+    "coverage": 0.7346938775510204,
+    "expected_occurrences": 49,
+    "matched_occurrences": 36,
+    "missing": [
+      "AVOID_LINKS",
+      "AVOID_SMS_APPROVAL",
+      "DO_NOT_SHARE_SECRETS",
+      "PAUSE_AND_VERIFY",
+      "REPORT_OR_BLOCK"
+    ]
+  },
+  "scope": "exact 40 held-out synthetic scenarios"
+}

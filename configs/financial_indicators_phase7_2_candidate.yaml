@@ -1,0 +1,52 @@
+base_catalogue: financial_indicators.yaml
+catalogue_version: financial-indicators-phase7_2-candidate-v1
+suppress_safe_context_rules: false
+suppress_safe_context_categories:
+  - financial_data_request
+  - payment_request
+  - invoice_payment
+  - linked_verification
+
+rule_overrides:
+  - id: CREDENTIAL_REQUEST
+    pattern: '(?i)\b(?:send|share|reply(?:\s+with)?|provide|enter|confirm|verify|text|forward|disclose|ask|asks|need|needs|request|requests|authorise|authorize|complete|continue|finish|choose|set|create|reset)\b.{0,60}\b(?:otp|one[- ]time (?:passcode|password|code)|pin|password|passcode|security code|verification code|access code|code|security (?:question )?answers?|memorable word|cvv|cvc|username)\b|\b(?:otp|one[- ]time (?:passcode|password|code)|pin|password|passcode|security code|verification code|access code|code|security (?:question )?answers?|memorable word|cvv|cvc|username)\b.{0,50}\b(?:send|share|reply|provide|enter|confirm|verify|text|forward|disclose|ask|asks|need|needs|request|requests|authorise|authorize)\b|\bsend\b.{0,55}\b(?:it|here|pin|password|otp|code)\b'
+  - id: FINANCIAL_DATA_REQUEST
+    points: 55
+  - id: AUTHORITY_PRESSURE
+    points: 25
+  - id: FAMILY_PRESSURE
+    points: 20
+  - id: SMS_APPROVAL_REQUEST
+    pattern: '(?i)\b(?:reply|text|respond|send|confirm|cancel|block|stop)\b.{0,55}\b(?:yes|approve|confirm|cancel|block|stop)\b.{0,55}\b(?:transfer|payment|purchase|card|transaction|device|login|payee|account)\b|\b(?:transfer|payment|purchase|card|transaction|device|login|payee|account)\b.{0,55}\b(?:reply|text|respond|send|confirm|cancel|block|stop)\b|\bcancel\b.{0,35}\b(?:sms|text|reply)\b'
+  - id: REPLY_REQUEST
+    pattern: '(?i)\b(?:reply|text|respond)\s+(?:yes|no|n|confirm|stop|approve|decline|block|unlock)\b'
+  - id: UPFRONT_FEE_OR_REFUND
+    pattern: '(?i)\b(?:refund|reimbursement|compensation|prize|reward|release|claim|fees?|deposits?|charges?|tax|courier|estate)\b.{0,55}\b(?:fees?|charges?|tax|deposits?|payment|transfer|before|to|due|release|first)\b|\b(?:fees?|charges?|tax|deposits?|payment|transfer|courier|estate)\b.{0,55}\b(?:refund|reimbursement|compensation|prize|reward|release|claim|transfer|release|payment)\b|\b(?:fees?|deposits?|charges?|tax|courier|estate)\b.{0,45}\b(?:before|to)\b.{0,40}\b(?:transfer|release|refund|claim|payment)\b'
+
+additional_rules:
+  - id: ACCOUNT_VERIFICATION_REQUEST
+    name: Account Verification or Sign-in Request
+    category: verification_request
+    group: verification_request
+    points: 25
+    description: The message asks for sign-in or account verification outside a trusted route.
+    pattern: '(?i)\b(?:confirm|verify|renew|restore|reactivate|unlock|finish|complete)\b.{0,35}\b(?:sign.?in|login|verification|account|wallet|mobile banking)\b'
+    recommendations: [VERIFY_OFFICIAL_CHANNEL, PAUSE_AND_VERIFY]
+  - id: CARD_TRANSACTION_LINK
+    name: Card Transaction Link
+    category: transaction_link
+    group: transaction_link
+    points: 25
+    description: A card or transaction alert is coupled with a link.
+    pattern: '(?i)\b(?:card|account|transaction|payment|charge|purchase|withdrawal)\b.{0,55}\b(?:check|review|open|click|visit|verify|confirm)\b'
+    requires_url: true
+    recommendations: [AVOID_LINKS, VERIFY_OFFICIAL_CHANNEL, CHECK_ACCOUNT_ACTIVITY]
+  - id: BILL_ACTION_LINK
+    name: Bill or Invoice Action Link
+    category: linked_verification
+    group: linked_verification
+    points: 25
+    description: A bill or invoice message directs the recipient to open or act through a link.
+    pattern: '(?i)\b(?:bill|invoice|payment|settlement)\b.{0,55}\b(?:click|open|pay|settle|view|review)\b|\b(?:click|open|pay|settle|view|review)\b.{0,55}\b(?:bill|invoice|payment|settlement)\b'
+    requires_url: true
+    recommendations: [AVOID_LINKS, VERIFY_OFFICIAL_CHANNEL, DO_NOT_PAY_OR_TRANSFER]

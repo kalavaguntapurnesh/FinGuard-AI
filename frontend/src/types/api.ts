@@ -80,6 +80,8 @@ export interface FinancialRisk {
   text_indicator_points: number;
   url_indicator_points: number;
   spam_support_points: number;
+  combination_points?: number;
+  combination_evidence?: string[];
   text_group_scores: Record<string, number>;
   url_evidence: Array<Record<string, unknown>>;
   abstained: boolean;
@@ -110,6 +112,21 @@ export interface Recommendation {
   text: string;
 }
 
+export interface FinancialThreatCategory {
+  id: string;
+  name: string;
+  description: string;
+  supporting_indicator_ids: string[];
+  privacy_safe_explanation: string;
+  recommendation_ids: string[];
+}
+
+export interface FinancialThreatCategories {
+  mapping_version: string;
+  observed_categories: FinancialThreatCategory[];
+  no_observed_category: FinancialThreatCategory | null;
+}
+
 export interface Uncertainty {
   model_score_is_not_fraud_probability: boolean;
   risk_index_is_not_fraud_probability: boolean;
@@ -130,6 +147,7 @@ export interface AnalysisResponse {
   url_analysis: UrlAnalysis;
   model_explanation: ModelExplanation;
   recommendations: Recommendation[];
+  financial_threat_categories?: FinancialThreatCategories | null;
   processing_duration_ms: number;
   component_duration_ms: Record<string, number>;
   uncertainty: Uncertainty;

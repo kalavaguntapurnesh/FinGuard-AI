@@ -19,6 +19,13 @@ FinGuard AI is not a production banking security platform. It must not claim def
 - Phase 7 frontend implemented at the local prototype boundary: responsive React/TypeScript pages, the actual analysis/model/risk/health/readiness/feedback API contracts, accessible risk and explanation display, and fictional end-to-end demonstrations against the local database. The frontend permits only loopback API targets. Administrator login/review/metrics UI and routes remain explicitly deferred to Phase 8; Docker deployment and final system evaluation remain outstanding.
 - Phase 3 results measure historical SMS spam classification only; they do not establish financial-fraud detection performance.
 - Formal academic approval remains unconfirmed; exact original Part 1 requirements still need extraction from the submitted report.
+- Phase 7.1 official-dataset acquisition was blocked by Mendeley/S3 delivery failures; no payload-derived findings or external-data tuning were used.
+- Phase 7.2 selected a separately versioned refined risk configuration from development-only evidence: 54/60 exact agreement, zero high-risk under-escalation and 20/20 supplementary agreement. The historical model, 0.5 threshold, frozen UCI test and 40 held-out scenarios remain unchanged.
+- Phase 7.3 adds a presentation-only, multi-label financial threat category layer derived from existing matched indicators. It is optional in the analysis API, is rendered in the customer results page and does not change risk, spam, recommendation or model-explanation outputs.
+- Phase 8 adds a loopback-only administrator dashboard, PBKDF2-protected login, revocable bearer sessions, PostgreSQL monitoring aggregates and structured feedback review. It does not retrain models or alter historical/risk artifacts.
+- Phase 9 freezes and runs independent held-out synthetic evaluation. The actual held-out result is reported without tuning: refined hybrid 19/40, original hybrid 19/40 and rules-only 21/40. Real-world fraud and participant validation remain outside the evidence.
+- Phase 9.1 audits the ten original Part 1 requirements. The actual result is 4 PASS, 6 PARTIALLY_VERIFIED, 0 FAIL and 0 NOT_VERIFIED; missing original-fixture, Colab, human-participant and formal governance evidence remains explicit.
+- Phase 10 adds Docker Compose configuration for FastAPI, React, PostgreSQL and migrations. Docker client/Compose are installed, but live container execution is blocked by an unavailable Docker Desktop Linux engine daemon.
 
 ## Technology direction
 

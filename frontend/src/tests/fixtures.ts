@@ -70,9 +70,26 @@ export function analysisFixture(
       text_indicator_points: 15,
       url_indicator_points: 10,
       spam_support_points: 3,
+      combination_points: 0,
+      combination_evidence: [],
       text_group_scores: { urgency: 10 },
       url_evidence: [],
       abstained: riskLevel === "INSUFFICIENT_EVIDENCE",
+    },
+    financial_threat_categories: {
+      mapping_version: "fixture-threat-categories",
+      observed_categories: [
+        {
+          id: "SUSPICIOUS_TRANSACTION_ALERT",
+          name: "Suspicious transaction alert indicators",
+          description: "A fixture transaction alert is coupled with action pressure.",
+          supporting_indicator_ids: ["fixture-indicator"],
+          privacy_safe_explanation:
+            "Transaction wording is a contextual indicator, not proof of fraud.",
+          recommendation_ids: ["verify_official"],
+        },
+      ],
+      no_observed_category: null,
     },
     financial_indicators: [
       {

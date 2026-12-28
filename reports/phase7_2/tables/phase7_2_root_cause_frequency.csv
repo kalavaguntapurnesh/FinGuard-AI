@@ -1,0 +1,6 @@
+root_cause,original_count,candidate_count
+ambiguous_authored_expectation,0,3
+legitimate_context_suppression,1,1
+missing_evidence_grouping,6,2
+missing_financial_indicator,1,0
+threshold_or_weight_deficit,31,0

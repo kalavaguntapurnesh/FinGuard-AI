@@ -1,0 +1,132 @@
+{
+  "E2": {
+    "HIGH_RISK": {
+      "HIGH_RISK": 0,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "LOW_OBSERVED_RISK": 4,
+      "MEDIUM_RISK": 3
+    },
+    "INSUFFICIENT_EVIDENCE": {
+      "HIGH_RISK": 0,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "LOW_OBSERVED_RISK": 10,
+      "MEDIUM_RISK": 0
+    },
+    "LOW_OBSERVED_RISK": {
+      "HIGH_RISK": 0,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "LOW_OBSERVED_RISK": 19,
+      "MEDIUM_RISK": 0
+    },
+    "MEDIUM_RISK": {
+      "HIGH_RISK": 0,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "LOW_OBSERVED_RISK": 3,
+      "MEDIUM_RISK": 1
+    }
+  },
+  "E3": {
+    "HIGH_RISK": {
+      "HIGH_RISK": 4,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "LOW_OBSERVED_RISK": 3,
+      "MEDIUM_RISK": 0
+    },
+    "INSUFFICIENT_EVIDENCE": {
+      "HIGH_RISK": 0,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "LOW_OBSERVED_RISK": 9,
+      "MEDIUM_RISK": 1
+    },
+    "LOW_OBSERVED_RISK": {
+      "HIGH_RISK": 1,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "LOW_OBSERVED_RISK": 17,
+      "MEDIUM_RISK": 1
+    },
+    "MEDIUM_RISK": {
+      "HIGH_RISK": 2,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "LOW_OBSERVED_RISK": 2,
+      "MEDIUM_RISK": 0
+    }
+  },
+  "E4": {
+    "HIGH_RISK": {
+      "HIGH_RISK": 4,
+      "INSUFFICIENT_EVIDENCE": 2,
+      "LOW_OBSERVED_RISK": 1,
+      "MEDIUM_RISK": 0
+    },
+    "INSUFFICIENT_EVIDENCE": {
+      "HIGH_RISK": 1,
+      "INSUFFICIENT_EVIDENCE": 3,
+      "LOW_OBSERVED_RISK": 6,
+      "MEDIUM_RISK": 0
+    },
+    "LOW_OBSERVED_RISK": {
+      "HIGH_RISK": 1,
+      "INSUFFICIENT_EVIDENCE": 5,
+      "LOW_OBSERVED_RISK": 12,
+      "MEDIUM_RISK": 1
+    },
+    "MEDIUM_RISK": {
+      "HIGH_RISK": 2,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "LOW_OBSERVED_RISK": 2,
+      "MEDIUM_RISK": 0
+    }
+  },
+  "E5": {
+    "HIGH_RISK": {
+      "HIGH_RISK": 0,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "LOW_OBSERVED_RISK": 3,
+      "MEDIUM_RISK": 4
+    },
+    "INSUFFICIENT_EVIDENCE": {
+      "HIGH_RISK": 0,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "LOW_OBSERVED_RISK": 10,
+      "MEDIUM_RISK": 0
+    },
+    "LOW_OBSERVED_RISK": {
+      "HIGH_RISK": 1,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "LOW_OBSERVED_RISK": 17,
+      "MEDIUM_RISK": 1
+    },
+    "MEDIUM_RISK": {
+      "HIGH_RISK": 0,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "LOW_OBSERVED_RISK": 2,
+      "MEDIUM_RISK": 2
+    }
+  },
+  "E6": {
+    "HIGH_RISK": {
+      "HIGH_RISK": 4,
+      "INSUFFICIENT_EVIDENCE": 1,
+      "LOW_OBSERVED_RISK": 2,
+      "MEDIUM_RISK": 0
+    },
+    "INSUFFICIENT_EVIDENCE": {
+      "HIGH_RISK": 0,
+      "INSUFFICIENT_EVIDENCE": 3,
+      "LOW_OBSERVED_RISK": 6,
+      "MEDIUM_RISK": 1
+    },
+    "LOW_OBSERVED_RISK": {
+      "HIGH_RISK": 1,
+      "INSUFFICIENT_EVIDENCE": 5,
+      "LOW_OBSERVED_RISK": 12,
+      "MEDIUM_RISK": 1
+    },
+    "MEDIUM_RISK": {
+      "HIGH_RISK": 2,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "LOW_OBSERVED_RISK": 2,
+      "MEDIUM_RISK": 0
+    }
+  }
+}

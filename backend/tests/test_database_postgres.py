@@ -49,6 +49,7 @@ def test_postgres_migrated_schema_and_model_provenance(postgres_client):
         "audit_events",
         "feedback_records",
         "model_versions",
+        "admin_sessions",
         "alembic_version",
     }.issubset(set(inspector.get_table_names()))
     columns = {
@@ -56,6 +57,8 @@ def test_postgres_migrated_schema_and_model_provenance(postgres_client):
     }
     assert not {"message", "raw_message", "url", "raw_url"} & columns
     assert "feedback_capability_digest" in columns
+    assert "threat_category_ids" in columns
+    assert "threat_category_mapping_version" in columns
     with runtime.engine.connect() as connection:
         version = connection.execute(
             text("SELECT current_setting('server_version_num')::integer")

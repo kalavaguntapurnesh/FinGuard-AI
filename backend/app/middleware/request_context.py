@@ -126,6 +126,19 @@ class RequestContextMiddleware:
             self._log(scope, request_id, status_code, start)
 
     def _log(self, scope: dict[str, Any], request_id: str, status_code: int, start: float) -> None:
+        duration_ms = round((time.perf_counter() - start) * 1000, 3)
+        app = scope.get("app")
+        if app is not None:
+            telemetry = getattr(app.state, "http_telemetry", None)
+            if isinstance(telemetry, dict):
+                telemetry["durations"].append(duration_ms)
+                telemetry["status_counts"][str(status_code)] = (
+                    telemetry["status_counts"].get(str(status_code), 0) + 1
+                )
+                if status_code < 400:
+                    telemetry["success_count"] += 1
+                else:
+                    telemetry["failed_count"] += 1
         self.logger.info(
             "http_request",
             extra={
@@ -133,6 +146,6 @@ class RequestContextMiddleware:
                 "request_id": request_id,
                 "endpoint": f"{scope.get('method', '')} {scope.get('path', '')}",
                 "status_code": status_code,
-                "duration_ms": round((time.perf_counter() - start) * 1000, 3),
+                "duration_ms": duration_ms,
             },
         )

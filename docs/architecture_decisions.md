@@ -30,6 +30,16 @@ Trade-off: operational setup is more complex than a local store.
 
 Status: Implemented locally for Phase 6; external storage and production deployment are not configured.
 
+## ADR-005: Opaque revocable administrator sessions
+
+Decision: use PBKDF2-SHA256 password hashes and opaque bearer sessions stored only by SHA-256 digest.
+
+Reason: avoid plaintext passwords/tokens while keeping the local prototype independent of additional authentication infrastructure.
+
+Trade-off: bearer tokens remain in transient frontend memory and require server-side expiry/revocation; distributed token infrastructure and production MFA are not included.
+
+Status: Implemented locally in Phase 8.
+
 ## ADR-004: Raw SMS not stored by default
 
 Decision: store analysis metadata rather than raw message text unless explicitly justified.

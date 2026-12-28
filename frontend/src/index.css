@@ -1067,6 +1067,44 @@ select option {
   font-size: 0.67rem;
 }
 
+.threat-category-list {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.threat-category {
+  border: 1px solid rgba(203, 213, 225, 0.14);
+  border-left: 2px solid #5eead4;
+  border-radius: 0.25rem 0.7rem 0.7rem 0.25rem;
+  padding: 0.85rem;
+  background: rgba(7, 14, 27, 0.25);
+}
+
+.threat-category h3 {
+  margin: 0;
+  color: #dffaf6;
+  font-size: 0.86rem;
+}
+
+.threat-category-indicators {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.45rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.threat-category-indicators li {
+  border: 1px solid rgba(94, 234, 212, 0.22);
+  border-radius: 999px;
+  padding: 0.25rem 0.48rem;
+  color: #a7f3d0;
+  background: rgba(20, 184, 166, 0.06);
+  font-size: 0.68rem;
+}
+
 .empty-state {
   margin: 1rem 0 0;
   border: 1px dashed rgba(203, 213, 225, 0.22);
@@ -1189,6 +1227,199 @@ select option {
 
 .contribution-spam span { background: #fb7185; }
 .contribution-ham span { background: #38bdf8; }
+
+.admin-login-page {
+  max-width: 34rem;
+  margin: 2.5rem auto;
+}
+
+.admin-login-panel {
+  padding: 1.25rem;
+}
+
+.admin-login-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.admin-login-form label,
+.admin-dashboard-actions label {
+  display: grid;
+  gap: 0.4rem;
+  color: #c7d2e2;
+  font-size: 0.78rem;
+}
+
+.admin-login-form input,
+.admin-dashboard-actions select {
+  border: 1px solid rgba(203, 213, 225, 0.18);
+  border-radius: 0.55rem;
+  background: rgba(7, 14, 27, 0.72);
+  color: #edf5ff;
+  padding: 0.72rem;
+}
+
+.primary-button,
+.secondary-button,
+.admin-feedback-actions button {
+  border: 1px solid rgba(94, 234, 212, 0.24);
+  border-radius: 0.55rem;
+  background: rgba(20, 184, 166, 0.12);
+  color: #dffaf6;
+  padding: 0.65rem 0.82rem;
+  cursor: pointer;
+}
+
+.primary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-dashboard {
+  display: grid;
+  gap: 1rem;
+}
+
+.admin-dashboard-heading,
+.admin-dashboard-actions,
+.admin-two-column,
+.admin-feedback-actions,
+.admin-card-grid {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.admin-dashboard-actions {
+  justify-content: flex-end;
+}
+
+.admin-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.admin-stat {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem;
+}
+
+.admin-stat span {
+  color: #aab8ca;
+  font-size: 0.72rem;
+}
+
+.admin-stat strong {
+  color: #5eead4;
+  font-size: 1.25rem;
+}
+
+.admin-section {
+  padding: 1rem;
+}
+
+.admin-section h2 {
+  margin: 0 0 0.8rem;
+}
+
+.admin-section h3 {
+  margin: 0.4rem 0;
+  font-size: 0.82rem;
+}
+
+.admin-two-column {
+  align-items: flex-start;
+}
+
+.admin-two-column > div {
+  flex: 1 1 20rem;
+}
+
+.admin-category-list,
+.admin-health-list,
+.admin-feedback-list {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-category-list li,
+.admin-health-list li,
+.admin-feedback-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  border: 1px solid rgba(203, 213, 225, 0.12);
+  border-radius: 0.55rem;
+  padding: 0.75rem;
+  background: rgba(7, 14, 27, 0.28);
+}
+
+.admin-health-list li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+
+.admin-health-list small {
+  grid-column: 1 / -1;
+  color: #94a3b8;
+}
+
+.admin-feedback-list li {
+  align-items: center;
+}
+
+.admin-feedback-list li > div:first-child {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.admin-feedback-list small {
+  color: #94a3b8;
+}
+
+.admin-status,
+.admin-error,
+.admin-alert {
+  border-radius: 0.55rem;
+  padding: 0.75rem;
+}
+
+.admin-error,
+.admin-alert {
+  border: 1px solid rgba(251, 113, 133, 0.24);
+  color: #fecdd3;
+  background: rgba(136, 19, 55, 0.12);
+}
+
+@media (max-width: 900px) {
+  .admin-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .admin-card-grid {
+    grid-template-columns: 1fr;
+  }
+  .admin-dashboard-heading,
+  .admin-dashboard-actions {
+    align-items: stretch;
+  }
+  .admin-dashboard-actions {
+    flex-direction: column;
+  }
+  .admin-feedback-list li {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
 
 .recommendation-list {
   display: grid;

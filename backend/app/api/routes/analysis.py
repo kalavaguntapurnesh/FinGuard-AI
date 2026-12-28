@@ -199,6 +199,7 @@ def analyse(payload: AnalysisRequest, request: Request) -> AnalysisResponse:
         url_analysis=result["url_analysis"],
         model_explanation=explanation,
         recommendations=result["recommendations"],
+        financial_threat_categories=result.get("financial_threat_categories"),
         processing_duration_ms=result["processing_duration_ms"],
         component_duration_ms=result["component_duration_ms"],
         uncertainty=result["uncertainty"],

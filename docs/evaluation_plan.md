@@ -140,6 +140,37 @@ The Phase 5 configured request budget is a soft synchronous-analysis budget, che
 - Responsive/accessibility checks include keyboard navigation, semantic labels/statuses, reduced-motion styling, chart summaries and representative viewport overflow checks. They are not a complete independent WCAG 2.2 AA audit.
 - Phase 7 neither trains the classifier nor fits TF-IDF. It does not open or evaluate any of the 40 held-out synthetic scenarios. Administrator workflows remain deferred to Phase 8; system acceptance/load testing and comparative experimental evaluation remain in Phase 9.
 
+## Phase 7.2 development refinement boundary
+
+- Load only the 60 original development scenarios and 20 supplementary authored challenges.
+- Preserve the original 40-scenario held-out partition and never expose reserved message text or expectations.
+- Compare original and candidate risk configurations on identical development records.
+- Use ML-only, rules-only, hybrid-without-URL and complete-hybrid mappings with identical definitions.
+- Report exact agreement, four-level confusion matrices, high-risk under-escalation, low-risk over-escalation, abstention and coverage.
+- Select a candidate only for development evidence. Do not tune against held-out or external data.
+- The historical model, 0.5 threshold, TF-IDF fitting, UCI partitions and frozen test remain outside Phase 7.2.
+- Development findings are not real-world fraud accuracy or a production acceptance result.
+
+## Phase 7.3 category presentation boundary
+
+- Derive categories only from existing matched indicator IDs and existing recommendations.
+- Do not add detection rules, scores, thresholds or category probabilities.
+- Use 60 original and 20 supplementary development scenarios plus component fixtures only.
+- Verify single/multi/no-category behavior, legitimate context, determinism and API/UI compatibility.
+- Report category distributions and mapping consistency without claiming category classification accuracy.
+- Preserve Phase 7.2 risk agreement and hold-out boundaries.
+
+## Phase 9 held-out and system evaluation boundary
+
+- Freeze the protocol, metrics and approach definitions before reading held-out text or outcomes.
+- Evaluate exactly the 40 reserved synthetic scenarios and report the actual expected-risk distribution.
+- Reuse locked Track A historical results and Track B descriptive contemporary outputs.
+- Compare ML-only, rules-only, hybrid-without-URL, original hybrid and refined hybrid approaches.
+- Report exact agreement, confusion matrices, under/over-escalation, abstention and paired differences.
+- Treat insufficient evidence as abstention, not an ordinal risk level.
+- Report category observations descriptively where independent category labels are unavailable.
+- Preserve model, thresholds, configurations and held-out expectations after evaluation.
+
 ## Verification and validation
 
 Verification asks whether components meet specifications. Validation asks whether stakeholder tasks are appropriate and usable. Human-participant work requires institutional ethics approval. Scenario-based validation may be used if approved participant access is unavailable, with the limitation disclosed.

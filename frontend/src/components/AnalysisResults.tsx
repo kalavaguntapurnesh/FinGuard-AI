@@ -176,6 +176,84 @@ export function AnalysisResults({
         </p>
       </section>
 
+      <section className="panel result-section" aria-labelledby="threat-categories-heading">
+        <div className="section-icon-heading">
+          <span className="section-icon"><ShieldCheck size={19} /></span>
+          <div>
+            <p className="eyebrow">Evidence presentation</p>
+            <h2 id="threat-categories-heading">Observed Financial Threat Categories</h2>
+          </div>
+        </div>
+        {analysis.financial_threat_categories ? (
+          analysis.financial_threat_categories.observed_categories.length > 0 ? (
+            <div className="threat-category-list" role="list">
+              {analysis.financial_threat_categories.observed_categories.map((category) => {
+                const advice = analysis.recommendations.filter((recommendation) =>
+                  category.recommendation_ids.includes(recommendation.id),
+                );
+                return (
+                  <article
+                    className="threat-category"
+                    role="listitem"
+                    key={category.id}
+                  >
+                    <h3>{category.name}</h3>
+                    <p className="muted-copy">{category.description}</p>
+                    <p className="fine-print">{category.privacy_safe_explanation}</p>
+                    {category.supporting_indicator_ids.length > 0 && (
+                      <div>
+                        <strong>Supporting detected indicators</strong>
+                        <ul className="threat-category-indicators">
+                          {category.supporting_indicator_ids.map((indicatorId) => (
+                            <li key={indicatorId}>{indicatorId.replaceAll("_", " ")}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                    {advice.length > 0 && (
+                      <div>
+                        <strong>Protective advice</strong>
+                        <ul className="recommendation-list">
+                          {advice.map((recommendation) => (
+                            <li key={recommendation.id}>{recommendation.text}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          ) : analysis.financial_threat_categories.no_observed_category ? (
+            <div className="empty-state">
+              <strong>
+                {analysis.financial_threat_categories.no_observed_category.name}
+              </strong>
+              <p>
+                {analysis.financial_threat_categories.no_observed_category.description}
+              </p>
+              <p className="fine-print">
+                {analysis.financial_threat_categories.no_observed_category.privacy_safe_explanation}
+              </p>
+            </div>
+          ) : (
+            <p className="muted-copy">No supported threat category was observed.</p>
+          )
+        ) : risk.risk_level === "INSUFFICIENT_EVIDENCE" ? (
+          <p className="muted-copy">
+            Insufficient evidence: no supported financial threat category is asserted.
+          </p>
+        ) : (
+          <p className="muted-copy">
+            Financial threat categories are not available in this response.
+          </p>
+        )}
+        <p className="fine-print">
+          Categories describe observed evidence only. They do not confirm fraud,
+          sender identity or transaction authenticity.
+        </p>
+      </section>
+
       <section className="panel result-section" aria-labelledby="url-heading">
         <div className="section-icon-heading">
           <span className="section-icon"><ExternalLink size={19} /></span>

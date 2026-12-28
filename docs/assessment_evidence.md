@@ -61,3 +61,39 @@ This plan maps evidence to the assessment criteria. Evidence fields remain **Pen
 - Administrator authentication/review/metrics remain Phase 8 work. Phase 9 comparative/system testing, Docker deployment, final report and submission preparation remain outstanding.
 - The 40 held-out synthetic cases were not inspected or evaluated.
 
+## Phase 7.2 evidence status
+
+- Development-only error analysis, candidate indicator catalogue, candidate risk policy, ablation, confusion matrices and selection record are under `reports/phase7_2/` and `reports/evidence/phase7_2_*.md`.
+- The selected candidate changed exact development agreement from 21/60 to 54/60, reduced high-risk under-escalation from 32/49 to 0/49 and improved supplementary agreement from 18/20 to 20/20.
+- These values are authored-scenario development evidence, not real-world fraud accuracy.
+- No historical model, threshold, UCI partition, frozen test or held-out scenario was changed or evaluated.
+
+## Phase 8 evidence status
+
+- Protected administrator login/logout/session and monitoring/feedback routes are implemented and tested.
+- The dashboard uses persisted derived analysis, feedback, category and model metadata plus explicitly labelled process-local HTTP telemetry.
+- Migration `20261228_0003` adds session revocation and derived category fields; migration lifecycle and PostgreSQL tests pass locally.
+- A genuine loopback customer-analysis, feedback-review and administrator-dashboard workflow was demonstrated with fictional records.
+
+## Phase 9 evidence status
+
+- Protocol freeze and held-out first-access timestamp are recorded in `docs/phase9_evaluation_protocol.md` and `reports/evidence/phase9_pre_evaluation_freeze.json`.
+- Exactly 40 held-out scenarios were evaluated after the freeze.
+- Refined hybrid agreement was 19/40, original hybrid 19/40 and rules-only 21/40.
+- The refined hybrid produced 3/7 high-risk under-escalation and 9/40 abstentions.
+- Track A reuses the locked UCI test result; Track B remains descriptive and label-incompatible.
+- No held-out result was used to retrain or tune any model or risk configuration.
+
+## Phase 9.1 evidence status
+
+- The ten original Part 1 requirements were audited with a ten-row requirements-to-results matrix.
+- Actual status counts are 4 PASS, 6 PARTIALLY_VERIFIED, 0 FAIL and 0 NOT_VERIFIED.
+- No original acceptance criterion or historical result was changed.
+- Colab-environment P95 and human-participant decision-making evidence remain incomplete.
+
+## Phase 7.3 evidence status
+
+- A deterministic indicator-to-category mapping and customer-results section are implemented under `ml/risk_engine/threat_categories.py`, `configs/financial_threat_categories.yaml` and `frontend/src/components/AnalysisResults.tsx`.
+- Development category evaluation reports 54/60 exact risk agreement, 20/20 supplementary agreement and zero high-risk under-escalation.
+- Category observations are presentation evidence only, not independently verified fraud categories.
+

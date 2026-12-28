@@ -16,11 +16,25 @@ Submission deadline: **5 January 2027 at 14:00**. Dates below are planning targe
 | 4 January 2027 | Phase 10 — Report and demonstration recording | Finalise the 3,000-word report and record a demonstration no longer than 30 minutes. |
 | 5 January 2027, before 14:00 | Phase 10 — Final submission | Verify final ZIP/repository parity, commit identifier or tag, filenames and upload receipt. |
 
-## Current status (Phases 1–7 complete at the local prototype boundary; Phase 8 not started)
+## Current status (Phases 1–10 configuration complete; live container execution unverified)
+
+Phase 7.1 is complete with a NO-GO acquisition/inspection decision because the official Mendeley/S3 payload was unavailable. No external payload was added and no held-out scenario was evaluated.
+
+Phase 7.2 is complete at the development boundary. The refined risk candidate improved authored development agreement and eliminated the 32 total high-risk under-escalations without deterioration of the 20 supplementary challenges. The separate candidate configuration is frozen for later evaluation; the original configuration remains reproducible.
+
+Phase 7.3 is complete at the presentation boundary. It adds deterministic multi-label category observations from existing matched indicators to the API and customer results page. It does not alter risk, spam, recommendations or model explanations.
+
+Phase 8 is complete at the local prototype boundary. It adds administrator authentication, protected dashboard routes, persisted risk/category/feedback aggregates, process-local HTTP telemetry, system-health checks and structured feedback review.
+
+Phase 9 is complete at the synthetic experimental boundary. The protocol was frozen before held-out access, exactly 40 held-out scenarios were evaluated, and no application behavior was changed after observing the results. Refined hybrid held-out agreement was 19/40, equal to the original hybrid and below rules-only at 21/40.
+
+Phase 9.1 is complete as a requirements verification audit. The ten original requirements have 4 PASS, 6 PARTIALLY_VERIFIED, 0 FAIL and 0 NOT_VERIFIED.
+
+Phase 10 has configuration and validation evidence only. Docker/Compose syntax is valid, but live container build/start/migration/runtime evidence is blocked by an unavailable Docker Desktop Linux daemon. Phase 10.1 and Phase 10.2 have not started.
 
 Phase 2A source research, Phase 2B data engineering and Phase 2C quality corrections are complete. Phase 3 compared nine grouped-CV historical SMS pipelines and a majority baseline, locked one configuration from validation, evaluated it on the frozen test set, and recorded DVC/evidence outputs. Contemporary IMC25 prediction behavior is descriptive only because label compatibility is unresolved. UCI SMS Spam Collection and the IMC25 smishing artifact were processed with unified duplicate components, deduplicated external cohorts and frozen historical splits. The 2024 SMS Phishing Dataset remains deferred pending data-rights and privacy review. Phase 4 implements the local, development-only hybrid risk/XAI service. Phase 5 adds the local FastAPI API. Phase 6 adds PostgreSQL-backed derived analysis metadata, model provenance, capability-authorised structured feedback, schema migrations, retention and monitoring queries. Phase 7 adds the local React/TypeScript customer-facing application and actual API integration; its frontend tests and fictional API/database demonstrations are recorded in Phase 7 evidence. Administrator authentication, feedback review and metrics remain deferred to Phase 8; Docker deployment, final comparative/system evaluation and submission work remain outstanding. The 40 held-out scenarios remain untouched.
 
-The Phase 7 customer interface was implemented locally on 25 December 2026. Its 30 December roadmap date remains a planning target, not a claim that the original target date was met or changed. No Phase 8 administrator feature or Phase 9 system evaluation has been started.
+The Phase 7 customer interface was implemented locally on 25 December 2026. Its 30 December roadmap date remains a planning target, not a claim that the original target date was met or changed. Phase 8, Phase 9 and Phase 9.1 evidence are implemented locally; final submission and Docker work remain for later phases.
 
 ## Phase gates and dependencies
 

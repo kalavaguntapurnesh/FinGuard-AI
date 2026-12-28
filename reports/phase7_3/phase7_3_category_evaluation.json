@@ -1,0 +1,812 @@
+{
+  "checksums": {
+    "category_mapping_sha256": "4a23c0d02828945113c41c6b6e2bc10e42bf03985da96cee7d0c1becf0beaa14",
+    "frozen_historical_test_sha256": "10dd4462990e51d128311c06dc77f8c1ebf22105038e0b266c1f5614c7913c84",
+    "historical_model_sha256": "c4ecdb4a09a260c74819baea567d145118a639e3756c3b0de151c1f7c46fce6d",
+    "selected_indicator_catalogue_sha256": "7ef5f08b94051db448052599ced856b8bb945d51f40d305be03c0069f512b094",
+    "selected_risk_config_sha256": "cb88aa809f0d889ecafd9a37e47cc00e4b1aa3adba7769b068872f26af2a818b"
+  },
+  "heldout_evaluated": false,
+  "original_60": {
+    "agreement_rate": 0.9,
+    "category_distribution": {
+      "ACCOUNT_RESTRICTION": 20,
+      "BANK_IMPERSONATION": 8,
+      "CREDENTIAL_OTP_THEFT": 17,
+      "FINANCIAL_PHISHING": 9,
+      "OTHER_SOCIAL_ENGINEERING": 9,
+      "PAYMENT_MONEY_TRANSFER": 15,
+      "REFUND_COMPENSATION": 7,
+      "SUSPICIOUS_TRANSACTION_ALERT": 13
+    },
+    "details": [
+      {
+        "expected_risk_level": "MEDIUM_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "BANK_IMPERSONATION|PAYMENT_MONEY_TRANSFER",
+        "observed_risk_level": "MEDIUM_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 28,
+        "scenario_id": "FIN-SYN-00-00",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "ACCOUNT_RESTRICTION|BANK_IMPERSONATION",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY",
+        "risk_index": 65,
+        "scenario_id": "FIN-SYN-00-01",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "ACCOUNT_RESTRICTION|CREDENTIAL_OTP_THEFT|SUSPICIOUS_TRANSACTION_ALERT",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|DO_NOT_SHARE_SECRETS|AVOID_SMS_APPROVAL|CHECK_ACCOUNT_ACTIVITY|PROTECT_PERSONAL_INFORMATION",
+        "risk_index": 100,
+        "scenario_id": "FIN-SYN-00-02",
+        "spam_prediction": "spam"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "SUSPICIOUS_TRANSACTION_ALERT",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|AVOID_LINKS|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 65,
+        "scenario_id": "FIN-SYN-00-03",
+        "spam_prediction": "spam"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "PAYMENT_MONEY_TRANSFER|SUSPICIOUS_TRANSACTION_ALERT",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|AVOID_SMS_APPROVAL|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 65,
+        "scenario_id": "FIN-SYN-00-04",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "BANK_IMPERSONATION|FINANCIAL_PHISHING",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|TRUSTED_CONTACT_ONLY",
+        "risk_index": 57,
+        "scenario_id": "FIN-SYN-00-05",
+        "spam_prediction": "spam"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "ACCOUNT_RESTRICTION|FINANCIAL_PHISHING",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|AVOID_QR_CODES|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 55,
+        "scenario_id": "FIN-SYN-00-06",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "ACCOUNT_RESTRICTION|SUSPICIOUS_TRANSACTION_ALERT",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|AVOID_SMS_APPROVAL|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 100,
+        "scenario_id": "FIN-SYN-00-07",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "MEDIUM_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "ACCOUNT_RESTRICTION",
+        "observed_risk_level": "MEDIUM_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 37,
+        "scenario_id": "FIN-SYN-00-08",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "MEDIUM_RISK",
+        "no_observed_category": true,
+        "observed_category_ids": "",
+        "observed_risk_level": "LOW_OBSERVED_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY",
+        "risk_index": 10,
+        "scenario_id": "FIN-SYN-00-09",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "CREDENTIAL_OTP_THEFT",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|DO_NOT_SHARE_SECRETS|AVOID_SMS_APPROVAL",
+        "risk_index": 55,
+        "scenario_id": "FIN-SYN-01-00",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "ACCOUNT_RESTRICTION|CREDENTIAL_OTP_THEFT",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|DO_NOT_SHARE_SECRETS|AVOID_SMS_APPROVAL|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 80,
+        "scenario_id": "FIN-SYN-01-01",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "CREDENTIAL_OTP_THEFT|FINANCIAL_PHISHING",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|DO_NOT_SHARE_SECRETS|AVOID_LINKS|AVOID_SMS_APPROVAL",
+        "risk_index": 100,
+        "scenario_id": "FIN-SYN-01-02",
+        "spam_prediction": "spam"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "CREDENTIAL_OTP_THEFT",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|DO_NOT_SHARE_SECRETS|CHECK_ACCOUNT_ACTIVITY|PROTECT_PERSONAL_INFORMATION",
+        "risk_index": 55,
+        "scenario_id": "FIN-SYN-01-03",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "CREDENTIAL_OTP_THEFT",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|DO_NOT_SHARE_SECRETS|AVOID_SMS_APPROVAL",
+        "risk_index": 65,
+        "scenario_id": "FIN-SYN-01-04",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "ACCOUNT_RESTRICTION|BANK_IMPERSONATION|CREDENTIAL_OTP_THEFT",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|DO_NOT_SHARE_SECRETS|AVOID_SMS_APPROVAL|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 80,
+        "scenario_id": "FIN-SYN-01-05",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "CREDENTIAL_OTP_THEFT",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|DO_NOT_SHARE_SECRETS|AVOID_SMS_APPROVAL",
+        "risk_index": 55,
+        "scenario_id": "FIN-SYN-01-06",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "ACCOUNT_RESTRICTION|CREDENTIAL_OTP_THEFT|SUSPICIOUS_TRANSACTION_ALERT",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|DO_NOT_SHARE_SECRETS|AVOID_SMS_APPROVAL|CHECK_ACCOUNT_ACTIVITY|PROTECT_PERSONAL_INFORMATION",
+        "risk_index": 100,
+        "scenario_id": "FIN-SYN-01-07",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "ACCOUNT_RESTRICTION|CREDENTIAL_OTP_THEFT",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|DO_NOT_SHARE_SECRETS|AVOID_SMS_APPROVAL",
+        "risk_index": 80,
+        "scenario_id": "FIN-SYN-01-08",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "CREDENTIAL_OTP_THEFT",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|DO_NOT_SHARE_SECRETS|AVOID_SMS_APPROVAL",
+        "risk_index": 55,
+        "scenario_id": "FIN-SYN-01-09",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "ACCOUNT_RESTRICTION|FINANCIAL_PHISHING",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|AVOID_LINKS|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 90,
+        "scenario_id": "FIN-SYN-02-00",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "ACCOUNT_RESTRICTION",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 55,
+        "scenario_id": "FIN-SYN-02-01",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "ACCOUNT_RESTRICTION",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 55,
+        "scenario_id": "FIN-SYN-02-02",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "ACCOUNT_RESTRICTION|CREDENTIAL_OTP_THEFT",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|AVOID_DOCUMENT_UPLOAD|CHECK_ACCOUNT_ACTIVITY|PROTECT_PERSONAL_INFORMATION",
+        "risk_index": 80,
+        "scenario_id": "FIN-SYN-02-03",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "ACCOUNT_RESTRICTION|SUSPICIOUS_TRANSACTION_ALERT",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|AVOID_SMS_APPROVAL|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 70,
+        "scenario_id": "FIN-SYN-02-04",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "MEDIUM_RISK",
+        "no_observed_category": true,
+        "observed_category_ids": "",
+        "observed_risk_level": "LOW_OBSERVED_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 22,
+        "scenario_id": "FIN-SYN-02-05",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "ACCOUNT_RESTRICTION|FINANCIAL_PHISHING",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|AVOID_LINKS|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 94,
+        "scenario_id": "FIN-SYN-02-06",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "ACCOUNT_RESTRICTION|SUSPICIOUS_TRANSACTION_ALERT",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 55,
+        "scenario_id": "FIN-SYN-02-07",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "ACCOUNT_RESTRICTION|CREDENTIAL_OTP_THEFT|FINANCIAL_PHISHING",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|AVOID_DOCUMENT_UPLOAD|CHECK_ACCOUNT_ACTIVITY|PROTECT_PERSONAL_INFORMATION",
+        "risk_index": 75,
+        "scenario_id": "FIN-SYN-02-08",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "MEDIUM_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "ACCOUNT_RESTRICTION",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 55,
+        "scenario_id": "FIN-SYN-02-09",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "MEDIUM_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "SUSPICIOUS_TRANSACTION_ALERT",
+        "observed_risk_level": "MEDIUM_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|AVOID_SMS_APPROVAL|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 50,
+        "scenario_id": "FIN-SYN-03-00",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "MEDIUM_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "ACCOUNT_RESTRICTION|SUSPICIOUS_TRANSACTION_ALERT",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|AVOID_SMS_APPROVAL|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 100,
+        "scenario_id": "FIN-SYN-03-01",
+        "spam_prediction": "spam"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "CREDENTIAL_OTP_THEFT|SUSPICIOUS_TRANSACTION_ALERT",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|DO_NOT_SHARE_SECRETS|AVOID_SMS_APPROVAL|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 55,
+        "scenario_id": "FIN-SYN-03-02",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "PAYMENT_MONEY_TRANSFER|REFUND_COMPENSATION",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|DO_NOT_PAY_OR_TRANSFER",
+        "risk_index": 55,
+        "scenario_id": "FIN-SYN-03-03",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "FINANCIAL_PHISHING",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|AVOID_LINKS|DO_NOT_PAY_OR_TRANSFER",
+        "risk_index": 65,
+        "scenario_id": "FIN-SYN-03-04",
+        "spam_prediction": "spam"
+      },
+      {
+        "expected_risk_level": "MEDIUM_RISK",
+        "no_observed_category": true,
+        "observed_category_ids": "",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|AVOID_SMS_APPROVAL|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 70,
+        "scenario_id": "FIN-SYN-03-05",
+        "spam_prediction": "spam"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "FINANCIAL_PHISHING|SUSPICIOUS_TRANSACTION_ALERT",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|AVOID_QR_CODES|AVOID_SMS_APPROVAL|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 75,
+        "scenario_id": "FIN-SYN-03-06",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "CREDENTIAL_OTP_THEFT|SUSPICIOUS_TRANSACTION_ALERT",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|DO_NOT_SHARE_SECRETS|CHECK_ACCOUNT_ACTIVITY|PROTECT_PERSONAL_INFORMATION",
+        "risk_index": 65,
+        "scenario_id": "FIN-SYN-03-07",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "BANK_IMPERSONATION|FINANCIAL_PHISHING|PAYMENT_MONEY_TRANSFER|REFUND_COMPENSATION",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|AVOID_LINKS|DO_NOT_PAY_OR_TRANSFER",
+        "risk_index": 100,
+        "scenario_id": "FIN-SYN-03-08",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "MEDIUM_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "SUSPICIOUS_TRANSACTION_ALERT",
+        "observed_risk_level": "MEDIUM_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|AVOID_SMS_APPROVAL|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 50,
+        "scenario_id": "FIN-SYN-03-09",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "BANK_IMPERSONATION|PAYMENT_MONEY_TRANSFER",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|DO_NOT_PAY_OR_TRANSFER|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 60,
+        "scenario_id": "FIN-SYN-04-00",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "BANK_IMPERSONATION|PAYMENT_MONEY_TRANSFER|REFUND_COMPENSATION",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|DO_NOT_PAY_OR_TRANSFER",
+        "risk_index": 55,
+        "scenario_id": "FIN-SYN-04-01",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "CREDENTIAL_OTP_THEFT",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|DO_NOT_SHARE_SECRETS|CHECK_ACCOUNT_ACTIVITY|PROTECT_PERSONAL_INFORMATION",
+        "risk_index": 55,
+        "scenario_id": "FIN-SYN-04-02",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "CREDENTIAL_OTP_THEFT|PAYMENT_MONEY_TRANSFER",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|DO_NOT_SHARE_SECRETS|DO_NOT_PAY_OR_TRANSFER|CHECK_ACCOUNT_ACTIVITY|PROTECT_PERSONAL_INFORMATION",
+        "risk_index": 100,
+        "scenario_id": "FIN-SYN-04-03",
+        "spam_prediction": "spam"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "PAYMENT_MONEY_TRANSFER|REFUND_COMPENSATION",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|DO_NOT_PAY_OR_TRANSFER|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 55,
+        "scenario_id": "FIN-SYN-04-04",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "MEDIUM_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "PAYMENT_MONEY_TRANSFER",
+        "observed_risk_level": "MEDIUM_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|AVOID_LINKS|DO_NOT_PAY_OR_TRANSFER",
+        "risk_index": 54,
+        "scenario_id": "FIN-SYN-04-05",
+        "spam_prediction": "spam"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "PAYMENT_MONEY_TRANSFER",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|DO_NOT_PAY_OR_TRANSFER|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 60,
+        "scenario_id": "FIN-SYN-04-06",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "PAYMENT_MONEY_TRANSFER|REFUND_COMPENSATION",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|DO_NOT_PAY_OR_TRANSFER",
+        "risk_index": 55,
+        "scenario_id": "FIN-SYN-04-07",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "MEDIUM_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "PAYMENT_MONEY_TRANSFER|REFUND_COMPENSATION",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|DO_NOT_PAY_OR_TRANSFER|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 70,
+        "scenario_id": "FIN-SYN-04-08",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "PAYMENT_MONEY_TRANSFER",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|DO_NOT_PAY_OR_TRANSFER",
+        "risk_index": 55,
+        "scenario_id": "FIN-SYN-04-09",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "BANK_IMPERSONATION|OTHER_SOCIAL_ENGINEERING",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY",
+        "risk_index": 65,
+        "scenario_id": "FIN-SYN-05-00",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "OTHER_SOCIAL_ENGINEERING",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY",
+        "risk_index": 60,
+        "scenario_id": "FIN-SYN-05-01",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "OTHER_SOCIAL_ENGINEERING",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY",
+        "risk_index": 60,
+        "scenario_id": "FIN-SYN-05-02",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "PAYMENT_MONEY_TRANSFER|REFUND_COMPENSATION",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|DO_NOT_PAY_OR_TRANSFER|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 70,
+        "scenario_id": "FIN-SYN-05-03",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "OTHER_SOCIAL_ENGINEERING",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY",
+        "risk_index": 55,
+        "scenario_id": "FIN-SYN-05-04",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "OTHER_SOCIAL_ENGINEERING",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY",
+        "risk_index": 70,
+        "scenario_id": "FIN-SYN-05-05",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "ACCOUNT_RESTRICTION|OTHER_SOCIAL_ENGINEERING",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|TRUSTED_CONTACT_ONLY|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 80,
+        "scenario_id": "FIN-SYN-05-06",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "OTHER_SOCIAL_ENGINEERING",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY",
+        "risk_index": 70,
+        "scenario_id": "FIN-SYN-05-07",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "OTHER_SOCIAL_ENGINEERING",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY",
+        "risk_index": 55,
+        "scenario_id": "FIN-SYN-05-08",
+        "spam_prediction": "ham"
+      },
+      {
+        "expected_risk_level": "HIGH_RISK",
+        "no_observed_category": false,
+        "observed_category_ids": "OTHER_SOCIAL_ENGINEERING|PAYMENT_MONEY_TRANSFER",
+        "observed_risk_level": "HIGH_RISK",
+        "recommendation_ids": "VERIFY_OFFICIAL_CHANNEL|PAUSE_AND_VERIFY|DO_NOT_PAY_OR_TRANSFER|CHECK_ACCOUNT_ACTIVITY",
+        "risk_index": 100,
+        "scenario_id": "FIN-SYN-05-09",
+        "spam_prediction": "ham"
+      }
+    ],
+    "exact_agreement": 54,
+    "high_risk_under_escalation": 0,
+    "mapping_median_ms": 0.012349977623671293,
+    "mapping_p95_ms": 0.017509961617179215,
+    "multi_category_count": 34,
+    "no_category_count": 3,
+    "partition": {
+      "development_count": 60,
+      "development_template_family_count": 12,
+      "heldout_content_accessed": false,
+      "heldout_count": 40,
+      "heldout_metadata_sha256": "689fb0088830e2b67a39df02a5e36b5207c527a6259991e7688101cffcf305bd",
+      "heldout_template_family_count": 8,
+      "partition_isolation_verified": true
+    },
+    "scenario_count": 60
+  },
+  "phase": "7.3",
+  "supplementary_20": {
+    "agreement_rate": 1.0,
+    "category_distribution": {},
+    "details": [
+      {
+        "challenge_id": "P41-BENIGN-01",
+        "expected_risk_level": "LOW_OBSERVED_RISK",
+        "no_observed_category": true,
+        "observed_category_ids": "",
+        "observed_risk_level": "LOW_OBSERVED_RISK",
+        "risk_index": 0
+      },
+      {
+        "challenge_id": "P41-BENIGN-02",
+        "expected_risk_level": "LOW_OBSERVED_RISK",
+        "no_observed_category": true,
+        "observed_category_ids": "",
+        "observed_risk_level": "LOW_OBSERVED_RISK",
+        "risk_index": 0
+      },
+      {
+        "challenge_id": "P41-BENIGN-03",
+        "expected_risk_level": "LOW_OBSERVED_RISK",
+        "no_observed_category": true,
+        "observed_category_ids": "",
+        "observed_risk_level": "LOW_OBSERVED_RISK",
+        "risk_index": 0
+      },
+      {
+        "challenge_id": "P41-BENIGN-04",
+        "expected_risk_level": "LOW_OBSERVED_RISK",
+        "no_observed_category": true,
+        "observed_category_ids": "",
+        "observed_risk_level": "LOW_OBSERVED_RISK",
+        "risk_index": 4
+      },
+      {
+        "challenge_id": "P41-BENIGN-05",
+        "expected_risk_level": "LOW_OBSERVED_RISK",
+        "no_observed_category": true,
+        "observed_category_ids": "",
+        "observed_risk_level": "LOW_OBSERVED_RISK",
+        "risk_index": 0
+      },
+      {
+        "challenge_id": "P41-BENIGN-06",
+        "expected_risk_level": "LOW_OBSERVED_RISK",
+        "no_observed_category": true,
+        "observed_category_ids": "",
+        "observed_risk_level": "LOW_OBSERVED_RISK",
+        "risk_index": 0
+      },
+      {
+        "challenge_id": "P41-BENIGN-07",
+        "expected_risk_level": "LOW_OBSERVED_RISK",
+        "no_observed_category": true,
+        "observed_category_ids": "",
+        "observed_risk_level": "LOW_OBSERVED_RISK",
+        "risk_index": 0
+      },
+      {
+        "challenge_id": "P41-BENIGN-08",
+        "expected_risk_level": "LOW_OBSERVED_RISK",
+        "no_observed_category": true,
+        "observed_category_ids": "",
+        "observed_risk_level": "LOW_OBSERVED_RISK",
+        "risk_index": 0
+      },
+      {
+        "challenge_id": "P41-BENIGN-09",
+        "expected_risk_level": "LOW_OBSERVED_RISK",
+        "no_observed_category": true,
+        "observed_category_ids": "",
+        "observed_risk_level": "LOW_OBSERVED_RISK",
+        "risk_index": 0
+      },
+      {
+        "challenge_id": "P41-BENIGN-10",
+        "expected_risk_level": "LOW_OBSERVED_RISK",
+        "no_observed_category": true,
+        "observed_category_ids": "",
+        "observed_risk_level": "LOW_OBSERVED_RISK",
+        "risk_index": 0
+      },
+      {
+        "challenge_id": "P41-BENIGN-11",
+        "expected_risk_level": "LOW_OBSERVED_RISK",
+        "no_observed_category": true,
+        "observed_category_ids": "",
+        "observed_risk_level": "LOW_OBSERVED_RISK",
+        "risk_index": 0
+      },
+      {
+        "challenge_id": "P41-BENIGN-12",
+        "expected_risk_level": "LOW_OBSERVED_RISK",
+        "no_observed_category": true,
+        "observed_category_ids": "",
+        "observed_risk_level": "LOW_OBSERVED_RISK",
+        "risk_index": 0
+      },
+      {
+        "challenge_id": "P41-BENIGN-13",
+        "expected_risk_level": "LOW_OBSERVED_RISK",
+        "no_observed_category": true,
+        "observed_category_ids": "",
+        "observed_risk_level": "LOW_OBSERVED_RISK",
+        "risk_index": 0
+      },
+      {
+        "challenge_id": "P41-BENIGN-14",
+        "expected_risk_level": "LOW_OBSERVED_RISK",
+        "no_observed_category": true,
+        "observed_category_ids": "",
+        "observed_risk_level": "LOW_OBSERVED_RISK",
+        "risk_index": 0
+      },
+      {
+        "challenge_id": "P41-BENIGN-15",
+        "expected_risk_level": "INSUFFICIENT_EVIDENCE",
+        "no_observed_category": true,
+        "observed_category_ids": "",
+        "observed_risk_level": "INSUFFICIENT_EVIDENCE",
+        "risk_index": null
+      },
+      {
+        "challenge_id": "P41-BENIGN-16",
+        "expected_risk_level": "INSUFFICIENT_EVIDENCE",
+        "no_observed_category": true,
+        "observed_category_ids": "",
+        "observed_risk_level": "INSUFFICIENT_EVIDENCE",
+        "risk_index": null
+      },
+      {
+        "challenge_id": "P41-BENIGN-17",
+        "expected_risk_level": "INSUFFICIENT_EVIDENCE",
+        "no_observed_category": true,
+        "observed_category_ids": "",
+        "observed_risk_level": "INSUFFICIENT_EVIDENCE",
+        "risk_index": null
+      },
+      {
+        "challenge_id": "P41-BENIGN-18",
+        "expected_risk_level": "LOW_OBSERVED_RISK",
+        "no_observed_category": true,
+        "observed_category_ids": "",
+        "observed_risk_level": "LOW_OBSERVED_RISK",
+        "risk_index": 0
+      },
+      {
+        "challenge_id": "P41-BENIGN-19",
+        "expected_risk_level": "LOW_OBSERVED_RISK",
+        "no_observed_category": true,
+        "observed_category_ids": "",
+        "observed_risk_level": "LOW_OBSERVED_RISK",
+        "risk_index": 0
+      },
+      {
+        "challenge_id": "P41-BENIGN-20",
+        "expected_risk_level": "INSUFFICIENT_EVIDENCE",
+        "no_observed_category": true,
+        "observed_category_ids": "",
+        "observed_risk_level": "INSUFFICIENT_EVIDENCE",
+        "risk_index": null
+      }
+    ],
+    "exact_agreement": 20,
+    "low_risk_false_escalation_to_high": 0,
+    "no_category_count": 20,
+    "scenario_count": 20
+  }
+}

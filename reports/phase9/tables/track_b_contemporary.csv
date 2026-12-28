@@ -1,0 +1,3 @@
+cohort,records,predicted_spam,predicted_ham,predicted_spam_fraction,source_label_compatibility
+English contemporary cohort,11163,5243,5920,0.46967661023022483,unresolved; descriptive prediction behavior only
+English banking category subset,3916,1756,2160,0.4484167517875383,unresolved; descriptive prediction behavior only

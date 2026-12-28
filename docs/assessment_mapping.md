@@ -52,3 +52,35 @@ This matrix is a planning traceability aid. It does not claim that criteria or m
 | Screenshots | Actual local browser captures under `reports/phase7/screenshots/` | Captured with fictional messages only; no capability tokens or credentials |
 | Phase 8 and deployment | Administrator login/review/metrics and Docker | Explicitly deferred; not implemented in Phase 7 |
 
+## Phase 8 evidence status
+
+| Area | Evidence | Status |
+|---|---|---|
+| Authentication | PBKDF2 password hashes, opaque revocable sessions and failed-login protection | Implemented locally and tested |
+| Protected APIs | Overview, risk, category, performance, health and feedback routes | Implemented with bearer authentication |
+| Dashboard | React API-backed overview, risk, category, performance, health and feedback views | Implemented; genuine loopback screenshots captured |
+| Database | Revision `20261228_0003`, session table, category fields and expanded review states | Migrated in test/development loopback databases |
+| Human review | Structured pending/review/dismiss/investigate transitions and audit events | Implemented without online learning |
+
+## Phase 9 evidence status
+
+| Area | Evidence | Status |
+|---|---|---|
+| Protocol freeze | Timestamped protocol/config/freeze record before held-out access | Verified |
+| Historical Track A | Locked UCI test confusion counts and metrics | Reused without retraining |
+| Contemporary Track B | English and banking IMC25 prediction distributions | Descriptive only |
+| Held-out Track C | Exactly 40 scenarios across five approaches | Completed |
+| Held-out refined hybrid | 19/40 agreement; 3/7 high-risk under-escalation | Reported honestly |
+| Rules-only comparison | 21/40 agreement | Rules-only exceeded refined hybrid by 2 scenarios |
+| System and category evaluation | Live HTTP workflow and category summary | Completed at local prototype boundary |
+
+## Phase 7.3 evidence status
+
+| Area | Evidence | Status |
+|---|---|---|
+| Category design | Separate versioned indicator-to-category mapping for bank impersonation, account restriction, payment, credential, transaction, phishing, refund and social-engineering evidence | Implemented; no probabilities or fraud confirmation |
+| API integration | Optional backward-compatible `financial_threat_categories` field and updated OpenAPI schema | Implemented and backend-tested |
+| Frontend integration | Observed-category section with names, explanations, supporting indicators and protective advice | Implemented; 14 frontend tests passed |
+| Development verification | 60 original and 20 supplementary scenarios; risk agreement and category distribution retained | 54/60, 20/20 and 0 high-risk under-escalations |
+| Integrity | Frozen model/test/risk/catalogue checksums plus category-mapping checksum | Verified |
+

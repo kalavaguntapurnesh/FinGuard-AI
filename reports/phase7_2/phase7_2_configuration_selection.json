@@ -1,0 +1,12 @@
+{
+  "candidate_indicator_catalogue_checksum": "7ef5f08b94051db448052599ced856b8bb945d51f40d305be03c0069f512b094",
+  "candidate_risk_config_checksum": "cb88aa809f0d889ecafd9a37e47cc00e4b1aa3adba7769b068872f26af2a818b",
+  "decision": "SELECT REFINED CONFIGURATION",
+  "frozen_historical_test_checksum": "10dd4462990e51d128311c06dc77f8c1ebf22105038e0b266c1f5614c7913c84",
+  "heldout_evaluated": false,
+  "historical_threshold": 0.5,
+  "model_checksum": "c4ecdb4a09a260c74819baea567d145118a639e3756c3b0de151c1f7c46fce6d",
+  "original_risk_config_checksum": "c1ce7bad69113ff982c4d095d97e4af9ccb72f4a276f53324fcd419479ba2a20",
+  "selected_configuration": "phase7_2-refined-risk-v1",
+  "selected_indicator_catalogue": "financial-indicators-phase7_2-candidate-v1"
+}

@@ -1,0 +1,29 @@
+﻿{
+    "scope":  "fictional loopback HTTP end-to-end",
+    "customer_analysis":  {
+                              "category_ids":  [
+                                                   "BANK_IMPERSONATION",
+                                                   "FINANCIAL_PHISHING"
+                                               ],
+                              "persistence_status":  "stored",
+                              "risk_level":  "MEDIUM_RISK",
+                              "spam_prediction":  "spam",
+                              "analysis_status":  "completed",
+                              "recommendation_count":  4,
+                              "risk_index":  45
+                          },
+    "logout":  true,
+    "overview_before":  {
+                            "pending_feedback_count":  1,
+                            "persisted_analysis_count":  5
+                        },
+    "feedback":  {
+                     "review_status":  "reviewed",
+                     "review_outcome":  "inconclusive",
+                     "submitted":  "received_for_review"
+                 },
+    "overview_after":  {
+                           "pending_feedback_count":  0,
+                           "persisted_analysis_count":  5
+                       }
+}

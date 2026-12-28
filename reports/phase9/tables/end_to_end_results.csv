@@ -1,0 +1,15 @@
+workflow_step,actual_result
+customer_analysis,completed
+spam_prediction,spam
+risk_level,MEDIUM_RISK
+risk_index,45
+category_ids,BANK_IMPERSONATION|FINANCIAL_PHISHING
+recommendation_count,4
+persistence_status,stored
+feedback_submission,received_for_review
+administrator_login,succeeded
+feedback_review_status,reviewed
+feedback_review_outcome,inconclusive
+pending_feedback_before,1
+pending_feedback_after,0
+logout,succeeded

@@ -1,0 +1,6 @@
+metric,original,candidate,denominator
+exact_agreement,21,54,60
+high_risk_under_escalation,32,0,49
+supplementary_exact_agreement,18,20,20
+recommendation_coverage,0.7864077669902912,0.8252427184466019,author-written action occurrences
+indicator_coverage,0.8938053097345132,0.9203539823008849,mapped indicator occurrences

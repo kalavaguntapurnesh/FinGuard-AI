@@ -78,6 +78,8 @@ class FinancialRisk(BaseModel):
     text_indicator_points: int
     url_indicator_points: int
     spam_support_points: int
+    combination_points: int
+    combination_evidence: list[str]
     text_group_scores: dict[str, int]
     url_evidence: list[dict[str, Any]]
     abstained: bool
@@ -87,6 +89,33 @@ class Recommendation(BaseModel):
     model_config = ConfigDict(extra="forbid")
     id: str
     text: str
+
+
+class FinancialThreatCategory(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    id: str
+    name: str
+    description: str
+    supporting_indicator_ids: list[str]
+    privacy_safe_explanation: str
+    recommendation_ids: list[str]
+
+
+class NoObservedFinancialThreatCategory(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    id: str
+    name: str
+    description: str
+    supporting_indicator_ids: list[str]
+    privacy_safe_explanation: str
+    recommendation_ids: list[str]
+
+
+class FinancialThreatCategories(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    mapping_version: str
+    observed_categories: list[FinancialThreatCategory]
+    no_observed_category: NoObservedFinancialThreatCategory | None
 
 
 class Uncertainty(BaseModel):
@@ -118,6 +147,7 @@ class AnalysisResponse(BaseModel):
     url_analysis: UrlAnalysis
     model_explanation: ModelExplanation
     recommendations: list[Recommendation]
+    financial_threat_categories: FinancialThreatCategories | None = None
     processing_duration_ms: float
     component_duration_ms: dict[str, float]
     uncertainty: Uncertainty

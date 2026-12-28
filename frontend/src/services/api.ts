@@ -136,6 +136,25 @@ function isAnalysis(value: unknown): value is AnalysisResponse {
         ["spam_supporting", "ham_supporting"].includes(String(item.direction)) &&
         isFiniteNumber(item.contribution),
     );
+  const validThreatCategories = (categories: unknown) => {
+    if (categories === undefined || categories === null) return true;
+    if (!isRecord(categories)) return false;
+    if (!isString(categories.mapping_version)) return false;
+    if (!Array.isArray(categories.observed_categories)) return false;
+    const validCategory = (item: unknown) =>
+      isRecord(item) &&
+      isString(item.id) &&
+      isString(item.name) &&
+      isString(item.description) &&
+      isStringArray(item.supporting_indicator_ids) &&
+      isString(item.privacy_safe_explanation) &&
+      isStringArray(item.recommendation_ids);
+    if (!categories.observed_categories.every(validCategory)) return false;
+    return (
+      categories.no_observed_category === null ||
+      validCategory(categories.no_observed_category)
+    );
+  };
 
   return (
     isString(value.request_id) &&
@@ -162,6 +181,10 @@ function isAnalysis(value: unknown): value is AnalysisResponse {
     isFiniteNumber(risk.text_indicator_points) &&
     isFiniteNumber(risk.url_indicator_points) &&
     isFiniteNumber(risk.spam_support_points) &&
+    (risk.combination_points === undefined ||
+      isFiniteNumber(risk.combination_points)) &&
+    (risk.combination_evidence === undefined ||
+      isStringArray(risk.combination_evidence)) &&
     isNumericRecord(risk.text_group_scores) &&
     Array.isArray(risk.url_evidence) &&
     typeof risk.abstained === "boolean" &&
@@ -190,6 +213,7 @@ function isAnalysis(value: unknown): value is AnalysisResponse {
     value.recommendations.every(
       (item) => isRecord(item) && isString(item.id) && isString(item.text),
     ) &&
+    validThreatCategories(value.financial_threat_categories) &&
     isFiniteNumber(value.processing_duration_ms) &&
     isNumericRecord(value.component_duration_ms) &&
     isRecord(uncertainty) &&

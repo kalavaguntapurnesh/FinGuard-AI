@@ -172,6 +172,15 @@ class Settings(BaseSettings):
             "ALLOW_RETENTION_DELETION", "allow_retention_deletion"
         ),
     )
+    admin_session_ttl_minutes: int = Field(
+        default=480,
+        ge=5,
+        le=1440,
+        validation_alias=AliasChoices(
+            "ADMIN_SESSION_TTL_MINUTES",
+            "admin_session_ttl_minutes",
+        ),
+    )
 
     @field_validator("api_prefix")
     @classmethod

@@ -1,0 +1,6 @@
+approach,high_expected,total_under_escalation,high_to_medium,high_to_low,high_to_insufficient,rate
+E2,7,7,3,4,0,1.0
+E3,7,3,0,3,0,0.42857142857142855
+E4,7,3,0,1,2,0.42857142857142855
+E5,7,7,4,3,0,1.0
+E6,7,3,0,2,1,0.42857142857142855

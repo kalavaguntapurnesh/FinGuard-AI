@@ -1,0 +1,42 @@
+protocol:
+  seed: 42
+  freeze_timestamp: "2026-12-28T15:24:59.430657+00:00"
+  heldout_source: data/synthetic/financial_scenarios.csv
+  heldout_partition: test
+  heldout_expected_count: 40
+  heldout_expected_template_families: 8
+  heldout_metadata_sha256: "689fb0088830e2b67a39df02a5e36b5207c527a6259991e7688101cffcf305bd"
+
+artifacts:
+  model: models/phase3/selected_pipeline.joblib
+  frozen_test: data/processed/uci_sms_spam_test.csv
+  original_risk: configs/phase4_risk.yaml
+  original_indicators: configs/financial_indicators.yaml
+  refined_risk: configs/phase7_2_refined_risk_v1.yaml
+  refined_indicators: configs/financial_indicators_phase7_2_candidate.yaml
+  threat_categories: configs/financial_threat_categories.yaml
+  synthetic_dataset: data/synthetic/financial_scenarios.csv
+
+heldout:
+  expose_text_only_after_freeze: true
+  export_scenario_identifier_only: true
+  export_live_urls: false
+
+approaches:
+  - E2
+  - E3
+  - E4
+  - E5
+  - E6
+  - E7
+
+risk_levels:
+  - HIGH_RISK
+  - MEDIUM_RISK
+  - LOW_OBSERVED_RISK
+  - INSUFFICIENT_EVIDENCE
+
+missing_class_policy: "N/A"
+abstention_policy: "separate"
+paired_bootstrap: true
+bootstrap_resamples: 10000

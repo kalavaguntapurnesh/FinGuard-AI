@@ -24,8 +24,9 @@ APPLICATION_TABLES = {
     "audit_events",
     "feedback_records",
     "model_versions",
+    "admin_sessions",
 }
-EXPECTED_REVISION = "20261225_0002"
+EXPECTED_REVISION = "20261228_0003"
 
 
 def _assert_migrated(database_url: str) -> None:

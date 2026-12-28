@@ -1,0 +1,30 @@
+{
+  "scope": "fictional local loopback demonstration",
+  "heldout_evaluated": false,
+  "administrative_login_succeeded": true,
+  "customer_analysis_submitted": true,
+  "analysis_persisted": true,
+  "structured_feedback_submitted": true,
+  "feedback_reviewed": true,
+  "logout_succeeded": true,
+  "persisted_analysis_count_24h": 4,
+  "risk_distribution": {
+    "high": 0,
+    "medium": 3,
+    "low": 1,
+    "insufficient": 0
+  },
+  "spam_distribution": {
+    "spam": 3,
+    "ham": 1
+  },
+  "category_counts": {
+    "BANK_IMPERSONATION": 2,
+    "FINANCIAL_PHISHING": 2
+  },
+  "pending_feedback_after_review": 0,
+  "average_processing_duration_ms": 5.4,
+  "p95_processing_duration_ms": 9.2,
+  "http_error_rate": 0.0,
+  "historical_or_ground_truth_note": "Demonstration values are not real customer activity or confirmed fraud ground truth."
+}

@@ -107,3 +107,59 @@ def test_short_context_poor_message_is_insufficient():
 
     assert result["risk_level"] == "INSUFFICIENT_EVIDENCE"
     assert result["abstained"] is True
+
+
+def test_phase7_2_candidate_detects_imperative_pin_request_after_warning():
+    candidate_catalogue = ROOT / "configs" / "financial_indicators_phase7_2_candidate.yaml"
+    candidate_risk = ROOT / "configs" / "phase7_2_refined_risk_v1.yaml"
+    detector = FinancialIndicatorDetector(candidate_catalogue)
+    engine = FinancialRiskEngine(candidate_risk)
+    message = "Example Bank will never ask for your PIN. Send it here to reverse a charge."
+    url_features = extract_url_features(message)
+    indicators = detector.detect(message, url_features)
+    result = engine.assess(
+        message,
+        {"prediction": "ham"},
+        url_features,
+        indicators,
+    )
+
+    assert "CREDENTIAL_REQUEST" in {item["id"] for item in indicators}
+    assert result["risk_level"] == "HIGH_RISK"
+
+
+def test_phase7_2_candidate_preserves_legitimate_financial_notification():
+    candidate_catalogue = ROOT / "configs" / "financial_indicators_phase7_2_candidate.yaml"
+    candidate_risk = ROOT / "configs" / "phase7_2_refined_risk_v1.yaml"
+    detector = FinancialIndicatorDetector(candidate_catalogue)
+    engine = FinancialRiskEngine(candidate_risk)
+    message = "Fictional Northstar Bank approved a purchase of GBP 12.34."
+    url_features = extract_url_features(message)
+    indicators = detector.detect(message, url_features)
+    result = engine.assess(
+        message,
+        {"prediction": "ham"},
+        url_features,
+        indicators,
+    )
+
+    assert result["risk_level"] == "LOW_OBSERVED_RISK"
+
+
+def test_phase7_2_candidate_keeps_context_poor_url_ambiguous():
+    candidate_catalogue = ROOT / "configs" / "financial_indicators_phase7_2_candidate.yaml"
+    candidate_risk = ROOT / "configs" / "phase7_2_refined_risk_v1.yaml"
+    detector = FinancialIndicatorDetector(candidate_catalogue)
+    engine = FinancialRiskEngine(candidate_risk)
+    message = "Fictional Northstar Bank: https://reserved.example/status"
+    url_features = extract_url_features(message)
+    indicators = detector.detect(message, url_features)
+    result = engine.assess(
+        message,
+        {"prediction": "ham"},
+        url_features,
+        indicators,
+    )
+
+    assert result["risk_level"] == "INSUFFICIENT_EVIDENCE"
+    assert result["abstained"] is True

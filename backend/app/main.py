@@ -50,6 +50,13 @@ def create_app(
     app.state.analysis_semaphore = threading.BoundedSemaphore(
         app_settings.max_concurrent_analyses
     )
+    app.state.http_telemetry = {
+        "durations": [],
+        "status_counts": {},
+        "success_count": 0,
+        "failed_count": 0,
+    }
+    app.state.failed_admin_logins = {}
     app.include_router(build_router(app_settings.api_prefix))
 
     @app.get("/", tags=["service"])
@@ -150,8 +157,8 @@ def create_app(
         CORSMiddleware,
         allow_origins=app_settings.allowed_cors_origins,
         allow_credentials=False,
-        allow_methods=["GET", "POST", "OPTIONS"],
-        allow_headers=["Content-Type"],
+        allow_methods=["GET", "POST", "PATCH", "OPTIONS"],
+        allow_headers=["Content-Type", "Authorization"],
         expose_headers=["X-Request-ID"],
     )
     app.add_middleware(

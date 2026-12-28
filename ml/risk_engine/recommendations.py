@@ -11,6 +11,9 @@ import yaml
 class RecommendationBuilder:
     def __init__(self, catalogue_path: Path, policy_path: Path) -> None:
         catalogue = yaml.safe_load(catalogue_path.read_text(encoding="utf-8"))
+        if isinstance(catalogue, dict) and "base_catalogue" in catalogue:
+            base_path = catalogue_path.parent / str(catalogue["base_catalogue"])
+            catalogue = yaml.safe_load(base_path.read_text(encoding="utf-8"))
         policy = yaml.safe_load(policy_path.read_text(encoding="utf-8"))
         self.texts = {
             str(key): str(value["text"])

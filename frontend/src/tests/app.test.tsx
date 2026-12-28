@@ -134,6 +134,47 @@ describe("FinGuard frontend", () => {
     });
   });
 
+  it("renders observed financial threat categories with protective advice", async () => {
+    await submitFixture();
+    expect(
+      await screen.findByRole("heading", {
+        name: "Observed Financial Threat Categories",
+      }),
+    ).toBeVisible();
+    expect(
+      screen.getByRole("heading", {
+        name: "Suspicious transaction alert indicators",
+      }),
+    ).toBeVisible();
+    expect(screen.getAllByText(/fixture-indicator/i).length).toBeGreaterThan(0);
+    expect(
+      screen.getAllByText(/Verify using an independently obtained official channel/i).length,
+    ).toBeGreaterThan(0);
+  });
+
+  it("renders a no-observed-category outcome without claiming safety", async () => {
+    const fixture = analysisFixture("LOW_OBSERVED_RISK");
+    fixture.financial_threat_categories = {
+      mapping_version: "fixture-threat-categories",
+      observed_categories: [],
+      no_observed_category: {
+        id: "NO_OBSERVED_CATEGORY",
+        name: "No observed financial threat category",
+        description: "No supported category is evidenced.",
+        supporting_indicator_ids: [],
+        privacy_safe_explanation: "This is not evidence that the message is safe.",
+        recommendation_ids: [],
+      },
+    };
+    setupApi({ analysis: fixture });
+    await submitFixture();
+
+    expect(
+      await screen.findByText("No observed financial threat category"),
+    ).toBeVisible();
+    expect(screen.getByText(/not evidence that the message is safe/i)).toBeVisible();
+  });
+
   it("renders returned suspicious markup as inert text", async () => {
     const hostile = '<img src=x onerror="alert(1)">';
     const fixture = analysisFixture();
@@ -292,6 +333,16 @@ describe("FinGuard frontend", () => {
     await expect(analyseMessage("fictional message")).rejects.toMatchObject({
       code: "UNEXPECTED_RESPONSE",
     } satisfies Partial<ApiError>);
+  });
+
+  it("renders the administrator login route", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole("link", { name: /administrator/i }));
+    expect(
+      screen.getByRole("heading", { name: /administrator sign in/i }),
+    ).toBeVisible();
+    expect(screen.getByRole("button", { name: /sign in/i })).toBeVisible();
   });
 
   it("rejects non-loopback API targets to prevent sending SMS externally", () => {

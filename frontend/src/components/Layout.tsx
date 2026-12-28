@@ -3,6 +3,7 @@ import {
   ArrowUpRight,
   BookOpenText,
   CircleHelp,
+  KeyRound,
   FileSearch,
   Home,
   LockKeyhole,
@@ -22,6 +23,7 @@ const navigation = [
   { to: "/how-it-works", label: "How it works", icon: BookOpenText },
   { to: "/privacy", label: "Privacy", icon: LockKeyhole },
   { to: "/about", label: "About", icon: CircleHelp },
+  { to: "/admin", label: "Administrator", icon: KeyRound },
 ];
 
 function StatusPill({ status }: { status: ServiceStatus }) {

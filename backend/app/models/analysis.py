@@ -74,6 +74,12 @@ class AnalysisRecord(Base):
     financial_indicator_ids: Mapped[list[str]] = mapped_column(
         JSON_VALUE, nullable=False, default=list
     )
+    threat_category_ids: Mapped[list[str]] = mapped_column(
+        JSON_VALUE, nullable=False, default=list
+    )
+    threat_category_mapping_version: Mapped[str | None] = mapped_column(
+        String(100), nullable=True
+    )
     feedback_capability_digest: Mapped[str | None] = mapped_column(
         String(64), nullable=True, unique=True
     )

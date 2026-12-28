@@ -18,7 +18,7 @@ Implemented error messages do not echo SMS bodies or validation inputs. Request 
 
 - **Purpose:** Analyse an SMS and return spam classification, financial indicators, static URL evidence, risk outcome and protective guidance.
 - **Request schema:** `{ "message": "string (required, 1–2000 characters)" }`. Unknown fields are rejected.
-- **Response schema:** Typed JSON with `request_id`, nullable `analysis_id`, nullable one-time `feedback_capability`, `persistence_status` (`stored|unavailable|disabled`), `analysis_status`, `model_available`, `spam_classification` (prediction, score, score type, threshold and dataset/model identifiers), `financial_risk` (policy, level, nullable heuristic index, rationale, component scores, evidence and abstention), `financial_indicators`, `url_analysis` (structural indicators and interpretation), `model_explanation` (method and contribution values without character fragments), `recommendations`, component and total processing durations, uncertainty and version hashes/identifiers. The response does not contain raw message text or active URLs.
+- **Response schema:** Typed JSON with `request_id`, nullable `analysis_id`, nullable one-time `feedback_capability`, `persistence_status` (`stored|unavailable|disabled`), `analysis_status`, `model_available`, `spam_classification` (prediction, score, score type, threshold and dataset/model identifiers), `financial_risk` (policy, level, nullable heuristic index, rationale, component scores, evidence and abstention), `financial_indicators`, optional `financial_threat_categories` (mapping version, ordered observed category objects and an optional no-observed-category object), `url_analysis` (structural indicators and interpretation), `model_explanation` (method and contribution values without character fragments), `recommendations`, component and total processing durations, uncertainty and version hashes/identifiers. Categories contain stable IDs, names, descriptions, supporting indicator IDs and privacy-safe explanations; they do not contain probabilities or raw message text. The response does not contain raw message text or active URLs.
 - **Validation:** JSON object, non-empty string after whitespace check, configured 2,000-character ceiling, malformed JSON handled explicitly, extra fields rejected. URL analysis is static only. Spam and financial-risk outputs remain distinct.
 - **Authentication:** None in this local prototype. CORS is a browser-origin policy, not authentication. Rate limiting and abuse controls remain future work.
 - **Expected status:** 200, 400 malformed JSON, 413 oversized body, 415 unsupported content type, 422 invalid fields/length, 500 unexpected analysis failure, 503 unavailable model/service, bounded capacity, or required persistence.
@@ -68,6 +68,23 @@ Implemented error messages do not echo SMS bodies or validation inputs. Request 
 - **Expected status:** 202 accepted, 400 malformed JSON, 403 invalid/expired capability, 404 unknown analysis, 409 duplicate feedback, 422 invalid fields or missing consent, 503 persistence unavailable.
 - **Error handling:** Structured error without echoing tokens or content. Feedback is pending human review and is not verified ground truth.
 - **Privacy:** No free text, comments or message content are accepted. Consent, bounded categories and the pending state are stored. Feedback does not trigger automatic retraining.
+
+## Phase 8 administrator routes
+
+The implemented administrator routes are:
+
+- `POST /api/v1/admin/auth/login`
+- `POST /api/v1/admin/auth/logout`
+- `GET /api/v1/admin/auth/me`
+- `GET /api/v1/admin/overview`
+- `GET /api/v1/admin/risk-analytics`
+- `GET /api/v1/admin/categories`
+- `GET /api/v1/admin/performance`
+- `GET /api/v1/admin/system-health`
+- `GET /api/v1/admin/feedback`
+- `PATCH /api/v1/admin/feedback/{feedback_id}`
+
+All routes except login require `Authorization: Bearer <opaque-session-token>`. Responses contain only aggregate or bounded review fields. They do not return raw SMS text, URLs, password hashes, session-token digests or database connection details.
 
 ## POST /api/v1/admin/login
 
