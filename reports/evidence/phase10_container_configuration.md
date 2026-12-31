@@ -2,7 +2,7 @@
 
 Backend:
 
-- Python 3.10.11 slim Bookworm image.
+- Python 3.10.20 slim Bookworm image.
 - Pinned backend/database dependencies.
 - Unprivileged runtime user where supported.
 - Healthcheck against `/health`.

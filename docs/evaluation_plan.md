@@ -160,6 +160,16 @@ The Phase 5 configured request budget is a soft synchronous-analysis budget, che
 - Report category distributions and mapping consistency without claiming category classification accuracy.
 - Preserve Phase 7.2 risk agreement and hold-out boundaries.
 
+## Phase 10.1 Docker scalability boundary
+
+- Benchmark only the running Docker deployment with controlled synthetic development fixtures.
+- Preserve the frozen model, 0.5 threshold, Phase 7.2 risk/indicator configurations, Phase 7.3 category mapping and Phase 9 results.
+- Test 1, 5, 10, 25 and 50 concurrent clients only if the stop conditions permit; use 20 requests per client, 20 warm-up requests, 3 repetitions and a 5-second HTTP timeout.
+- Keep request composition identical across concurrency levels and report actual status distribution, throughput, HTTP P50/P95/P99, internal processing duration and browser/HTTP boundaries.
+- Persist only derived metadata; clearly label all benchmark operational records as synthetic test data and do not remove the named PostgreSQL volume.
+- Record Docker/host resources and stop if error rate reaches 20%, sustained capacity failure occurs or container CPU reaches the predeclared 90% threshold.
+- Report P95 against the original 1-second target only as contextual evidence. Docker-on-Windows is not the original Colab CPU environment.
+
 ## Phase 9 held-out and system evaluation boundary
 
 - Freeze the protocol, metrics and approach definitions before reading held-out text or outcomes.
@@ -170,6 +180,17 @@ The Phase 5 configured request budget is a soft synchronous-analysis budget, che
 - Treat insufficient evidence as abstention, not an ordinal risk level.
 - Report category observations descriptively where independent category labels are unavailable.
 - Preserve model, thresholds, configurations and held-out expectations after evaluation.
+
+## Phase 10.2 failure and security boundary
+
+- Use reversible, controlled local failures; do not delete database volumes or reset the live database.
+- Test database interruption with the existing deployment only when it can be restored safely; distinguish liveness, readiness and persistence availability.
+- Exercise required persistence in an isolated instance rather than changing the main deployment policy.
+- Exercise invalid model startup in an isolated instance and never modify or replace the frozen model artifact.
+- Stop and recreate only the affected backend/frontend container during service-interruption tests and verify the next successful request.
+- Use controlled fictional fixtures, temporary validation accounts and revoked sessions for security tests.
+- Report failure condition, expected and actual behavior, detection/recovery times, data integrity and PASS/FAIL/NOT_VERIFIED status.
+- Do not claim production security certification or use unavailable separate test databases for destructive live-database operations.
 
 ## Verification and validation
 

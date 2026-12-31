@@ -1,0 +1,15 @@
+experiment,condition,expected,actual,detection_ms,recovery_ms,data_integrity,status,limitations
+Database availability,PostgreSQL stopped,Health alive; readiness degraded; best-effort analysis safe and persistence unavailable,Health 200; readiness 200 degraded; analysis 200 with persistence unavailable,2020,5820,Existing records preserved; no SMS text persisted,PASS,5-second database timeout and 2-second first client probe
+Required persistence,Isolated unavailable PostgreSQL and required policy,Readiness 503 and analysis 503 persistence unavailable,Ready 503; analysis 503 ANALYSIS_PERSISTENCE_UNAVAILABLE,5120,NOT_RESTORED_IN_THIS_ISOLATED_INSTANCE,No data written,PASS,Isolated setting not the main deployment
+Model availability,Invalid isolated model path,Readiness 503; safe unavailable response; no prediction,Health 200; ready 503; analysis 503 ANALYSIS_UNAVAILABLE,13900,69320,Locked model and configuration unchanged,PASS,Recovery is isolated process restart not Docker
+Backend interruption,Controlled backend container stop and recreate,Frontend detects interruption; backend recovers; request succeeds and persists,Detection 3314.82 ms; readiness 4.79 s; analysis stored,3314.82,4790,Analysis and feedback records retained,PASS,No frontend container interruption measured
+Security missing auth,Protected admin route without auth,HTTP 401,HTTP 401,0,0,No secret or session created,PASS,Live main route
+Security invalid token,Protected admin route with invalid bearer token,HTTP 401,HTTP 401,0,0,No session created,PASS,Live main route
+Security failed login,Repeated invalid login for same fictional name,401 then 429,401 401 401 401 401 429,0,0,No account or secret created,PASS,No successful valid account involved
+Security expired session,Expired admin token,HTTP 401,HTTP 401,0,0,No analysis or feedback change,PASS,Controlled database session record
+Security logout revocation,Logout then reuse bearer token,Logout 200; reused token 401,Logout 200; reused token 401,0,0,Temporary account deactivated,PASS,Temporary account not retained
+Security malformed JSON,Malformed JSON analysis payload,Controlled HTTP 400,HTTP 400 MALFORMED_JSON,0,0,No persistence,PASS,Automated and live check
+Security invalid payload,Empty or invalid analysis payload,Controlled HTTP 422,HTTP 422,0,0,No persistence,PASS,Automated and live check
+Security oversized payload,Analysis body above limit,HTTP 413,HTTP 413,0,0,No persistence,PASS,Automated and live check
+Security malformed URL,Malformed URL in fictional message,Offline safe handling; no network request,HTTP 200; malformed URL indicator set,0,0,No raw URL persisted,PASS,Static offline analysis
+Privacy and logging,Raw SMS URL secret and sensitive columns audit,No raw content or secret exposure; no prohibited columns,No matching log lines; raw-sensitive columns empty,0,0,Final database count and feedback preserved,PASS,Application logging and schema audit only

@@ -208,20 +208,25 @@ class Settings(BaseSettings):
             raise ValueError("Unsupported log level.")
         return normalized
 
-    @field_validator("database_url", "test_database_url")
-    @classmethod
-    def require_local_database_url(cls, value: str | None) -> str | None:
-        if value is None:
-            return value
-        parsed = urlparse(value)
-        if parsed.hostname not in {"127.0.0.1", "localhost", "::1"}:
-            raise ValueError("Database URLs must use a loopback host.")
-        if parsed.scheme != "postgresql+psycopg":
-            raise ValueError("PostgreSQL URLs must use the Psycopg 3 driver.")
-        return value
-
     @model_validator(mode="after")
     def reject_development_defaults_outside_local_mode(self) -> "Settings":
+        loopback_hosts = {"127.0.0.1", "localhost", "::1"}
+        for name, value in (
+            ("database_url", self.database_url),
+            ("test_database_url", self.test_database_url),
+        ):
+            if value is None:
+                continue
+            parsed = urlparse(value)
+            compose_database = (
+                name == "database_url"
+                and self.app_env.casefold() == "container"
+                and parsed.hostname == "postgres"
+            )
+            if parsed.hostname not in loopback_hosts and not compose_database:
+                raise ValueError("Database URLs must use a loopback host.")
+            if parsed.scheme != "postgresql+psycopg":
+                raise ValueError("PostgreSQL URLs must use the Psycopg 3 driver.")
         if self.api_env_is_production and "*" in self.allowed_cors_origins:
             raise ValueError("Wildcard CORS is not permitted.")
         if self.database_enabled and not self.database_url:

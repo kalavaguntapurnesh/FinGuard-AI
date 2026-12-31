@@ -47,3 +47,19 @@ Phase 9 independently evaluates the frozen historical, contemporary and syntheti
 
 Phase 9.1 performs a requirement-by-requirement verification of FR-01, FR-02, FR-03, MR-01, MR-02, NFR-01, NFR-02, NFR-03, NFR-04 and NFR-05. Actual evidence determines PASS, PARTIALLY_VERIFIED, FAIL or NOT_VERIFIED. No original acceptance criterion is changed. FR-01 and FR-03 remain partially verified where original corpus denominators are unavailable; NFR-02 remains partial outside the original Colab CPU environment; NFR-03 is partial until the original invalid corpus is recovered; NFR-04 remains partial while prior Phase 4 DVC lock drift exists; NFR-05 is partial pending formal privacy/security assurance.
 
+## Phase 10.1 continuation
+
+Phase 10.1 adds Docker-on-Windows concurrent HTTP evidence for the frozen running configuration. It does not change FR/MR/NFR identifiers or acceptance criteria. The 1/5/10-client matrix, 560 measured requests, zero errors/timeouts, CPU stop condition and P95 observations are recorded under `reports/phase10_1/`.
+
+NFR-02 remains partially verified: the local Docker P95 was below 1 second at each tested level, but the evidence is not the original Colab CPU environment and capacity at 25/50 clients was not established. The separately blocked test-database endpoint is disclosed honestly; live destructive integration testing was not performed.
+
+## Phase 10.2 continuation
+
+Phase 10.2 adds controlled local database, model, backend, authentication, payload and privacy-failure evidence. It does not alter original Part 1 requirement identifiers or acceptance criteria. Database-best-effort degradation, required-persistence isolation, invalid-model startup failure and backend recovery are documented under `reports/phase10_2/`.
+
+The existing `NFR-02`/reliability evidence remains partial; local recovery and safe-failure behavior do not establish production failover or formal security certification.
+
+## Phase 11 continuation
+
+Phase 11 reconfirmed the 4-PASS/6-PARTIALLY_VERIFIED/0-FAIL/0-NOT_VERIFIED requirement matrix without changing acceptance criteria. Fresh Python/Node installation, Docker builds, isolated PostgreSQL migration and least-privilege integration tests, DVC/MLflow status and submission evidence are linked under `reports/phase11/`.
+

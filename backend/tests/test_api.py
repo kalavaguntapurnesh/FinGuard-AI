@@ -274,6 +274,15 @@ def test_database_urls_require_loopback_postgresql_with_psycopg3():
         Settings(database_url="postgresql+psycopg://db.example/finguard")
     with pytest.raises(ValueError, match="Psycopg 3"):
         Settings(database_url="postgresql://user:pass@127.0.0.1/finguard")
+    Settings(
+        app_env="container",
+        database_url="postgresql+psycopg://finguard_app:secret@postgres:5432/finguard",
+    )
+    with pytest.raises(ValueError, match="loopback"):
+        Settings(
+            app_env="container",
+            test_database_url="postgresql+psycopg://user:pass@postgres:5432/finguard_test",
+        )
 
 
 def test_configured_api_prefix_is_applied_to_all_analysis_routes():
@@ -385,3 +394,27 @@ def test_runtime_loads_model_and_risk_once():
         "c4ecdb4a09a260c74819baea567d145118a639e3756c3b0de151c1f7c46fce6d"
     )
     assert service.risk_engine_version == "phase4-refined-risk-v1"
+
+
+def test_runtime_loads_frozen_phase7_2_configs_and_phase7_3_categories():
+    settings = Settings(
+        risk_config_path=Path("configs/phase7_2_refined_risk_v1.yaml"),
+        indicator_config_path=Path(
+            "configs/financial_indicators_phase7_2_candidate.yaml"
+        ),
+    )
+    service = load_analysis_service(settings)
+
+    assert service.risk_engine_version == "phase7_2-refined-risk-v1"
+    assert service.indicator_catalogue_version == (
+        "financial-indicators-phase7_2-candidate-v1"
+    )
+    assert service.risk_config_sha256 == (
+        "cb88aa809f0d889ecafd9a37e47cc00e4b1aa3adba7769b068872f26af2a818b"
+    )
+    result = service.analyse(
+        "Fictional example: verify the account at https://example.com/check today."
+    )
+    assert result["financial_threat_categories"]["mapping_version"] == (
+        "financial-threat-categories-v1"
+    )

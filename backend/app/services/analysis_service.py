@@ -6,8 +6,11 @@ from typing import Any
 
 
 class BackendAnalysisService:
-    def __init__(self, domain_service: Any) -> None:
+    def __init__(
+        self, domain_service: Any, risk_config_sha256: str
+    ) -> None:
         self._domain_service = domain_service
+        self.risk_config_sha256 = risk_config_sha256
 
     def analyse(self, message: str) -> dict[str, Any]:
         return self._domain_service.analyse(message)

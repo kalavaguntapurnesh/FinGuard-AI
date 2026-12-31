@@ -1,0 +1,557 @@
+{
+  "levels": [
+    {
+      "backend": {
+        "max_cpu_percent": 37.44,
+        "max_memory_mib": 151.9,
+        "mean_cpu_percent": 12.62,
+        "mean_memory_mib": 151.8333
+      },
+      "concurrency": 1,
+      "error_rate": 0.0,
+      "failed_requests": 0,
+      "http_status_distribution": {
+        "200": 60
+      },
+      "max_http_latency_ms": 71.2725,
+      "mean_http_latency_ms": 17.8426,
+      "mean_internal_inference_ms": 3.0965,
+      "mean_throughput_rps": 55.1543,
+      "p50_http_latency_ms": 13.7342,
+      "p95_http_latency_ms": 36.4163,
+      "p99_http_latency_ms": 44.8388,
+      "persistence_success_count": 60,
+      "persistence_unavailable_count": 0,
+      "postgres": {
+        "max_cpu_percent": 0.03,
+        "max_memory_mib": 49.64,
+        "mean_cpu_percent": 0.0233,
+        "mean_memory_mib": 49.5967
+      },
+      "requests_attempted": 60,
+      "successful_requests": 60,
+      "timeout_count": 0
+    },
+    {
+      "backend": {
+        "max_cpu_percent": 0.21,
+        "max_memory_mib": 153.3,
+        "mean_cpu_percent": 0.1933,
+        "mean_memory_mib": 152.9667
+      },
+      "concurrency": 5,
+      "error_rate": 0.0,
+      "failed_requests": 0,
+      "http_status_distribution": {
+        "200": 300
+      },
+      "max_http_latency_ms": 86.9266,
+      "mean_http_latency_ms": 45.859,
+      "mean_internal_inference_ms": 3.8437,
+      "mean_throughput_rps": 105.1507,
+      "p50_http_latency_ms": 44.8092,
+      "p95_http_latency_ms": 65.7327,
+      "p99_http_latency_ms": 76.1374,
+      "persistence_success_count": 300,
+      "persistence_unavailable_count": 0,
+      "postgres": {
+        "max_cpu_percent": 7.52,
+        "max_memory_mib": 58.27,
+        "mean_cpu_percent": 2.5233,
+        "mean_memory_mib": 57.9367
+      },
+      "requests_attempted": 300,
+      "successful_requests": 300,
+      "timeout_count": 0
+    },
+    {
+      "backend": {
+        "max_cpu_percent": 122.81,
+        "max_memory_mib": 155.6,
+        "mean_cpu_percent": 122.81,
+        "mean_memory_mib": 155.6
+      },
+      "concurrency": 10,
+      "error_rate": 0.0,
+      "failed_requests": 0,
+      "http_status_distribution": {
+        "200": 200
+      },
+      "max_http_latency_ms": 168.2256,
+      "mean_http_latency_ms": 99.6816,
+      "mean_internal_inference_ms": 5.1443,
+      "mean_throughput_rps": 98.4916,
+      "p50_http_latency_ms": 97.6879,
+      "p95_http_latency_ms": 143.141,
+      "p99_http_latency_ms": 158.4328,
+      "persistence_success_count": 200,
+      "persistence_unavailable_count": 0,
+      "postgres": {
+        "max_cpu_percent": 20.96,
+        "max_memory_mib": 60.82,
+        "mean_cpu_percent": 20.96,
+        "mean_memory_mib": 60.82
+      },
+      "requests_attempted": 200,
+      "successful_requests": 200,
+      "timeout_count": 0
+    }
+  ],
+  "methodology": {
+    "browser_observed_latency_measured": false,
+    "browser_observed_note": "Browser timing was not added to the concurrent load matrix; this distinction is HTTP wall time versus internal processing time.",
+    "concurrency_levels_requested": [
+      1,
+      5,
+      10,
+      25,
+      50
+    ],
+    "concurrency_levels_tested": [
+      1,
+      5,
+      10
+    ],
+    "fixture_count": 60,
+    "fixture_partition": "development",
+    "fixture_source": "data/synthetic/financial_scenarios.csv",
+    "heldout_text_or_outcomes_used": false,
+    "http_timeout_seconds": 5.0,
+    "repetitions": 3,
+    "requests_per_client": 20,
+    "stop_error_rate": 0.2,
+    "stop_reason": "Stopped after repetition 1 at concurrency 10: container CPU reached 122.81%",
+    "stop_resource_cpu_percent": 90.0,
+    "warmup_requests": 20
+  },
+  "phase": "10.1",
+  "protected_checksums": {
+    "category_mapping": {
+      "actual": "4a23c0d02828945113c41c6b6e2bc10e42bf03985da96cee7d0c1becf0beaa14",
+      "expected": "4a23c0d02828945113c41c6b6e2bc10e42bf03985da96cee7d0c1becf0beaa14",
+      "matched": true
+    },
+    "frozen_historical_test": {
+      "actual": "10dd4462990e51d128311c06dc77f8c1ebf22105038e0b266c1f5614c7913c84",
+      "expected": "10dd4462990e51d128311c06dc77f8c1ebf22105038e0b266c1f5614c7913c84",
+      "matched": true
+    },
+    "historical_model": {
+      "actual": "c4ecdb4a09a260c74819baea567d145118a639e3756c3b0de151c1f7c46fce6d",
+      "expected": "c4ecdb4a09a260c74819baea567d145118a639e3756c3b0de151c1f7c46fce6d",
+      "matched": true
+    },
+    "original_indicators": {
+      "actual": "f5abcc0c8d9c32f4954e955a20fd425b524ca8c3f446e227db2414a58a789b6d",
+      "expected": "f5abcc0c8d9c32f4954e955a20fd425b524ca8c3f446e227db2414a58a789b6d",
+      "matched": true
+    },
+    "original_risk": {
+      "actual": "c1ce7bad69113ff982c4d095d97e4af9ccb72f4a276f53324fcd419479ba2a20",
+      "expected": "c1ce7bad69113ff982c4d095d97e4af9ccb72f4a276f53324fcd419479ba2a20",
+      "matched": true
+    },
+    "refined_indicators": {
+      "actual": "7ef5f08b94051db448052599ced856b8bb945d51f40d305be03c0069f512b094",
+      "expected": "7ef5f08b94051db448052599ced856b8bb945d51f40d305be03c0069f512b094",
+      "matched": true
+    },
+    "refined_risk": {
+      "actual": "cb88aa809f0d889ecafd9a37e47cc00e4b1aa3adba7769b068872f26af2a818b",
+      "expected": "cb88aa809f0d889ecafd9a37e47cc00e4b1aa3adba7769b068872f26af2a818b",
+      "matched": true
+    },
+    "synthetic_dataset": {
+      "actual": "36bed6d371b738c9cb3e3b0fe83d2f3f54d13624d5d7b738e0c012729dc755a1",
+      "expected": "36bed6d371b738c9cb3e3b0fe83d2f3f54d13624d5d7b738e0c012729dc755a1",
+      "matched": true
+    }
+  },
+  "repetitions_detail": [
+    {
+      "backend": {
+        "max_cpu_percent": 37.44,
+        "max_memory_mib": 151.9,
+        "mean_cpu_percent": 37.44,
+        "mean_memory_mib": 151.9,
+        "sample_count": 1
+      },
+      "concurrency": 1,
+      "duration_seconds": 0.347,
+      "error_rate": 0.0,
+      "failed_requests": 0,
+      "http_status_distribution": {
+        "200": 20
+      },
+      "max_http_latency_ms": 33.3399,
+      "mean_http_latency_ms": 17.0378,
+      "mean_internal_inference_ms": 2.7864,
+      "p50_http_latency_ms": 14.5824,
+      "p95_http_latency_ms": 33.1787,
+      "p95_internal_inference_ms": 4.1531,
+      "p99_http_latency_ms": 33.3077,
+      "persistence_success_count": 20,
+      "persistence_unavailable_count": 0,
+      "postgres": {
+        "max_cpu_percent": 0.02,
+        "max_memory_mib": 49.64,
+        "mean_cpu_percent": 0.02,
+        "mean_memory_mib": 49.64,
+        "sample_count": 1
+      },
+      "repetition": 1,
+      "requests_attempted": 20,
+      "successful_requests": 20,
+      "throughput_rps": 57.6368,
+      "timeout_count": 0
+    },
+    {
+      "backend": {
+        "max_cpu_percent": 0.2,
+        "max_memory_mib": 151.8,
+        "mean_cpu_percent": 0.2,
+        "mean_memory_mib": 151.8,
+        "sample_count": 1
+      },
+      "concurrency": 1,
+      "duration_seconds": 0.3964,
+      "error_rate": 0.0,
+      "failed_requests": 0,
+      "http_status_distribution": {
+        "200": 20
+      },
+      "max_http_latency_ms": 71.2725,
+      "mean_http_latency_ms": 19.3806,
+      "mean_internal_inference_ms": 3.9286,
+      "p50_http_latency_ms": 13.7047,
+      "p95_http_latency_ms": 41.3293,
+      "p95_internal_inference_ms": 8.3455,
+      "p99_http_latency_ms": 65.2839,
+      "persistence_success_count": 20,
+      "persistence_unavailable_count": 0,
+      "postgres": {
+        "max_cpu_percent": 0.03,
+        "max_memory_mib": 49.6,
+        "mean_cpu_percent": 0.03,
+        "mean_memory_mib": 49.6,
+        "sample_count": 1
+      },
+      "repetition": 2,
+      "requests_attempted": 20,
+      "successful_requests": 20,
+      "throughput_rps": 50.4604,
+      "timeout_count": 0
+    },
+    {
+      "backend": {
+        "max_cpu_percent": 0.22,
+        "max_memory_mib": 151.8,
+        "mean_cpu_percent": 0.22,
+        "mean_memory_mib": 151.8,
+        "sample_count": 1
+      },
+      "concurrency": 1,
+      "duration_seconds": 0.3486,
+      "error_rate": 0.0,
+      "failed_requests": 0,
+      "http_status_distribution": {
+        "200": 20
+      },
+      "max_http_latency_ms": 36.2209,
+      "mean_http_latency_ms": 17.1093,
+      "mean_internal_inference_ms": 2.5745,
+      "p50_http_latency_ms": 12.9154,
+      "p95_http_latency_ms": 34.741,
+      "p95_internal_inference_ms": 3.2813,
+      "p99_http_latency_ms": 35.9249,
+      "persistence_success_count": 20,
+      "persistence_unavailable_count": 0,
+      "postgres": {
+        "max_cpu_percent": 0.02,
+        "max_memory_mib": 49.55,
+        "mean_cpu_percent": 0.02,
+        "mean_memory_mib": 49.55,
+        "sample_count": 1
+      },
+      "repetition": 3,
+      "requests_attempted": 20,
+      "successful_requests": 20,
+      "throughput_rps": 57.3656,
+      "timeout_count": 0
+    },
+    {
+      "backend": {
+        "max_cpu_percent": 0.17,
+        "max_memory_mib": 152.7,
+        "mean_cpu_percent": 0.17,
+        "mean_memory_mib": 152.7,
+        "sample_count": 1
+      },
+      "concurrency": 5,
+      "duration_seconds": 0.9671,
+      "error_rate": 0.0,
+      "failed_requests": 0,
+      "http_status_distribution": {
+        "200": 100
+      },
+      "max_http_latency_ms": 86.9266,
+      "mean_http_latency_ms": 47.3087,
+      "mean_internal_inference_ms": 3.6265,
+      "p50_http_latency_ms": 45.4099,
+      "p95_http_latency_ms": 68.441,
+      "p95_internal_inference_ms": 7.5509,
+      "p99_http_latency_ms": 85.9245,
+      "persistence_success_count": 100,
+      "persistence_unavailable_count": 0,
+      "postgres": {
+        "max_cpu_percent": 7.52,
+        "max_memory_mib": 58.27,
+        "mean_cpu_percent": 7.52,
+        "mean_memory_mib": 58.27,
+        "sample_count": 1
+      },
+      "repetition": 1,
+      "requests_attempted": 100,
+      "successful_requests": 100,
+      "throughput_rps": 103.405,
+      "timeout_count": 0
+    },
+    {
+      "backend": {
+        "max_cpu_percent": 0.21,
+        "max_memory_mib": 152.9,
+        "mean_cpu_percent": 0.21,
+        "mean_memory_mib": 152.9,
+        "sample_count": 1
+      },
+      "concurrency": 5,
+      "duration_seconds": 0.9696,
+      "error_rate": 0.0,
+      "failed_requests": 0,
+      "http_status_distribution": {
+        "200": 100
+      },
+      "max_http_latency_ms": 75.0917,
+      "mean_http_latency_ms": 45.7519,
+      "mean_internal_inference_ms": 3.9642,
+      "p50_http_latency_ms": 44.7916,
+      "p95_http_latency_ms": 68.0894,
+      "p95_internal_inference_ms": 6.8852,
+      "p99_http_latency_ms": 74.2515,
+      "persistence_success_count": 100,
+      "persistence_unavailable_count": 0,
+      "postgres": {
+        "max_cpu_percent": 0.02,
+        "max_memory_mib": 57.87,
+        "mean_cpu_percent": 0.02,
+        "mean_memory_mib": 57.87,
+        "sample_count": 1
+      },
+      "repetition": 2,
+      "requests_attempted": 100,
+      "successful_requests": 100,
+      "throughput_rps": 103.1324,
+      "timeout_count": 0
+    },
+    {
+      "backend": {
+        "max_cpu_percent": 0.2,
+        "max_memory_mib": 153.3,
+        "mean_cpu_percent": 0.2,
+        "mean_memory_mib": 153.3,
+        "sample_count": 1
+      },
+      "concurrency": 5,
+      "duration_seconds": 0.9182,
+      "error_rate": 0.0,
+      "failed_requests": 0,
+      "http_status_distribution": {
+        "200": 100
+      },
+      "max_http_latency_ms": 71.1554,
+      "mean_http_latency_ms": 44.5163,
+      "mean_internal_inference_ms": 3.9403,
+      "p50_http_latency_ms": 44.226,
+      "p95_http_latency_ms": 60.6678,
+      "p95_internal_inference_ms": 7.2966,
+      "p99_http_latency_ms": 68.2362,
+      "persistence_success_count": 100,
+      "persistence_unavailable_count": 0,
+      "postgres": {
+        "max_cpu_percent": 0.03,
+        "max_memory_mib": 57.67,
+        "mean_cpu_percent": 0.03,
+        "mean_memory_mib": 57.67,
+        "sample_count": 1
+      },
+      "repetition": 3,
+      "requests_attempted": 100,
+      "successful_requests": 100,
+      "throughput_rps": 108.9146,
+      "timeout_count": 0
+    },
+    {
+      "backend": {
+        "max_cpu_percent": 122.81,
+        "max_memory_mib": 155.6,
+        "mean_cpu_percent": 122.81,
+        "mean_memory_mib": 155.6,
+        "sample_count": 1
+      },
+      "concurrency": 10,
+      "duration_seconds": 2.0306,
+      "error_rate": 0.0,
+      "failed_requests": 0,
+      "http_status_distribution": {
+        "200": 200
+      },
+      "max_http_latency_ms": 168.2256,
+      "mean_http_latency_ms": 99.6816,
+      "mean_internal_inference_ms": 5.1443,
+      "p50_http_latency_ms": 97.6879,
+      "p95_http_latency_ms": 143.141,
+      "p95_internal_inference_ms": 11.638,
+      "p99_http_latency_ms": 158.4328,
+      "persistence_success_count": 200,
+      "persistence_unavailable_count": 0,
+      "postgres": {
+        "max_cpu_percent": 20.96,
+        "max_memory_mib": 60.82,
+        "mean_cpu_percent": 20.96,
+        "mean_memory_mib": 60.82,
+        "sample_count": 1
+      },
+      "repetition": 1,
+      "requests_attempted": 200,
+      "successful_requests": 200,
+      "throughput_rps": 98.4916,
+      "timeout_count": 0
+    }
+  ],
+  "running_versions": {
+    "health_status": {
+      "status": "alive"
+    },
+    "model": {
+      "algorithm": "Logistic Regression",
+      "classification_threshold": 0.5,
+      "feature_extraction": "Character-level TF-IDF (3-5 character n-grams)",
+      "historical_evaluation": {
+        "accuracy": 0.9883,
+        "average_precision": 0.9795,
+        "false_positive_rate": 0.0015,
+        "fn": 8,
+        "fp": 1,
+        "records": 767,
+        "roc_auc": 0.9932,
+        "spam_f1": 0.9492,
+        "spam_precision": 0.9882,
+        "spam_recall": 0.913,
+        "tn": 674,
+        "tp": 84
+      },
+      "intended_use": "Historical SMS spam classification as one evidence source in a defensive decision-support prototype.",
+      "known_limitations": [
+        "Historical SMS spam estimates are not financial-fraud probabilities.",
+        "The model has not been validated as a financial-fraud classifier.",
+        "Historical dataset performance does not establish contemporary performance.",
+        "Feature coefficients are not causal explanations."
+      ],
+      "model_identifier": "logistic_regression",
+      "score_type": "uncalibrated_probability"
+    },
+    "readiness_status": {
+      "components": {
+        "database": "available",
+        "model": "available",
+        "persistence": "available",
+        "risk_engine": "available"
+      },
+      "status": "ready"
+    },
+    "risk": {
+      "evidence_sources": [
+        "Uncalibrated historical SMS spam score",
+        "Configuration-driven financial text indicators",
+        "Offline static URL structure"
+      ],
+      "limitations": [
+        "Financial-fraud ground truth is not verified.",
+        "A low observed risk does not guarantee a message is safe.",
+        "URL structure does not establish maliciousness or sender identity."
+      ],
+      "risk_engine_version": "phase7_2-refined-risk-v1",
+      "scoring_explanation": "A deterministic, configuration-driven heuristic combines deduplicated indicator groups. The risk index is not a statistical probability.",
+      "supported_risk_levels": [
+        "LOW_OBSERVED_RISK",
+        "MEDIUM_RISK",
+        "HIGH_RISK",
+        "INSUFFICIENT_EVIDENCE"
+      ]
+    }
+  },
+  "timestamp": "2026-12-31T07:37:56.478310+00:00",
+  "environment": {
+    "host_os": "Microsoft Windows 11 Pro 10.0.26300",
+    "host_cpu": "Intel(R) Core(TM) i7-9850H",
+    "host_logical_processors": 12,
+    "host_physical_memory_gib": 31.73,
+    "docker_desktop": "4.102.0",
+    "docker_engine": "29.10.1",
+    "docker_compose": "v5.8.1",
+    "postgres": "16.11",
+    "backend_python": "3.10.11",
+    "fastapi": "0.115.12",
+    "sqlalchemy": "2.0.59",
+    "psycopg": "3.2.9",
+    "backend_container_limits": "No CPU or memory limit configured",
+    "postgres_container_limits": "No CPU or memory limit configured",
+    "backend_uvicorn": "1 worker process; default no-worker concurrency settings",
+    "frontend": "Loopback-only Nginx on 127.0.0.1:8080",
+    "database": "Named-volume PostgreSQL within the existing Compose deployment"
+  },
+  "authenticated_administrator_workflow": {
+    "login_status": 200,
+    "protected_route_statuses": {
+      "me": 200,
+      "overview": 200,
+      "risk": 200,
+      "categories": 200,
+      "performance": 200,
+      "system_health": 200,
+      "feedback": 200
+    },
+    "logout_status": 200,
+    "post_logout_status": 401,
+    "validation_account_active_after_test": false,
+    "credentials_and_tokens_disclosed": false
+  },
+  "test_database_blocker": {
+    "separate_test_database_attempted": true,
+    "test_database_endpoint": "127.0.0.1:55432",
+    "live_database_used_for_destructive_integration_tests": false,
+    "blocker": "Separate test PostgreSQL endpoint timed out during the administrator test module and benchmark setup did not use it.",
+    "live_workflow_boundary": "The live deployment database was used only for authenticated workflow and persisted derived benchmark records."
+  },
+  "synthetic_operational_records": {
+    "warmup_and_measured_benchmark_selected_records_added": 580,
+    "selected_records_before_benchmark": 84,
+    "selected_records_after_benchmark": 664,
+    "total_records_after_benchmark": 677,
+    "raw_sms_text_persisted": false,
+    "benchmark_record_scope": "Derived analysis metadata only; all workload messages came from the controlled synthetic development fixture."
+  },
+  "operational_warnings": {
+    "analysis_capacity_exceeded_count": 0,
+    "analysis_budget_exceeded_count": 0,
+    "analysis_timeout_count": 0,
+    "persistence_failure_count": 0,
+    "backend_warning_match_note": "No matching operational warning lines were found in the post-benchmark backend logs."
+  },
+  "warmup": {
+    "mean_http_latency_ms": 16.9366,
+    "mean_internal_inference_ms": 2.8701,
+    "p95_http_latency_ms": 32.8418,
+    "requests": 20
+  }
+}

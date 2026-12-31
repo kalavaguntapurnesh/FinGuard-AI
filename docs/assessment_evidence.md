@@ -7,7 +7,7 @@ This plan maps evidence to the assessment criteria. Evidence fields remain **Pen
 | Artefact Overview and Implementation (20) | Architecture, runnable backend/frontend, demonstration | README, app, reports/evidence | Proposed |
 | Data, Methodology and Reproducibility (20) | Manifests, cleaning evidence, pinned environment, grouped-CV experiments, model lock and checksums | data, experiments, models, reports/phase3 | Phase 3 historical SMS experiment complete |
 | Verification, Validation and Experimental Results (30) | Automated tests, validation comparison, locked test metrics, uncertainty and limitations | tests, reports/phase3, reports/evidence | Phase 3 historical SMS experiment complete |
-| Deployment, Scalability, Monitoring and Responsible AI (20) | Docker deployment, performance, monitoring and privacy evidence | deployment, monitoring | Proposed |
+| Deployment, Scalability, Monitoring and Responsible AI (20) | Docker deployment, performance, monitoring and privacy evidence | deployment, monitoring | Phase 10 live deployment verified; Phase 10.1 local 1/5/10-client evidence complete; production capacity remains limited |
 | Critical Reflection (10) | Limitations, reliability analysis and improvements | Report and risk register | Proposed |
 
 ## Phase 2B evidence status
@@ -96,4 +96,42 @@ This plan maps evidence to the assessment criteria. Evidence fields remain **Pen
 - A deterministic indicator-to-category mapping and customer-results section are implemented under `ml/risk_engine/threat_categories.py`, `configs/financial_threat_categories.yaml` and `frontend/src/components/AnalysisResults.tsx`.
 - Development category evaluation reports 54/60 exact risk agreement, 20/20 supplementary agreement and zero high-risk under-escalation.
 - Category observations are presentation evidence only, not independently verified fraud categories.
+
+## Phase 10 evidence status
+
+- Live Docker Engine/Compose build, migration, health/readiness and application URL are recorded in `reports/evidence/phase10_validation.md`.
+- Fictional customer analysis, consented feedback, protected administrator review and session revocation were verified against the running deployment.
+- Database row counts persisted across a normal restart; the named PostgreSQL volume was preserved.
+- Startup/recovery time, warm HTTP latency, point-in-time resource usage, six protected Phase 9 checksum matches and genuine screenshots are recorded in Phase 10 evidence.
+- The corrected Compose paths load the selected Phase 7.2 risk/indicator files and the frozen Phase 7.3 category mapping.
+- The selected runtime passed 60/60 controlled development-fixture comparisons and all eight Phase 9 protected checksum checks.
+- These are functional prototype measurements, not production load tests or real-world financial-fraud evidence.
+
+## Phase 10.2 evidence status
+
+- Controlled PostgreSQL interruption verified alive health, degraded readiness and safe best-effort analysis; 677 analyses and 2 feedback records remained intact through interruption and successful recovery.
+- Required-persistence isolation returned 503 readiness and 503 analysis when PostgreSQL was unavailable.
+- Invalid isolated model startup returned no prediction and safe 503 responses; restoring the correct settings restored readiness and analysis.
+- Backend container interruption was detected in 3314.82 ms and recovered readiness in 4.79 seconds.
+- Live authentication, session lifecycle, login rate limiting, payload robustness and privacy checks passed the stated controlled tests.
+- Final database audit found 680 analysis records, 2 feedback records, no active temporary validation account and no prohibited raw-sensitive columns.
+
+## Phase 10.1 evidence status
+
+- A temporary validation administrator completed login, protected-route, logout and post-logout session checks on the final image, then was deactivated.
+- The separate `127.0.0.1:55432` test PostgreSQL endpoint was unavailable; no live database destructive integration test was performed.
+- The 1/5/10-client workload used 60 development fixtures, 20 requests per client and 3 repetitions where permitted.
+- All 560 measured requests succeeded with no HTTP errors or timeouts. Warm-up added 20 requests.
+- P95 was 36.42/65.73/143.14 ms and throughput 55.15/105.15/98.49 RPS at 1/5/10 clients.
+- The 10-client run triggered the predeclared 90% backend CPU stop condition at 122.81%; 25/50-client levels were not attempted.
+- CSV, JSON, PNG/PDF, methodology and analysis evidence is under `reports/phase10_1/`. Browser-observed latency was not measured in the concurrent matrix.
+
+## Phase 11 evidence status
+
+- Fresh Python and Node installations passed; Docker backend/frontend builds passed.
+- A separate loopback PostgreSQL test container resolved the previous test-database blocker. Migration lifecycle and 23 isolated PostgreSQL/admin/retention tests passed with a non-superuser app role.
+- Fresh-environment backend suite: 52 passed. Frontend suite: 15 passed.
+- DVC 3.59.0 status identified Phase 4/4.1 implementation drift and `reports/tables` drift; `dvc.lock` was not overwritten.
+- MLflow is intact with 177 runs across two experiments.
+- Final ten-requirement status remains 4 PASS, 6 PARTIALLY_VERIFIED, 0 FAIL, 0 NOT_VERIFIED.
 

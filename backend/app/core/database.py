@@ -10,7 +10,7 @@ from sqlalchemy.engine import Engine
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 
-from backend.app.core.artifact_integrity import MODEL_SHA256, RISK_CONFIG_SHA256
+from backend.app.core.artifact_integrity import MODEL_SHA256
 from backend.app.core.config import Settings
 from backend.app.repositories.analysis_repository import ensure_model_version
 
@@ -63,7 +63,7 @@ class DatabaseRuntime:
                     service.model_metadata,
                     service.risk_engine_version,
                     MODEL_SHA256,
-                    RISK_CONFIG_SHA256,
+                    service.risk_config_sha256,
                 )
             return True
         except SQLAlchemyError:

@@ -1,0 +1,119 @@
+{
+  "phase": "11",
+  "acceptance_decision": "CONDITIONALLY_READY_FOR_SUBMISSION",
+  "application_url": "http://127.0.0.1:8080",
+  "fresh_install": {
+    "python_fresh_venv": "C:\\Users\\Hemanth\\.copilot\\session-state\\e7c20353-d3ec-47f1-9270-37ecc3585b09\\files\\phase11_fresh_venv",
+    "python_dependencies": "installed",
+    "pip_check": "pass",
+    "node_lockfile": "frontend/package-lock.json",
+    "npm_ci": "292 packages installed",
+    "frontend_tests": 15,
+    "docker_compose_config": "pass",
+    "docker_backend_build": "pass",
+    "docker_frontend_build": "pass",
+    "node_production_vulnerabilities": 0
+  },
+  "test_database": {
+    "container": "finguard-phase11-test",
+    "host": "127.0.0.1",
+    "port": 55433,
+    "database": "finguard_test",
+    "live_database_used_for_destructive_tests": false,
+    "app_role_superuser": false,
+    "migration_upgrade_downgrade_reupgrade": "pass",
+    "isolated_postgresql_admin_retention_tests": 23
+  },
+  "automated_tests": {
+    "fresh_backend_environment": 52,
+    "frontend": 15,
+    "isolated_postgresql_admin_retention": 23,
+    "phase10_2_api_suite": 29,
+    "git_diff_check": "pass"
+  },
+  "dvc": {
+    "version": "3.59.0",
+    "status": "dirty",
+    "changed_outputs": ["reports/tables", "reports/phase4_1"],
+    "changed_dependencies": [
+      "ml/fraud_indicators/detector.py",
+      "ml/risk_engine/risk_engine.py",
+      "ml/risk_engine/recommendations.py",
+      "ml/risk_engine/analysis_service.py"
+    ],
+    "affected_stages": ["generate_eda", "phase4_development_evaluation", "phase4_1_development_validation"],
+    "dvc_lock_overwritten": false,
+    "phase9_locked_evidence_changed": false
+  },
+  "mlflow": {
+    "experiment_count": 2,
+    "run_count": 177,
+    "historical_development_runs": 174,
+    "locked_evaluation_runs": 3,
+    "locked_model_sha256": "c4ecdb4a09a260c74819baea567d145118a639e3756c3b0de151c1f7c46fce6d",
+    "threshold": 0.5
+  },
+  "original_requirements": {
+    "PASS": 4,
+    "PARTIALLY_VERIFIED": 6,
+    "FAIL": 0,
+    "NOT_VERIFIED": 0,
+    "statuses": {
+      "FR-01": "PARTIALLY_VERIFIED",
+      "FR-02": "PASS",
+      "FR-03": "PARTIALLY_VERIFIED",
+      "MR-01": "PASS",
+      "MR-02": "PASS",
+      "NFR-01": "PASS",
+      "NFR-02": "PARTIALLY_VERIFIED",
+      "NFR-03": "PARTIALLY_VERIFIED",
+      "NFR-04": "PARTIALLY_VERIFIED",
+      "NFR-05": "PARTIALLY_VERIFIED"
+    }
+  },
+  "protected_checksums": {
+    "historical_model": "c4ecdb4a09a260c74819baea567d145118a639e3756c3b0de151c1f7c46fce6d",
+    "frozen_historical_test": "10dd4462990e51d128311c06dc77f8c1ebf22105038e0b266c1f5614c7913c84",
+    "original_indicators": "f5abcc0c8d9c32f4954e955a20fd425b524ca8c3f446e227db2414a58a789b6d",
+    "original_risk": "c1ce7bad69113ff982c4d095d97e4af9ccb72f4a276f53324fcd419479ba2a20",
+    "refined_indicators": "7ef5f08b94051db448052599ced856b8bb945d51f40d305be03c0069f512b094",
+    "refined_risk": "cb88aa809f0d889ecafd9a37e47cc00e4b1aa3adba7769b068872f26af2a818b",
+    "synthetic_dataset": "36bed6d371b738c9cb3e3b0fe83d2f3f54d13624d5d7b738e0c012729dc755a1",
+    "category_mapping": "4a23c0d02828945113c41c6b6e2bc10e42bf03985da96cee7d0c1becf0beaa14"
+  },
+  "consolidated_results": {
+    "historical_precision": 0.9882,
+    "historical_recall": 0.913,
+    "historical_f1": 0.9492,
+    "historical_false_positive_rate": 0.0014814814814814814,
+    "heldout_refined_hybrid": "19/40",
+    "heldout_rules_only": "21/40",
+    "heldout_refined_superiority": false,
+    "container_fixture_equivalence": "60/60",
+    "scalability_measured_requests": 560,
+    "scalability_successful_requests": 560,
+    "scalability_failed_requests": 0,
+    "scalability_tested_clients": [1, 5, 10],
+    "scalability_not_attempted_clients": [25, 50],
+    "database_recovery_seconds": 5.82,
+    "backend_recovery_seconds": 4.79,
+    "phase10_2_api_suite_passed": 29
+  },
+  "submission": {
+    "commit_performed": false,
+    "push_performed": false,
+    "zip_performed": false,
+    "final_authorised_commit_required": true,
+    "phase11_started": true,
+    "phase11_complete": true,
+    "phase11_1_started": false
+  },
+  "outstanding_limitations": [
+    "Original Colab CPU environment not re-run.",
+    "Original predefined valid and invalid fixture corpus not recovered.",
+    "Formal academic approval and human-participant validation remain unconfirmed.",
+    "Independent formal production security/privacy certification remains outstanding.",
+    "DVC Phase 4/4.1 drift remains unresolved and dvc.lock was preserved.",
+    "25/50-client scalability levels and browser-observed latency were not measured."
+  ]
+}

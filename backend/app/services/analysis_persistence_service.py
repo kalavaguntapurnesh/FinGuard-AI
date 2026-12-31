@@ -9,7 +9,7 @@ from uuid import UUID
 
 from sqlalchemy.orm import Session
 
-from backend.app.core.artifact_integrity import MODEL_SHA256, RISK_CONFIG_SHA256
+from backend.app.core.artifact_integrity import MODEL_SHA256
 from backend.app.models.model_version import ModelVersion
 from backend.app.repositories.analysis_repository import (
     create_analysis_record,
@@ -38,7 +38,7 @@ def persist_analysis(
         service.model_metadata,
         service.risk_engine_version,
         MODEL_SHA256,
-        RISK_CONFIG_SHA256,
+        service.risk_config_sha256,
     )
     record = create_analysis_record(
         session,

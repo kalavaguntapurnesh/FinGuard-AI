@@ -16,7 +16,7 @@ Submission deadline: **5 January 2027 at 14:00**. Dates below are planning targe
 | 4 January 2027 | Phase 10 — Report and demonstration recording | Finalise the 3,000-word report and record a demonstration no longer than 30 minutes. |
 | 5 January 2027, before 14:00 | Phase 10 — Final submission | Verify final ZIP/repository parity, commit identifier or tag, filenames and upload receipt. |
 
-## Current status (Phases 1–10 configuration complete; live container execution unverified)
+## Current status (Phases 1–11 complete; final submission authorization pending)
 
 Phase 7.1 is complete with a NO-GO acquisition/inspection decision because the official Mendeley/S3 payload was unavailable. No external payload was added and no held-out scenario was evaluated.
 
@@ -30,7 +30,11 @@ Phase 9 is complete at the synthetic experimental boundary. The protocol was fro
 
 Phase 9.1 is complete as a requirements verification audit. The ten original requirements have 4 PASS, 6 PARTIALLY_VERIFIED, 0 FAIL and 0 NOT_VERIFIED.
 
-Phase 10 has configuration and validation evidence only. Docker/Compose syntax is valid, but live container build/start/migration/runtime evidence is blocked by an unavailable Docker Desktop Linux daemon. Phase 10.1 and Phase 10.2 have not started.
+Phase 10 has live Docker deployment/configuration evidence and corrected Phase 7.2 runtime provenance. The final application remains running at loopback port 8080. Phase 10.1 adds local concurrency evidence for 1, 5 and 10 clients using controlled synthetic development fixtures. The predeclared CPU stop condition triggered at 10 clients, so 25/50-client levels were not attempted.
+
+Phase 10.2 is complete as controlled local failure/recovery and security verification. It measured database outage/recovery, isolated required-persistence failure, isolated invalid-model startup, backend recreation and live authentication/payload/privacy behavior. It did not claim production security certification or use the live database for destructive tests. Evidence is under `reports/phase10_2/`.
+
+Phase 11 is complete as a reproducibility and submission-readiness audit. It verified fresh Python/Node installation, Docker builds, isolated PostgreSQL migrations and test suites, DVC/MLflow status and the unchanged 4-PASS/6-PARTIALLY_VERIFIED requirement matrix. No authorised final commit or submission ZIP was created. No later phase was started.
 
 Phase 2A source research, Phase 2B data engineering and Phase 2C quality corrections are complete. Phase 3 compared nine grouped-CV historical SMS pipelines and a majority baseline, locked one configuration from validation, evaluated it on the frozen test set, and recorded DVC/evidence outputs. Contemporary IMC25 prediction behavior is descriptive only because label compatibility is unresolved. UCI SMS Spam Collection and the IMC25 smishing artifact were processed with unified duplicate components, deduplicated external cohorts and frozen historical splits. The 2024 SMS Phishing Dataset remains deferred pending data-rights and privacy review. Phase 4 implements the local, development-only hybrid risk/XAI service. Phase 5 adds the local FastAPI API. Phase 6 adds PostgreSQL-backed derived analysis metadata, model provenance, capability-authorised structured feedback, schema migrations, retention and monitoring queries. Phase 7 adds the local React/TypeScript customer-facing application and actual API integration; its frontend tests and fictional API/database demonstrations are recorded in Phase 7 evidence. Administrator authentication, feedback review and metrics remain deferred to Phase 8; Docker deployment, final comparative/system evaluation and submission work remain outstanding. The 40 held-out scenarios remain untouched.
 

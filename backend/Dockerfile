@@ -1,4 +1,4 @@
-FROM python:3.10.11-slim-bookworm
+FROM python:3.10.20-slim-bookworm
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -8,7 +8,7 @@ WORKDIR /app
 
 RUN useradd --create-home --uid 10001 finguard
 
-COPY requirements-ml.txt requirements-backend.txt requirements-database.txt ./
+COPY requirements-ml.txt requirements-backend.txt requirements-database.txt requirements-data.txt ./
 RUN python -m pip install --no-cache-dir -r requirements-backend.txt -r requirements-database.txt
 
 COPY --chown=finguard:finguard backend ./backend

@@ -1,0 +1,99 @@
+{
+  "phase": "10.2",
+  "timestamp": "2026-12-31T07:43:22.536+00:00",
+  "application_url": "http://127.0.0.1:8080",
+  "docker_decision": "CONTROLLED_LOCAL_FAILURE_RECOVERY_AND_RELIABILITY_VERIFIED",
+  "protected_checksums_pending_final_reverification": false,
+  "running_model": "logistic_regression",
+  "running_risk_version": "phase7_2-refined-risk-v1",
+  "running_indicator_version": "financial-indicators-phase7_2-candidate-v1",
+  "running_category_mapping_version": "financial-threat-categories-v1",
+  "experiments": [
+    {
+      "id": "database_unavailability",
+      "failure_condition": "Main PostgreSQL container stopped temporarily",
+      "expected": "Health alive, readiness degraded, best-effort analysis returns safely with unavailable persistence",
+      "actual": "Health 200; readiness 200 degraded; analysis 200 completed; persistence unavailable",
+      "detection_ms": 2020,
+      "recovery_ms": 5820,
+      "data_integrity": "Before 677 analyses and 2 feedback; after 678 analyses and 2 feedback after one successful recovery analysis",
+      "status": "PASS"
+    },
+    {
+      "id": "required_persistence",
+      "failure_condition": "Isolated loopback instance with unreachable PostgreSQL and required persistence",
+      "expected": "Not-ready and 503 persistence unavailable",
+      "actual": "Readiness 503 not_ready; analysis 503 ANALYSIS_PERSISTENCE_UNAVAILABLE",
+      "detection_ms": 5120,
+      "recovery_ms": null,
+      "data_integrity": "No data written",
+      "status": "PASS"
+    },
+    {
+      "id": "model_unavailability",
+      "failure_condition": "Isolated loopback instance with invalid trusted model path",
+      "expected": "Readiness 503, safe unavailable response, no fabricated prediction",
+      "actual": "Health 200; readiness 503 unavailable; analysis 503 ANALYSIS_UNAVAILABLE",
+      "detection_ms": 13900,
+      "recovery_ms": 69320,
+      "data_integrity": "Frozen model unchanged; correct-settings isolated instance returned HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "id": "backend_service_interruption",
+      "failure_condition": "Controlled stop and recreate of backend container",
+      "expected": "Detection, readiness recovery and stored subsequent analysis",
+      "actual": "Frontend detected in 3314.82 ms; ready in 4.79 s; post-recovery analysis persistence stored",
+      "detection_ms": 3314.82,
+      "recovery_ms": 4790,
+      "data_integrity": "Previous analysis and feedback records retained",
+      "status": "PASS"
+    },
+    {
+      "id": "security_robustness",
+      "failure_condition": "Live missing/invalid auth, login rate limit, session lifecycle and malformed payload checks",
+      "expected": "401/429/400/422/413 and safe malformed-URL handling",
+      "actual": "Missing auth 401; invalid token 401; login 401 x5 then 429; malformed JSON 400; invalid payload 422; oversized 413; malformed URL 200 offline",
+      "detection_ms": 0,
+      "recovery_ms": 0,
+      "data_integrity": "Temporary account deactivated; no raw sensitive fields found",
+      "status": "PASS"
+    }
+  ],
+  "automated_tests": {
+    "test_api": "29 passed",
+    "warning": "1 Starlette deprecation warning",
+    "test_database_blocker": "Separate 127.0.0.1:55432 test database remained unavailable; live database was not used for destructive integration tests"
+  },
+  "administrator_workflow": {
+    "login": 200,
+    "protected_routes": {
+      "me": 200,
+      "overview": 200,
+      "risk": 200,
+      "categories": 200,
+      "performance": 200,
+      "system_health": 200,
+      "feedback": 200
+    },
+    "logout": 200,
+    "revoked_token": 401,
+    "expired_token": 401,
+    "failed_login_sequence": [401, 401, 401, 401, 401, 429],
+    "active_temporary_accounts": 0
+  },
+  "database_privacy": {
+    "final_analysis_records": 680,
+    "final_feedback_records": 2,
+    "prohibited_sensitive_columns": [],
+    "benchmark_fixture_message_persistence": false,
+    "raw_sms_or_url_persisted": false
+  },
+  "limitations": [
+    "Database and backend interruptions were controlled local container tests, not disaster-recovery or production failover evidence.",
+    "The model-unavailability recovery used an isolated host process and did not replace or modify the frozen model.",
+    "Frontend-container interruption and browser-observed detection were not measured.",
+    "Formal production security certification was not attempted.",
+    "The separate test database endpoint was unavailable and its integration suite could not run against it."
+  ]
+}

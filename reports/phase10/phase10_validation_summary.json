@@ -1,18 +1,125 @@
 {
   "phase": "10",
-  "docker_decision": "CONDITIONAL_COMPLETION",
+  "docker_decision": "LIVE_DEPLOYMENT_VERIFIED_WITH_LIMITATIONS",
   "docker_client_version": "29.10.1",
   "docker_compose_version": "v5.8.1",
-  "docker_daemon_available": false,
+  "docker_desktop_version": "4.102.0",
+  "docker_engine_server_version": "29.10.1",
+  "docker_daemon_available": true,
+  "deployment_credentials_configured": true,
+  "credentials_disclosed": false,
   "compose_config_validated": true,
-  "images_built": false,
-  "containers_started": false,
-  "migrations_applied": false,
-  "live_frontend_verified": false,
-  "live_backend_verified": false,
-  "live_postgres_verified": false,
-  "restart_persistence_verified": false,
+  "images_built": true,
+  "backend_image_size_bytes": 1387715560,
+  "frontend_image_size_bytes": 74085161,
+  "containers_running_and_healthy": true,
+  "migrations_applied": true,
+  "migration_revision": "20261228_0003",
+  "application_url": "http://127.0.0.1:8080",
+  "deployed_risk_config_path": "configs/phase7_2_refined_risk_v1.yaml",
+  "deployed_risk_config_version": "phase7_2-refined-risk-v1",
+  "deployed_indicator_catalogue_path": "configs/financial_indicators_phase7_2_candidate.yaml",
+  "deployed_indicator_catalogue_version": "financial-indicators-phase7_2-candidate-v1",
+  "deployed_threat_category_mapping_path": "configs/financial_threat_categories.yaml",
+  "deployed_threat_category_mapping_version": "financial-threat-categories-v1",
+  "phase7_2_candidate_loaded": true,
+  "live_frontend_verified": true,
+  "live_backend_verified": true,
+  "live_postgres_verified": true,
+  "customer_analysis_verified": true,
+  "administrator_workflow_verified": true,
+  "final_image_admin_authentication_checks_verified": true,
+  "final_image_admin_unauthenticated_routes_returned_401": true,
+  "local_admin_pytest": "Could not initialize separate test database at 127.0.0.1:55432; live deployment database was not used.",
+  "validation_admins_deactivated": true,
+  "restart_persistence_verified": true,
+  "database_volume_preserved": true,
+  "original_configuration": {
+    "risk_config_path": "configs/phase4_risk.yaml",
+    "risk_config_version": "phase4-refined-risk-v1",
+    "indicator_catalogue_path": "configs/financial_indicators.yaml",
+    "indicator_catalogue_version": "financial-indicators-v1",
+    "restart_to_healthy_ready_seconds": 16.65,
+    "warm_ready_http_30": {
+      "median_ms": 22.9,
+      "p95_ms": 41.0,
+      "min_ms": 13.4,
+      "max_ms": 45.91
+    },
+    "warm_analysis_http_10": {
+      "median_ms": 46.74,
+      "p95_ms": 67.02,
+      "min_ms": 44.85,
+      "max_ms": 67.02
+    },
+    "resource_snapshot": {
+      "backend": {
+        "cpu_percent": 0.24,
+        "memory_mib": 146.9
+      },
+      "frontend": {
+        "cpu_percent": 4.56,
+        "memory_mib": 14.41
+      },
+      "postgres": {
+        "cpu_percent": 0.06,
+        "memory_mib": 22.62
+      },
+      "type": "single_point_in_time_not_load_test"
+    }
+  },
+  "selected_configuration": {
+    "warm_ready_http_30": {
+      "median_ms": 7.24,
+      "p95_ms": 29.53,
+      "min_ms": 4.34,
+      "max_ms": 29.89
+    },
+    "warm_analysis_http_10": {
+      "median_ms": 12.53,
+      "p95_ms": 24.51,
+      "min_ms": 11.26,
+      "max_ms": 24.51
+    },
+    "resource_snapshot": {
+      "backend": {
+        "cpu_percent": 0.16,
+        "memory_mib": 151.0
+      },
+      "frontend": {
+        "cpu_percent": 0.0,
+        "memory_mib": 13.03
+      },
+      "postgres": {
+        "cpu_percent": 0.01,
+        "memory_mib": 49.79
+      },
+      "type": "single_point_in_time_not_load_test"
+    }
+  },
+  "development_fixture_equivalence": {
+    "fixture_count": 60,
+    "matching": 60,
+    "numeric_tolerance": 1e-12,
+    "heldout_text_or_outcomes_used": false
+  },
+  "database_provenance": {
+    "analysis_records": 97,
+    "original_phase4_records": 13,
+    "selected_phase7_2_records": 84,
+    "original_phase4_risk_sha256": "c1ce7bad69113ff982c4d095d97e4af9ccb72f4a276f53324fcd419479ba2a20",
+    "selected_phase7_2_risk_sha256": "cb88aa809f0d889ecafd9a37e47cc00e4b1aa3adba7769b068872f26af2a818b",
+    "feedback_records": 2,
+    "active_administrators": 0,
+    "inactive_validation_administrators": 2,
+    "provenance_mismatches": 0
+  },
+  "protected_artifacts_verified": 8,
   "protected_artifacts_unchanged": true,
+  "screenshots": [
+    "reports/phase10/screenshots/phase10_customer_analysis.png",
+    "reports/phase10/screenshots/phase10_admin_login.png"
+  ],
   "phase10_1_started": false,
   "phase10_2_started": false
 }
